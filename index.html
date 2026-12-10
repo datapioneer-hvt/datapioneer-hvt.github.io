@@ -25,7 +25,7 @@ a{color:var(--blue)}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .mut{color:var(--mut)}.small{font-size:14px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font:600 16px "Public Sans",system-ui,sans-serif;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:none;color:inherit}
-.view{display:none}.view.on{display:block}
+.view{display:none}.view.on{display:block}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -57,7 +57,6 @@ a{color:var(--blue)}
 <li><a href="#about" data-nav="about">About</a></li>
 <li><a href="#contact" data-nav="contact">Contact</a></li>
 </ul></div></nav>
-<p class="note" style="margin:0">Sample content: the reports, articles and charts are placeholders until you add your own.</p>
 </header>
 
 <main>
@@ -131,7 +130,7 @@ a{color:var(--blue)}
 <div class="areas" id="homeAreas"></div>
 </div></section>
 
-<section class="band" style="background:var(--panel)"><div class="wrap">
+<section class="band" id="latestSec" style="background:var(--panel)"><div class="wrap">
 <div class="sh"><h2>Latest work</h2><a class="more" href="#reports">All reports →</a></div>
 <div class="c3" id="latest"></div>
 </div></section>
@@ -379,7 +378,7 @@ const AREAS=[
 {id:'rural',short:'Rural and tribal',name:'Rural and tribal development',text:'Villages and tribal areas: water, forests, land and services, and how they compare with the rest.'},
 {id:'edu',short:'Education and health',name:'Education and health',text:'Schools, learning and health services, and the gaps between groups and districts.'}
 ];
-const REPORTS=[
+const REPORTS_ALL=[
 {id:'scheme-reach',area:'policy',type:'Policy report',date:'2026-11',pages:18,sample:1,pdf:'',
 title:'From list to payment: where a welfare scheme loses people',
 abstract:'This report follows eligible households through each stage of a cash-transfer scheme, from the eligibility list to money in the bank, to find where people drop out and why.',
@@ -409,7 +408,7 @@ method:'Enrolment ratios by stage from school and higher-education surveys, comp
 data:['UDISE+','AISHE'],
 chart:{kind:'bars',title:'Enrolment by stage, per 100 children of that age',hi:4,rows:[['Primary',100],['Upper primary',92],['Secondary',78],['Higher secondary',57],['College',28]]}}
 ];
-const ARTICLES=[
+const ARTICLES_ALL=[
 {id:'neet-explained',area:'jobs',date:'2026-11',read:'4 min read',sample:1,
 title:'Why the NEET rate matters as much as unemployment',
 dek:'The unemployment rate only counts young people who are looking for work. NEET counts everyone who is left out.',
@@ -423,6 +422,10 @@ title:'Using NFHS district data with care',
 dek:'District numbers from the National Family Health Survey are useful, but they are less precise than state numbers.',
 body:['The National Family Health Survey publishes factsheets for every district, on topics from child nutrition to women’s health. For district planning, that is a rich source.','But the survey interviews far fewer households in each district than in each state, so district numbers are less precise. A gap of a few percentage points between two districts may not be a real difference.','Three habits help: compare a district with its state average rather than ranking districts closely, look at a few related indicators together, and check whether the same pattern shows up in other sources, such as school or health records.']}
 ];
+/* Sample entries above are templates only. They stay hidden while SHOW_SAMPLES is false. */
+const SHOW_SAMPLES=false;
+const REPORTS=REPORTS_ALL.filter(x=>SHOW_SAMPLES||!x.sample);
+const ARTICLES=ARTICLES_ALL.filter(x=>SHOW_SAMPLES||!x.sample);
 const SITE='https://thedatapioneer.in';
 
 /* ---------- Helpers ---------- */
@@ -460,18 +463,20 @@ const lro=new ResizeObserver(es=>{for(const e of es)drawLine(e.target)});
 const hook=root=>root.querySelectorAll('svg.lc').forEach(s=>lro.observe(s));
 
 /* ---------- Home ---------- */
-const counts=id=>{const r=REPORTS.filter(x=>x.area===id).length,a=ARTICLES.filter(x=>x.area===id).length;return `${r} report${r===1?'':'s'}, ${a} article${a===1?'':'s'}`};
+const counts=id=>{const r=REPORTS.filter(x=>x.area===id).length,a=ARTICLES.filter(x=>x.area===id).length;if(!r&&!a)return 'Research in progress';return `${r} report${r===1?'':'s'}, ${a} article${a===1?'':'s'}`};
 document.getElementById('heroAreas').innerHTML=AREAS.map(a=>`<li><a href="#reports" data-area="${a.id}">${ico(a.id)}${esc(a.name)}</a></li>`).join('');
 document.getElementById('homeAreas').innerHTML=AREAS.map(a=>`<a class="area" href="#reports" data-area="${a.id}"><span class="ico">${ico(a.id)}</span><h3>${esc(a.name)}</h3><p>${esc(a.text)}</p><span class="n">${counts(a.id)} →</span></a>`).join('');
 document.getElementById('latest').innerHTML=ALL.slice(0,3).map(card).join('');
+document.getElementById('latestSec').hidden=!ALL.length;
 
 /* ---------- Research areas ---------- */
-document.getElementById('resList').innerHTML=AREAS.map(a=>{const items=ALL.filter(x=>x.area===a.id);return `<div class="rrow"><div><span class="ico">${ico(a.id)}</span><h2>${esc(a.name)}</h2><p>${esc(a.text)}</p></div><ul class="ilist">${items.map(x=>`<li><a href="${href(x)}"><b>${esc(x.title)}</b><span>${esc(isRep(x)?x.type:'Article')}, ${fmt(x.date)}${x.sample?', sample':''}</span></a></li>`).join('')||'<li class="mut">Nothing published here yet.</li>'}</ul></div>`}).join('');
+document.getElementById('resList').innerHTML=AREAS.map(a=>{const items=ALL.filter(x=>x.area===a.id);return `<div class="rrow"><div><span class="ico">${ico(a.id)}</span><h2>${esc(a.name)}</h2><p>${esc(a.text)}</p></div><ul class="ilist">${items.map(x=>`<li><a href="${href(x)}"><b>${esc(x.title)}</b><span>${esc(isRep(x)?x.type:'Article')}, ${fmt(x.date)}${x.sample?', sample':''}</span></a></li>`).join('')||'<li class="mut" style="padding:12px 0">New work in this area will appear here soon.</li>'}</ul></div>`}).join('');
 
 /* ---------- Reports list ---------- */
 let filt='all',q='';
 const qIn=document.getElementById('q');
 const renderReports=()=>{
+if(!REPORTS.length){document.querySelector('.bar').hidden=true;document.getElementById('count').hidden=true;const em=document.getElementById('empty');em.textContent='The first reports will be published here soon.';em.hidden=false;return}
 const opts=[['all','All',REPORTS.length],...AREAS.map(a=>[a.id,a.short,REPORTS.filter(x=>x.area===a.id).length])];
 document.getElementById('chips').innerHTML=opts.map(o=>`<button class="chip" type="button" data-f="${o[0]}" aria-pressed="${filt===o[0]}">${esc(o[1])}<span>${o[2]}</span></button>`).join('');
 const t=q.trim().toLowerCase();
@@ -483,9 +488,9 @@ qIn.addEventListener('input',()=>{q=qIn.value;renderReports()});
 renderReports();
 
 /* ---------- Articles and charts ---------- */
-document.getElementById('artList').innerHTML=ARTICLES.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<a class="arow" href="#article-${x.id}"><time>${fmt(x.date)}</time><div><span class="kick"><span class="pill">${esc(area(x.area).short)}</span>${x.sample?'<span class="pill sm">Sample</span>':''}</span><h3 style="margin-top:8px">${esc(x.title)}</h3><p>${esc(x.dek)}</p></div><span class="rt">${esc(x.read)}</span></a>`).join('');
+document.getElementById('artList').innerHTML=ARTICLES.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<a class="arow" href="#article-${x.id}"><time>${fmt(x.date)}</time><div><span class="kick"><span class="pill">${esc(area(x.area).short)}</span>${x.sample?'<span class="pill sm">Sample</span>':''}</span><h3 style="margin-top:8px">${esc(x.title)}</h3><p>${esc(x.dek)}</p></div><span class="rt">${esc(x.read)}</span></a>`).join('')||'<p class="mut">The first articles will be published here soon.</p>';
 const cg=document.getElementById('chartGrid');
-cg.innerHTML=REPORTS.map(r=>`<article class="cc">${figure(r)}<p><b>Main point:</b> ${esc(r.findings[0])}</p><p class="small mut">Source: ${esc(r.data.join(', '))}. From <a href="#report-${r.id}">${esc(r.title)}</a>.</p></article>`).join('');
+cg.innerHTML=REPORTS.map(r=>`<article class="cc">${figure(r)}<p><b>Main point:</b> ${esc(r.findings[0])}</p><p class="small mut">Source: ${esc(r.data.join(', '))}. From <a href="#report-${r.id}">${esc(r.title)}</a>.</p></article>`).join('')||'<p class="mut">Charts from my reports will appear here soon.</p>';
 hook(cg);
 
 /* ---------- Single report and article pages ---------- */
