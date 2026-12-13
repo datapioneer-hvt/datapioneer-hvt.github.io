@@ -10,7 +10,7 @@ Content lives in /content:
   content/publications/*.md        one file per publication (files starting with "_" are templates)
 Needs: pip install jinja2 markdown pyyaml
 """
-import argparse, datetime, math, re, shutil
+import argparse, csv, datetime, io, json, math, re, shutil
 from pathlib import Path
 
 import markdown
@@ -105,6 +105,29 @@ def load(include_drafts, include_templates=False):
     return themes, pubs
 
 
+def write_census_downloads(census, folder):
+    """The table behind the state explorer, as CSV and JSON."""
+    folder.mkdir(parents=True, exist_ok=True)
+    cols = [("State or UT", "name"), ("Type", "type"), ("Population", "pop"), ("Males", "male"), ("Females", "female"),
+            ("Scheduled Castes", "sc"), ("Scheduled Tribes", "st"), ("All others (OBC + General)", "others"),
+            ("Share of India (%)", "share"), ("Rank by population", "rank"), ("Districts (2011)", "districts"),
+            ("Literacy rate, age 7+ (%)", "literacy"), ("Sex ratio (F per 1000 M)", "sex_ratio"),
+            ("Child sex ratio, age 0-6", "child_sex_ratio"), ("Urban population (%)", "urban_pct"),
+            ("Work participation rate (%)", "wpr"), ("Households", "households"), ("Area (sq km)", "area"),
+            ("Density (per sq km)", "density"), ("Note", "note")]
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow([c[0] for c in cols])
+    for s in sorted(census["states"], key=lambda x: x["name"]):
+        w.writerow([s.get(k, "") for _, k in cols])
+    india = dict(census["india"], name="India", type="Country", share=100, rank="", note="")
+    w.writerow([india.get(k, "") for _, k in cols])
+    w.writerow([])
+    w.writerow(["Source: " + census["meta"]["source"] + ". " + census["meta"]["compiled_from"] + ". Compiled by The Data Pioneer (thedatapioneer.in)."])
+    (folder / "census-2011-states-and-uts.csv").write_text(buf.getvalue(), encoding="utf-8")
+    (folder / "census-2011-states-and-uts.json").write_text(json.dumps(census, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT))
@@ -153,8 +176,14 @@ def main():
         page(f"/publications/{p['slug']}/", "publication.html", f"{p['title']} — The Data Pioneer",
              p["summary"] or p["title"], "publications", p=p, related=related, og_type="article",
              og_image=p["cover"] or None)
-    page("/data/", "data.html", "Data & Maps — The Data Pioneer",
-         "Indicator explorer, state and district comparisons and maps, in development.", "data")
+    census = json.loads((CONTENT / "data" / "census2011_states.json").read_text(encoding="utf-8"))
+    india_map = json.loads((BUILD / "data" / "india_states_map.json").read_text(encoding="utf-8"))
+    census_json = json.dumps(census, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page("/data/", "data.html", "Data & Maps: India state explorer, Census 2011 — The Data Pioneer",
+         "Click any state or union territory of India to see Census 2011 population, SC and ST population, districts, "
+         "literacy, sex ratio and the five most populous districts.", "data",
+         census=census, census_json=census_json, india_map=india_map)
+    write_census_downloads(census, out / "data")
     page("/methods/", "methods.html", "Methods — The Data Pioneer",
          "How The Data Pioneer sources, checks and explains official data.", "methods")
     page("/about/", "about.html", "About — The Data Pioneer",

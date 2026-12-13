@@ -1,27 +1,99 @@
 {% extends "base.html" %}
 {% from "_parts.html" import page_hero, cta %}
+{% set I = census.india %}
 {% block content %}
-{{ page_hero([('Home','/'),('Data & Maps',None)], 'Data & Maps', 'An interactive space to explore indicators, compare states and districts, and read India through maps. It is being built now, and each tool will open here when it is ready.', 'In development') }}
-<section class="section" style="padding-top:56px">
- <div class="wrap two-1">
-  <div><div class="kicker">What is coming</div><h2 style="font-size:clamp(30px,3.4vw,40px)">Four tools, built one at a time.</h2><p class="lede" style="font-size:15px;margin-top:16px">Each tool will start small, with a few well-documented indicators, and grow from there. Every number will show its definition, year and source.</p></div>
-  <div class="list-rows">
-   <div><b>Indicator explorer</b><p>Pick an indicator and see it by state and over time, with its definition and source.</p></div>
-   <div><b>State and district comparisons</b><p>Compare places side by side, from national averages down to districts.</p></div>
-   <div><b>Maps (GIS)</b><p>District-level maps of key indicators, drawn on the official boundaries of India published by the Survey of India.</p></div>
-   <div><b>Downloadable data</b><p>The clean tables behind each chart, wherever the original source allows them to be shared.</p></div>
+{{ page_hero([('Home','/'),('Data & Maps',None)], 'Data & Maps', 'Explore India through official data. The first tool is live: a state explorer built on Census 2011. More tools will open here as they are ready.', 'New · State explorer') }}
+
+<section class="section atlas-section" id="state-explorer">
+ <div class="wrap">
+  <div class="atlas-head">
+   <div>
+    <div class="kicker">01 · State explorer · Census 2011</div>
+    <h2>India's 36 states and union territories, by the numbers.</h2>
+    <p class="lede">Click a state or union territory on the map to see its population, Scheduled Caste and Scheduled Tribe population, districts and key indicators.</p>
+   </div>
+   <dl class="india-strip" aria-label="India, Census 2011">
+    <div><dt>India population</dt><dd>{{ '{:,}'.format(I['pop']) }}</dd><small>{{ '%.2f'|format(I['pop']/1e7) }} crore</small></div>
+    <div><dt>Scheduled Castes</dt><dd>{{ '%.1f'|format(100*I.sc/I['pop']) }}%</dd><small>{{ '%.2f'|format(I.sc/1e7) }} crore</small></div>
+    <div><dt>Scheduled Tribes</dt><dd>{{ '%.1f'|format(100*I.st/I['pop']) }}%</dd><small>{{ '%.2f'|format(I.st/1e7) }} crore</small></div>
+    <div><dt>Literacy rate</dt><dd>{{ '%.1f'|format(I.literacy) }}%</dd><small>age 7 and above</small></div>
+    <div><dt>Sex ratio</dt><dd>{{ I.sex_ratio }}</dd><small>females per 1,000 males</small></div>
+    <div><dt>Districts</dt><dd>{{ I.districts }}</dd><small>in 2011</small></div>
+   </dl>
+  </div>
+
+  <div class="atlas-tools">
+   <div class="atlas-metric" role="group" aria-label="Colour the map by">
+    <span class="atlas-label">Colour the map by</span>
+    <div class="atlas-chips">
+     <button type="button" class="chip" data-metric="pop" aria-pressed="true">Population</button>
+     <button type="button" class="chip" data-metric="sc" aria-pressed="false">SC share</button>
+     <button type="button" class="chip" data-metric="st" aria-pressed="false">ST share</button>
+     <button type="button" class="chip" data-metric="literacy" aria-pressed="false">Literacy</button>
+     <button type="button" class="chip" data-metric="sex_ratio" aria-pressed="false">Sex ratio</button>
+     <button type="button" class="chip" data-metric="urban" aria-pressed="false">Urban share</button>
+    </div>
+   </div>
+   <label class="atlas-pick"><span class="atlas-label">Go to</span>
+    <select id="atlasSelect">
+     <option value="">Choose a state or UT</option>
+     {% for s in census.states|sort(attribute='name') %}<option value="{{ s.slug }}">{{ s.name }}</option>
+     {% endfor %}
+    </select>
+   </label>
+  </div>
+
+  <div class="atlas" id="atlas">
+   <div class="atlas-map">
+    <div class="atlas-mapinner" id="atlasMapInner">
+     <div class="atlas-svgwrap">
+      <svg class="atlas-svg" id="atlasSvg" viewBox="{{ india_map.viewBox }}" role="img" aria-label="Map of India showing its states and union territories. To choose one with the keyboard, use the Go to list above the map.">
+       <g class="atlas-states">
+        {% for p in india_map.paths %}<path d="{{ p.d }}" data-slug="{{ p.slug }}"/>
+        {% endfor %}
+       </g>
+       <path class="atlas-selpath" id="atlasSelPath" d=""/>
+       <path class="atlas-hover" id="atlasHover" d=""/>
+       <g class="atlas-pin" id="atlasPin" aria-hidden="true"><circle class="ring" r="16"/><circle class="dot" r="5"/></g>
+      </svg>
+      <div class="atlas-tip" id="atlasTip" role="status" hidden></div>
+     </div>
+     <div class="atlas-legend" id="atlasLegend" aria-live="polite"></div>
+     <div class="atlas-small">
+      <span class="atlas-label">Small UTs</span>
+      <button type="button" class="chip" data-go="chandigarh">Chandigarh</button>
+      <button type="button" class="chip" data-go="delhi">Delhi</button>
+      <button type="button" class="chip" data-go="dadra-and-nagar-haveli-and-daman-and-diu">DNH &amp; DD</button>
+      <button type="button" class="chip" data-go="puducherry">Puducherry</button>
+      <button type="button" class="chip" data-go="lakshadweep">Lakshadweep</button>
+     </div>
+     <p class="atlas-hint">Click or tap any state to open its profile</p>
+    </div>
+   </div>
+   <aside class="atlas-panel" id="atlasPanel" aria-label="State profile" tabindex="-1" hidden></aside>
+  </div>
+  <p class="vh" id="atlasLive" aria-live="polite"></p>
+
+  <div class="atlas-source">
+   <p><b>Source:</b> Census of India 2011, Primary Census Abstract, Office of the Registrar General &amp; Census Commissioner, India. District totals compiled from censusindia.gov.in and checked against published state and India totals.</p>
+   <p><b>Notes:</b> Census 2011 counts Scheduled Castes and Scheduled Tribes only, so OBC and General are shown together as "All others". 2011 districts are regrouped into today's states and union territories (Telangana, Ladakh, and Dadra and Nagar Haveli and Daman and Diu). Literacy rate is for people aged 7 and above. India totals include three sub-divisions of Senapati district, Manipur, that some Census summary tables leave out.</p>
+   <p><b>Map:</b> State boundaries from the DataMeet India community (CC BY 4.0), following the official map of India, simplified for the web. <b>Download the data:</b> <a href="/data/census-2011-states-and-uts.csv" download>CSV</a> · <a href="/data/census-2011-states-and-uts.json" download>JSON</a></p>
   </div>
  </div>
 </section>
+
 <section class="section" style="padding-top:0">
- <div class="wrap">
-  <div class="kicker">Until then</div>
-  <div class="publications" style="margin-top:18px">
-   <a class="pub" href="/publications/"><div class="pub-type">Publications</div><h3>Charts inside each publication</h3><p>Every report and article carries its own charts and tables, with sources underneath.</p><div class="pub-foot"><span>SEE PUBLICATIONS ↗</span><span></span></div></a>
-   <a class="pub" href="/methods/"><div class="pub-type">Methods</div><h3>How the data is checked</h3><p>Sources, definitions, denominators and limitations, explained in one place.</p><div class="pub-foot"><span>READ THE METHODS ↗</span><span></span></div></a>
-   <a class="pub" href="{{ instagram }}" target="_blank" rel="noopener"><div class="pub-type">Updates</div><h3>Hear when a tool opens</h3><p>New charts, maps and publications are announced on Instagram first.</p><div class="pub-foot"><span>FOLLOW @THEDATA.PIONEER ↗</span><span></span></div></a>
+ <div class="wrap two-1">
+  <div><div class="kicker">What is coming</div><h2 style="font-size:clamp(30px,3.4vw,40px)">More tools, built one at a time.</h2><p class="lede" style="font-size:15px;margin-top:16px">Each tool starts small, with a few well-documented indicators, and grows from there. Every number shows its definition, year and source.</p></div>
+  <div class="list-rows">
+   <div><b>State explorer <span class="badge">Live</span></b><p>Census 2011 profiles of all 36 states and union territories, above.</p></div>
+   <div><b>Indicator explorer</b><p>Pick an indicator and see it by state and over time, with its definition and source.</p></div>
+   <div><b>District maps</b><p>District-level maps of key indicators, from the national picture down to each district.</p></div>
+   <div><b>Downloadable data</b><p>The clean tables behind each tool. The state explorer table is ready to download now.</p></div>
   </div>
  </div>
 </section>
 {{ cta(email, instagram) }}
+<script type="application/json" id="censusData">{{ census_json|safe }}</script>
 {% endblock %}
+{% block scripts %}<script src="/assets/atlas.js?v={{ version }}" defer></script>{% endblock %}
