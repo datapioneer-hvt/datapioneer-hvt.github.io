@@ -16,7 +16,8 @@
     var apply=function(){var n=0;cards.forEach(function(c){var ok=(type==='all'||c.dataset.type===type)&&(theme==='all'||c.dataset.theme===theme);c.hidden=!ok;if(ok)n++});if(empty)empty.hidden=n>0;if(count)count.textContent=n+(n===1?' publication':' publications')};
     document.querySelectorAll('[data-ftype]').forEach(function(b){b.addEventListener('click',function(){type=b.dataset.ftype;document.querySelectorAll('[data-ftype]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply()})});
     if(sel){sel.addEventListener('change',function(){theme=sel.value;apply()})}
-    var q=new URLSearchParams(location.search).get('theme');if(q&&sel){sel.value=q;theme=q}
+    var qs=new URLSearchParams(location.search),q=qs.get('theme'),qt=qs.get('type');if(q&&sel){sel.value=q;theme=q}
+    if(qt&&document.querySelector('[data-ftype="'+qt+'"]')){type=qt;document.querySelectorAll('[data-ftype]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.ftype===qt?'true':'false')})}
     apply();
   }
   // Copy citation
@@ -41,3 +42,5 @@
     requestAnimationFrame(step);
   });
 })();
+
+(function(){var h=document.querySelector('header');if(!h)return;var on=function(){h.classList.toggle('scrolled',window.scrollY>8)};on();window.addEventListener('scroll',on,{passive:true})})();
