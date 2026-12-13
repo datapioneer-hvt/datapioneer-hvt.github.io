@@ -47,15 +47,40 @@
    <div class="atlas-map">
     <div class="atlas-mapinner" id="atlasMapInner">
      <div class="atlas-svgwrap">
+      {% set vb = india_map.viewBox.split(' ') %}
       <svg class="atlas-svg" id="atlasSvg" viewBox="{{ india_map.viewBox }}" role="img" aria-label="Map of India showing its states and union territories. To choose one with the keyboard, use the Go to list above the map.">
+       <defs>
+        <clipPath id="atlasClip"><rect x="{{ vb[0] }}" y="{{ vb[1] }}" width="{{ vb[2] }}" height="{{ vb[3] }}"/></clipPath>
+        <filter id="atlasBlur" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="atlasLift" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#172B3A" flood-opacity=".38"/></filter>
+        <path id="atlasOutline" d="{{ india_map.outline }}"/>
+       </defs>
+       <g clip-path="url(#atlasClip)">
+        <rect class="atlas-sea" x="{{ vb[0] }}" y="{{ vb[1] }}" width="{{ vb[2] }}" height="{{ vb[3] }}"/>
+        <g class="atlas-grat">{% for g in india_map.graticule %}<path d="{{ g.d }}"/>{% endfor %}</g>
+        <g class="atlas-grat-l">{% for t in india_map.gratlabels %}<text x="{{ t.x }}" y="{{ t.y }}">{{ t.t }}</text>{% endfor %}</g>
+        <g class="atlas-water" aria-hidden="true">
+         <use href="#atlasOutline" class="w1"/><use href="#atlasOutline" class="w0"/><use href="#atlasOutline" class="w2"/><use href="#atlasOutline" class="w0b"/>
+        </g>
+       </g>
+       <use href="#atlasOutline" class="atlas-shadow" transform="translate(0 18)" filter="url(#atlasBlur)"/>
+       <use href="#atlasOutline" class="atlas-depth" transform="translate(0 8)"/>
        <g class="atlas-states">
-        {% for p in india_map.paths %}<path d="{{ p.d }}" data-slug="{{ p.slug }}"/>
+        {% for p in india_map.paths %}<path d="{{ p.d }}" data-slug="{{ p.slug }}" data-lx="{{ p.lx }}" data-ly="{{ p.ly }}"/>
         {% endfor %}
        </g>
-       <path class="atlas-selpath" id="atlasSelPath" d=""/>
-       <path class="atlas-hover" id="atlasHover" d=""/>
+       <path class="atlas-hover" id="atlasHover" d="" filter="url(#atlasLift)"/>
+       <path class="atlas-selpath" id="atlasSelPath" d="" filter="url(#atlasLift)"/>
+       <g class="atlas-codes" aria-hidden="true">
+        {% for p in india_map.paths if p.label %}<text x="{{ p.lx }}" y="{{ p.ly }}" data-slug="{{ p.slug }}">{{ p.code }}</text>
+        {% endfor %}
+       </g>
        <g class="atlas-pin" id="atlasPin" aria-hidden="true"><circle class="ring" r="16"/><circle class="dot" r="5"/></g>
+       <g class="atlas-callout" id="atlasCallout" aria-hidden="true"><path class="cbg" d=""/><text class="ctx" x="0" y="0"></text></g>
       </svg>
+      <span class="plate-tl">India · States &amp; UTs</span>
+      <span class="plate-tr">Census 2011</span>
+      <span class="plate-n" aria-hidden="true"><svg viewBox="0 0 20 30" width="14" height="21"><path d="M10 1 L17 22 L10 17 L3 22 Z" fill="currentColor"/></svg>N</span>
       <div class="atlas-tip" id="atlasTip" role="status" hidden></div>
      </div>
      <div class="atlas-legend" id="atlasLegend" aria-live="polite"></div>

@@ -465,12 +465,43 @@ header.scrolled{box-shadow:0 10px 28px rgba(23,43,58,.09);background:rgba(245,24
 @keyframes hintPulse{50%{opacity:.25}}
 .atlas.is-open .atlas-hint{opacity:0}
 .atlas-svg{display:block;width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
-.atlas-states path{fill:#CFDDD7;stroke:#F5F3ED;stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .5s ease,opacity .5s ease}
-.atlas.has-sel .atlas-states path:not(.is-sel){opacity:.72}
-.atlas-states path.is-sel{fill:var(--copper)!important;opacity:1}
-.atlas-hover,.atlas-selpath{fill:none;pointer-events:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.atlas-hover{stroke:var(--ink);stroke-width:1.5}
-.atlas-selpath{stroke:#6B4419;stroke-width:1.8}
+.atlas-svgwrap{border:1px solid #D5D9D0;background:#EBEFE9;box-shadow:0 30px 60px -45px rgba(23,43,58,.45)}
+.atlas-sea{fill:#EBEFE9}
+.atlas-grat path{fill:none;stroke:#D2DBD5;stroke-width:.7;vector-effect:non-scaling-stroke;stroke-dasharray:2 3}
+.atlas-grat-l text{font:500 calc(9.5px*var(--u,1)) var(--mono);fill:#8C9A95;letter-spacing:.04em}
+.atlas-water use{fill:none;stroke-linejoin:round}
+.atlas-water .w1{stroke:#C3D5CD;stroke-width:42}
+.atlas-water .w0{stroke:#EBEFE9;stroke-width:38}
+.atlas-water .w2{stroke:#CBDCD5;stroke-width:24}
+.atlas-water .w0b{stroke:#EBEFE9;stroke-width:20}
+.atlas-shadow{fill:#172B3A;opacity:.22}
+.atlas-depth{fill:#213F3B;stroke:#213F3B;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.atlas-states path{fill:#CFDDD7;stroke:#F7F5EF;stroke-width:.85;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .45s ease}
+.atlas-states path.is-sel{fill:#6E4520!important}
+.atlas-hover,.atlas-selpath{pointer-events:none;stroke:#FFFFFF;stroke-linejoin:round;vector-effect:non-scaling-stroke;transform:translateY(-6px);transition:fill .45s ease}
+.atlas-hover{stroke-width:1.1}
+.atlas-hover.on{animation:liftHover .28s cubic-bezier(.22,1,.36,1)}
+.atlas-selpath{fill:#C98F55;stroke-width:1.5;transform:translateY(-9px)}
+.atlas-selpath.on{animation:liftSel .7s cubic-bezier(.22,1.3,.36,1)}
+@keyframes liftHover{from{transform:translateY(0)}}
+@keyframes liftSel{from{transform:translateY(0)}}
+.atlas-codes text{font:600 calc(9.5px*var(--u,1)) var(--sans);letter-spacing:.06em;text-anchor:middle;dominant-baseline:middle;pointer-events:none;transition:fill .45s ease,transform .28s cubic-bezier(.22,1,.36,1),opacity .3s}
+.atlas-codes text.up{transform:translateY(-6px)}
+.atlas-codes text.is-sel{opacity:0}
+.atlas-callout{pointer-events:none;opacity:0}
+.atlas-callout.on{opacity:1;animation:tagIn .55s cubic-bezier(.22,1,.36,1) .15s both}
+.atlas-callout .cbg{fill:var(--ink)}
+.atlas-callout .ctx{fill:#F5F3ED;font-family:var(--sans);font-weight:600;text-anchor:middle}
+@keyframes tagIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.plate-tl,.plate-tr{position:absolute;top:12px;font:500 10px var(--mono);letter-spacing:1.3px;text-transform:uppercase;color:#6F7E79;pointer-events:none}
+.plate-tl{left:14px}.plate-tr{right:14px}
+.plate-n{position:absolute;right:18px;top:38px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px var(--mono);color:var(--ink);pointer-events:none}
+.atlas.pre .atlas-svg{-webkit-mask-image:linear-gradient(100deg,#000 44%,transparent 56%);mask-image:linear-gradient(100deg,#000 44%,transparent 56%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+.atlas.reveal .atlas-svg{-webkit-mask-image:linear-gradient(100deg,#000 44%,transparent 56%);mask-image:linear-gradient(100deg,#000 44%,transparent 56%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:sweep 1.5s cubic-bezier(.45,0,.2,1) both}
+@keyframes sweep{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.atlas.reveal .atlas-codes,.atlas.reveal .plate-tl,.atlas.reveal .plate-tr,.atlas.reveal .plate-n{animation:fadeIn .8s ease 1.1s both}
+.atlas.pre .atlas-codes,.atlas.pre .plate-tl,.atlas.pre .plate-tr,.atlas.pre .plate-n{opacity:0}
+@keyframes fadeIn{from{opacity:0}}
 .atlas-pin{pointer-events:none;opacity:0;transition:opacity .3s}
 .atlas-pin.on{opacity:1}
 .atlas-pin .dot{fill:var(--copper);stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
@@ -483,10 +514,10 @@ header.scrolled{box-shadow:0 10px 28px rgba(23,43,58,.09);background:rgba(245,24
 .lg-title{font-size:13px;color:var(--slate);margin-bottom:9px}
 .lg-title b{color:var(--ink);font-weight:600}
 .lg-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,.8fr);gap:3px;max-width:520px}
-.lg-scale i{display:block;height:10px}
+.lg-scale i{display:block;height:10px;box-shadow:0 3px 0 rgba(33,63,59,.85)}
 .lg-scale em{display:block;font:500 11px/1.3 var(--mono);color:var(--slate);font-style:normal;margin-top:6px}
 .lg-sel{padding-left:10px}
-.lg-sel i{background:var(--copper);width:24px}
+.lg-sel i{background:#C98F55;width:24px;box-shadow:0 3px 0 #6E4520}
 .atlas-small{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
 .atlas-small .atlas-label{margin:0 4px 0 0}
 .atlas-small .chip{min-height:36px;padding:7px 11px;font-size:11.5px}
@@ -587,6 +618,9 @@ header.scrolled{box-shadow:0 10px 28px rgba(23,43,58,.09);background:rgba(245,24
  .atlas-chips .chip{flex:none}
  .lg-scale{grid-template-columns:repeat(5,minmax(0,1fr))}
  .lg-sel{display:none}
+ .atlas-codes,.atlas-grat-l{display:none}
+ .plate-tl,.plate-tr{font-size:9px;top:9px}.plate-tl{left:10px}.plate-tr{right:10px}
+ .plate-n{right:11px;top:28px;transform:scale(.85)}
  .atlas-panel{padding:20px 18px 18px}
  .ap-top h3{font-size:30px}
  .ap-big{font-size:38px}
@@ -601,4 +635,6 @@ header.scrolled{box-shadow:0 10px 28px rgba(23,43,58,.09);background:rgba(245,24
 @media(prefers-reduced-motion:reduce){
  .atlas-mapinner,.atlas-panel,.atlas-panel>*,.ap-anim,.ap-stack,.ap-bar i,.atlas-states path{transition:none!important;animation:none!important}
  .atlas-pin .ring{animation:none;opacity:.6}
+ .atlas-hover,.atlas-selpath,.atlas-callout,.atlas-codes text{animation:none!important;transition:none!important}
+ .atlas.pre .atlas-svg,.atlas.reveal .atlas-svg{-webkit-mask-image:none;mask-image:none}
 }

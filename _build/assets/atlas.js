@@ -22,6 +22,12 @@
   var hoverPath = document.getElementById('atlasHover');
   var live = document.getElementById('atlasLive');
   var section = document.getElementById('state-explorer');
+  var callout = document.getElementById('atlasCallout');
+  var cbg = callout.querySelector('.cbg'), ctx = callout.querySelector('.ctx');
+  var codes = {};
+  svg.querySelectorAll('.atlas-codes text').forEach(function (t) { codes[t.getAttribute('data-slug')] = t; });
+  var vb = svg.viewBox.baseVal;
+  var fills = {}, hovered = null;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var wide = window.matchMedia('(min-width: 900px)');
@@ -36,7 +42,8 @@
   function p1(x) { return x.toFixed(1) + '%'; }
 
   /* ---------- map colour themes ---------- */
-  var RAMP = ['#E2EDE9', '#B3D4CA', '#7BB2A4', '#42887B', '#1D5A52'];
+  var RAMP = ['#E9E4D3', '#BCD8CC', '#7FB6A6', '#3E8A7C', '#1A574F'];
+  var INK = ['#172B3A', '#172B3A', '#172B3A', '#FFFFFF', '#FFFFFF'];
   var M = {
     pop: { title: 'Total population', unit: 'million people', breaks: [1, 10, 30, 70],
       val: function (s) { return s.pop / 1e6; }, tip: function (s) { return crore(s.pop) + ' · ' + million(s.pop); } },
@@ -53,13 +60,27 @@
   };
   function cls(m, v) { var k = 0; m.breaks.forEach(function (b) { if (v >= b) k++; }); return k; }
 
+  function shade(hex) {
+    var n = parseInt(hex.slice(1), 16), f = 0.62;
+    var r = Math.round((n >> 16) * f), g = Math.round(((n >> 8) & 255) * f), b = Math.round((n & 255) * f);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+  function unit() { var w = svg.getBoundingClientRect().width; return w ? vb.width / w : 1; }
+  function setUnit() { svg.style.setProperty('--u', unit().toFixed(3)); }
+  function retrigger(el, cls) { el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+
   function paint() {
     var m = M[metric];
     Object.keys(paths).forEach(function (slug) {
       var s = S[slug];
-      if (s) paths[slug].style.fill = RAMP[cls(m, m.val(s))];
+      if (!s) return;
+      var k = cls(m, m.val(s));
+      fills[slug] = RAMP[k];
+      paths[slug].style.fill = slug === hovered ? shade(RAMP[k]) : RAMP[k];
+      if (codes[slug]) codes[slug].style.fill = INK[k];
     });
     var b = m.breaks, labels = ['Under ' + b[0], b[0] + '–' + b[1], b[1] + '–' + b[2], b[2] + '–' + b[3], b[3] + ' and above'];
+    if (hovered) hoverPath.style.fill = fills[hovered];
     legend.innerHTML = '<div class="lg-title"><b>' + m.title + '</b> · ' + m.unit + '</div><div class="lg-scale">' +
       RAMP.map(function (c, i) { return '<span><i style="background:' + c + '"></i><em>' + labels[i] + '</em></span>'; }).join('') +
       '<span class="lg-sel"><i></i><em>Selected</em></span></div>';
@@ -75,12 +96,30 @@
 
   /* ---------- hover and tooltip ---------- */
   var wrap = svg.parentNode;
-  function hideTip() { tip.hidden = true; hoverPath.setAttribute('d', ''); }
+  function unhover() {
+    if (!hovered) return;
+    paths[hovered].style.fill = fills[hovered];
+    if (codes[hovered]) codes[hovered].classList.remove('up');
+    hovered = null;
+    hoverPath.setAttribute('d', '');
+    hoverPath.classList.remove('on');
+  }
+  function hideTip() { tip.hidden = true; unhover(); }
   group.addEventListener('pointermove', function (e) {
     var p = e.target.closest('path'); if (!p) return;
-    var s = S[p.getAttribute('data-slug')]; if (!s) return;
-    hoverPath.setAttribute('d', p.getAttribute('d'));
+    var slug = p.getAttribute('data-slug'), s = S[slug]; if (!s) return;
     if (e.pointerType === 'touch') return;
+    if (hovered !== slug) {
+      unhover();
+      if (slug !== current) {
+        hovered = slug;
+        p.style.fill = shade(fills[slug]);
+        hoverPath.setAttribute('d', p.getAttribute('d'));
+        hoverPath.style.fill = fills[slug];
+        retrigger(hoverPath, 'on');
+        if (codes[slug]) codes[slug].classList.add('up');
+      }
+    }
     tip.innerHTML = '<b>' + esc(s.name) + '</b><span>' + M[metric].tip(s) + '</span>';
     tip.hidden = false;
     var r = wrap.getBoundingClientRect(), x = e.clientX - r.left + 16, y = e.clientY - r.top + 16;
@@ -95,24 +134,47 @@
     var p = e.target.closest('path'); if (!p) return;
     var slug = p.getAttribute('data-slug');
     if (slug === current) { close(); return; }
+    unhover();
     open(slug, true);
   });
 
-  /* ---------- pin for very small states and UTs ---------- */
+  /* ---------- pin for very small states, name tag for the selected one ---------- */
   var probe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   probe.setAttribute('fill', 'none'); svg.appendChild(probe);
+  function point(slug) {
+    var p = paths[slug];
+    return { x: parseFloat(p.getAttribute('data-lx')), y: parseFloat(p.getAttribute('data-ly')) };
+  }
   function placePin(slug) {
-    var parts = paths[slug].getAttribute('d').split(/(?=M)/), best = null;
+    var parts = paths[slug].getAttribute('d').split(/(?=M)/), best = 0;
     parts.forEach(function (d) {
       probe.setAttribute('d', d);
-      var b = probe.getBBox(), a = b.width * b.height;
-      if (!best || a > best.a) best = { a: a, b: b };
+      var b = probe.getBBox(); best = Math.max(best, Math.max(b.width, b.height));
     });
-    var bb = best.b;
-    if (Math.max(bb.width, bb.height) < 16) {
-      pin.setAttribute('transform', 'translate(' + (bb.x + bb.width / 2).toFixed(1) + ' ' + (bb.y + bb.height / 2).toFixed(1) + ')');
+    var pt = point(slug);
+    if (best < 18) {
+      pin.setAttribute('transform', 'translate(' + pt.x + ' ' + (pt.y - 8) + ')');
       pin.classList.add('on');
     } else pin.classList.remove('on');
+  }
+  function placeCallout(slug) {
+    var s = S[slug], pt = point(slug), u = unit();
+    var fs = 13 * u, padX = 10 * u, h = 26 * u, tri = 6 * u, gap = 14 + 8 * u;
+    ctx.textContent = s.name;
+    ctx.style.fontSize = fs + 'px';
+    var w = ctx.getComputedTextLength() + 2 * padX;
+    var minX = vb.x + 6, maxX = vb.x + vb.width - 6;
+    var cx = Math.min(Math.max(pt.x, minX + w / 2), maxX - w / 2);
+    var tipY = pt.y - gap, top = tipY - tri - h, below = top < vb.y + 6;
+    if (below) { tipY = pt.y + 10 * u; top = tipY + tri; }
+    var l = cx - w / 2, r = cx + w / 2, b = top + h, px = Math.min(Math.max(pt.x, l + 8 * u), r - 8 * u);
+    var d = below
+      ? 'M' + l + ' ' + top + 'H' + (px - tri) + 'L' + px + ' ' + tipY + 'L' + (px + tri) + ' ' + top + 'H' + r + 'V' + b + 'H' + l + 'Z'
+      : 'M' + l + ' ' + top + 'H' + r + 'V' + b + 'H' + (px + tri) + 'L' + px + ' ' + tipY + 'L' + (px - tri) + ' ' + b + 'H' + l + 'Z';
+    cbg.setAttribute('d', d);
+    ctx.setAttribute('x', cx);
+    ctx.setAttribute('y', top + h / 2 + fs * 0.36);
+    retrigger(callout, 'on');
   }
 
   /* ---------- the state profile ---------- */
@@ -200,8 +262,11 @@
     current = slug;
     clearTimeout(closeTimer); clearTimeout(swapTimer);
     Object.keys(paths).forEach(function (k) { paths[k].classList.toggle('is-sel', k === slug); });
+    Object.keys(codes).forEach(function (k) { codes[k].classList.toggle('is-sel', k === slug); });
     selPath.setAttribute('d', paths[slug].getAttribute('d'));
+    retrigger(selPath, 'on');
     placePin(slug);
+    placeCallout(slug);
     select.value = slug;
     root.classList.add('has-sel');
     live.textContent = 'Showing ' + s.name + '.';
@@ -232,7 +297,10 @@
     current = null;
     clearTimeout(swapTimer);
     Object.keys(paths).forEach(function (k) { paths[k].classList.remove('is-sel'); });
+    Object.keys(codes).forEach(function (k) { codes[k].classList.remove('is-sel'); });
     selPath.setAttribute('d', '');
+    selPath.classList.remove('on');
+    callout.classList.remove('on');
     pin.classList.remove('on');
     select.value = '';
     root.classList.remove('is-open', 'has-sel');
@@ -257,10 +325,27 @@
     if (e.key === 'Escape' && current) close();
   });
 
+  setUnit();
   paint();
+  var rT;
+  window.addEventListener('resize', function () {
+    clearTimeout(rT);
+    rT = setTimeout(function () { setUnit(); if (current) placeCallout(current); }, 120);
+  });
 
   /* Open a state from a shared link, e.g. /data/?state=odisha */
   var start = new URLSearchParams(location.search).get('state');
+  if (!start && !reduce && 'IntersectionObserver' in window) {
+    root.classList.add('pre');
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      root.classList.remove('pre');
+      root.classList.add('reveal');
+      setTimeout(function () { root.classList.remove('reveal'); }, 2600);
+    }, { threshold: 0.2 });
+    io.observe(svg);
+  }
   if (start && S[start]) {
     root.classList.add('no-motion');
     open(start, false);
