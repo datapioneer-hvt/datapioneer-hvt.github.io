@@ -28,6 +28,9 @@
   svg.querySelectorAll('.atlas-codes text').forEach(function (t) { codes[t.getAttribute('data-slug')] = t; });
   var vb = svg.viewBox.baseVal;
   var fills = {}, hovered = null;
+  var rails = document.getElementById('atlasRails');
+  var railHigh = document.getElementById('railHigh'), railLow = document.getElementById('railLow');
+  var svgwrap = svg.parentNode;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var wide = window.matchMedia('(min-width: 900px)');
@@ -66,7 +69,10 @@
     return 'rgb(' + r + ',' + g + ',' + b + ')';
   }
   function unit() { var w = svg.getBoundingClientRect().width; return w ? vb.width / w : 1; }
-  function setUnit() { svg.style.setProperty('--u', unit().toFixed(3)); }
+  function setUnit() {
+    svg.style.setProperty('--u', unit().toFixed(3));
+    root.style.setProperty('--plate', Math.round(svgwrap.getBoundingClientRect().width) + 'px');
+  }
   function retrigger(el, cls) { el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
 
   function paint() {
@@ -84,6 +90,78 @@
     legend.innerHTML = '<div class="lg-title"><b>' + m.title + '</b> · ' + m.unit + '</div><div class="lg-scale">' +
       RAMP.map(function (c, i) { return '<span><i style="background:' + c + '"></i><em>' + labels[i] + '</em></span>'; }).join('') +
       '<span class="lg-sel"><i></i><em>Selected</em></span></div>';
+    renderRails();
+  }
+
+  /* ---------- side panels: highest and lowest five, with one key fact ---------- */
+  var WORD = { pop: 'population', sc: 'SC share', st: 'ST share', literacy: 'literacy rate', sex_ratio: 'sex ratio', urban: 'urban share' };
+  var DEF = {
+    pop: 'People counted in Census 2011.',
+    sc: 'Scheduled Castes as a share of all people.',
+    st: 'Scheduled Tribes as a share of all people.',
+    literacy: 'Literates as a share of people aged 7 and above.',
+    sex_ratio: 'Females for every 1,000 males.',
+    urban: 'Share of people living in towns and cities.'
+  };
+  function shortVal(s) {
+    if (metric === 'pop') return s.pop >= 1e6 ? (s.pop / 1e6).toFixed(1) + ' M' : n(s.pop);
+    if ((metric === 'sc' && s.sc === 0) || (metric === 'st' && s.st === 0)) return 'None';
+    if (metric === 'sex_ratio') return String(s.sex_ratio);
+    return p1(M[metric].val(s));
+  }
+  function indiaVal() {
+    if (metric === 'pop') return crore(I.pop);
+    if (metric === 'sc') return p1(100 * I.sc / I.pop);
+    if (metric === 'st') return p1(100 * I.st / I.pop);
+    if (metric === 'literacy') return p1(I.literacy);
+    if (metric === 'sex_ratio') return String(I.sex_ratio);
+    return p1(I.urban_pct);
+  }
+  function insight(sorted) {
+    var m = M[metric], N = order.length, v = function (s) { return m.val(s); }, c, names;
+    if (metric === 'pop') {
+      var top = sorted.slice(0, 5).reduce(function (a, s) { return a + s.pop; }, 0);
+      return { big: p1(100 * top / I.pop), text: "of India's people live in the five most populous states." };
+    }
+    if (metric === 'sc') {
+      c = order.filter(function (s) { return v(s) > 100 * I.sc / I.pop; }).length;
+      return { big: c + ' of ' + N, text: 'states and UTs have an SC share above the India level of ' + indiaVal() + '.' };
+    }
+    if (metric === 'st') {
+      c = order.filter(function (s) { return v(s) > 50; }).length;
+      return { big: c + ' of ' + N, text: 'states and UTs have Scheduled Tribes as more than half of their people.' };
+    }
+    if (metric === 'literacy') {
+      c = order.filter(function (s) { return s.literacy < I.literacy; }).length;
+      return { big: c + ' of ' + N, text: "states and UTs are below India's literacy rate of " + indiaVal() + '.' };
+    }
+    if (metric === 'sex_ratio') {
+      names = order.filter(function (s) { return s.sex_ratio > 1000; }).map(function (s) { return s.name; });
+      return { big: names.length + ' of ' + N, text: 'states and UTs have more females than males' + (names.length && names.length < 4 ? ': ' + names.join(' and ') + '.' : '.') };
+    }
+    c = order.filter(function (s) { return s.urban_pct > 50; }).length;
+    return { big: c + ' of ' + N, text: 'states and UTs have more than half of their people in towns and cities.' };
+  }
+  function rows(list, lo, hi) {
+    return '<ol class="rail-list">' + list.map(function (s, j) {
+      var w = hi > lo ? 6 + 94 * (M[metric].val(s) - lo) / (hi - lo) : 50;
+      return '<li style="--j:' + j + '"><button type="button" class="rail-row" data-go="' + s.slug + '">' +
+        '<span class="rr-n">' + (j + 1) + '</span><span class="rr-name"><span>' + esc(s.name) + '</span>' +
+        '<i style="width:' + w.toFixed(1) + '%;background:' + fills[s.slug] + '"></i></span>' +
+        '<span class="rr-v">' + shortVal(s) + '</span></button></li>';
+    }).join('') + '</ol>';
+  }
+  function renderRails() {
+    var m = M[metric];
+    var sorted = order.slice().sort(function (a, b) { return m.val(b) - m.val(a) || a.name.localeCompare(b.name); });
+    var lo = m.val(sorted[sorted.length - 1]), hi = m.val(sorted[0]);
+    var low = sorted.slice(-5).reverse(), ins = insight(sorted);
+    railHigh.innerHTML = '<div class="rail-k">Highest · <b>' + WORD[metric] + '</b></div><h4>Top 5 states and UTs</h4>' +
+      rows(sorted.slice(0, 5), lo, hi) +
+      '<div class="rail-card"><span class="rc-k">Key insight</span><b>' + ins.big + '</b><p>' + esc(ins.text) + '</p></div>';
+    railLow.innerHTML = '<div class="rail-k">Lowest · <b>' + WORD[metric] + '</b></div><h4>Bottom 5 states and UTs</h4>' +
+      rows(low, lo, hi) +
+      '<div class="rail-card india"><span class="rc-k">India</span><b>' + indiaVal() + '</b><p>' + DEF[metric] + '</p></div>';
   }
 
   document.querySelectorAll('.atlas-chips [data-metric]').forEach(function (b) {
@@ -104,22 +182,24 @@
     hoverPath.setAttribute('d', '');
     hoverPath.classList.remove('on');
   }
+  function hoverOn(slug) {
+    if (hovered === slug) return;
+    unhover();
+    if (slug === current) return;
+    var p = paths[slug];
+    hovered = slug;
+    p.style.fill = shade(fills[slug]);
+    hoverPath.setAttribute('d', p.getAttribute('d'));
+    hoverPath.style.fill = fills[slug];
+    retrigger(hoverPath, 'on');
+    if (codes[slug]) codes[slug].classList.add('up');
+  }
   function hideTip() { tip.hidden = true; unhover(); }
   group.addEventListener('pointermove', function (e) {
     var p = e.target.closest('path'); if (!p) return;
     var slug = p.getAttribute('data-slug'), s = S[slug]; if (!s) return;
     if (e.pointerType === 'touch') return;
-    if (hovered !== slug) {
-      unhover();
-      if (slug !== current) {
-        hovered = slug;
-        p.style.fill = shade(fills[slug]);
-        hoverPath.setAttribute('d', p.getAttribute('d'));
-        hoverPath.style.fill = fills[slug];
-        retrigger(hoverPath, 'on');
-        if (codes[slug]) codes[slug].classList.add('up');
-      }
-    }
+    hoverOn(slug);
     tip.innerHTML = '<b>' + esc(s.name) + '</b><span>' + M[metric].tip(s) + '</span>';
     tip.hidden = false;
     var r = wrap.getBoundingClientRect(), x = e.clientX - r.left + 16, y = e.clientY - r.top + 16;
@@ -260,6 +340,7 @@
     var s = S[slug]; if (!s) return;
     var first = !current;
     current = slug;
+    root.classList.remove('reveal', 'pre');
     clearTimeout(closeTimer); clearTimeout(swapTimer);
     Object.keys(paths).forEach(function (k) { paths[k].classList.toggle('is-sel', k === slug); });
     Object.keys(codes).forEach(function (k) { codes[k].classList.toggle('is-sel', k === slug); });
@@ -318,6 +399,18 @@
   document.querySelectorAll('.atlas-small [data-go]').forEach(function (b) {
     b.addEventListener('click', function () { open(b.getAttribute('data-go'), true); });
   });
+  rails.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go) { unhover(); open(go.getAttribute('data-go'), true); }
+  });
+  rails.addEventListener('pointerover', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go && e.pointerType !== 'touch') hoverOn(go.getAttribute('data-go'));
+  });
+  rails.addEventListener('pointerout', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go && !go.contains(e.relatedTarget)) unhover();
+  });
   select.addEventListener('change', function () {
     if (select.value) open(select.value, true); else close();
   });
@@ -343,8 +436,8 @@
       root.classList.remove('pre');
       root.classList.add('reveal');
       setTimeout(function () { root.classList.remove('reveal'); }, 2600);
-    }, { threshold: 0.2 });
-    io.observe(svg);
+    }, { threshold: 0, rootMargin: '0px 0px -18% 0px' });
+    io.observe(root);
   }
   if (start && S[start]) {
     root.classList.add('no-motion');
