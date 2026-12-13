@@ -59,13 +59,15 @@ def fmt_date(d):
     return f"{d.day} {d.strftime('%b %Y')}"
 
 
-def load(include_drafts):
+def load(include_drafts, include_templates=False):
     themes = yaml.safe_load((CONTENT / "themes.yml").read_text(encoding="utf-8"))
     tmap = {t["slug"]: t for t in themes}
     pubs = []
     for f in sorted((CONTENT / "publications").glob("*.md")):
         meta, body = read_front(f)
         is_template = f.name.startswith("_")
+        if is_template and not include_templates:
+            continue
         draft = bool(meta.get("draft")) or is_template
         if draft and not include_drafts:
             continue
@@ -107,10 +109,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT))
     ap.add_argument("--drafts", action="store_true")
+    ap.add_argument("--templates", action="store_true", help="also show the _template files (layout testing)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    themes, pubs = load(a.drafts)
+    themes, pubs = load(a.drafts, a.templates)
 
     env = Environment(loader=FileSystemLoader(BUILD / "templates"), autoescape=select_autoescape(["html", "svg"]),
                       trim_blocks=True, lstrip_blocks=True)
