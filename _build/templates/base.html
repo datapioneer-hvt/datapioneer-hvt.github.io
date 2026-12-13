@@ -37,10 +37,11 @@
 <header>
  <div class="wrap nav">
   <a class="brand" href="/" aria-label="The Data Pioneer home">{% with mark_color='#172B3A', mark_class='mark' %}{% include '_mark.svg' %}{% endwith %}<span><span class="brand-name">The Data Pioneer</span><span class="brand-sub">RESEARCH · DATA · PERSPECTIVES</span></span></a>
-  <button class="menu" aria-label="Open menu" aria-expanded="false">☰</button>
-  <nav class="navlinks" aria-label="Main navigation">
+  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav">☰</button>
+  <nav class="navlinks" id="mainnav" aria-label="Main navigation">
    {% for item in nav %}<a href="{{ item.href }}"{% if active == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
    <a class="only-mobile" href="/contact/"{% if active == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+   <a class="menu-cta" href="mailto:{{ email }}">EMAIL THE DATA PIONEER ↗</a>
   </nav>
   <a class="nav-cta" href="/contact/">GET IN TOUCH ↗</a>
  </div>

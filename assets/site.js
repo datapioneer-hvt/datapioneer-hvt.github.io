@@ -1,6 +1,13 @@
 (function(){
   var btn=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
-  if(btn&&nav){btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false')})}
+  if(btn&&nav){
+    var setOpen=function(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');btn.textContent=o?'✕':'☰'};
+    btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!nav.classList.contains('open'))});
+    nav.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+    document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!e.target.closest('header'))setOpen(false)});
+    window.addEventListener('resize',function(){if(window.innerWidth>1100)setOpen(false)});
+  }
   // Publications filter
   var grid=document.getElementById('pubGrid');
   if(grid){
