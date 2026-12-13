@@ -378,3 +378,23 @@ a.pub{color:inherit}
 .proof span{font-size:11px}
 @media(min-width:1101px){.navlinks a{padding:10px 0}}
 @media(max-width:380px){.proof span{font-size:10px;letter-spacing:.6px}}
+
+/* ===== Hero fits inside one screen on laptops and desktops ===== */
+@media(min-width:1101px){
+ .hero3d{min-height:min(calc(100svh - 88px),900px)}
+ .hero3d-inner{padding:clamp(18px,4vh,72px) 0 clamp(18px,3.5vh,56px);gap:32px}
+ .hero3d .eyebrow{font-size:clamp(10px,1.5vh,11px)}
+ .hero3d h1{font-size:clamp(40px,min(6vw,9.2vh),82px);margin:clamp(10px,2.2vh,25px) 0 clamp(10px,2.2vh,24px)}
+ .hero3d .hero-copy{font-size:clamp(15px,2.1vh,17px);line-height:1.7;max-width:580px;margin:0}
+ .hero3d .hero-actions{margin-top:clamp(14px,3vh,34px)}
+ .hero3d .btn{padding:clamp(11px,1.8vh,15px) 19px}
+ .hero3d .proof{margin-top:clamp(12px,2.8vh,38px);padding-top:clamp(10px,2.2vh,24px)}
+ .hero3d .proof b{font-size:clamp(22px,3.4vh,30px)}
+ .hero3d .proof span{margin-top:clamp(4px,.8vh,8px)}
+ .float-cards{height:auto;align-self:stretch;min-height:300px}
+ .fcard{padding:clamp(9px,1.6vh,14px) 16px}
+ .fcard b{font-size:clamp(15px,2.2vh,19px)}
+ .fcard.c1{top:4%}.fcard.c2{top:36%}.fcard.c3{top:auto;bottom:4%}
+ .ticker-track{padding:clamp(10px,1.8vh,16px) 0}
+}
+@media(min-width:1101px){.hero3d h1{max-width:9em}}
