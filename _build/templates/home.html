@@ -8,6 +8,11 @@
    <h1>India, understood through <em>evidence.</em></h1>
    <p class="hero-copy">The Data Pioneer is an independent research initiative by Harsh Vardhan Tyagi. It turns complex public datasets into clear research, visual insights and evidence on India's development.</p>
    <div class="hero-actions"><a class="btn" href="/research/">EXPLORE RESEARCH <span>↗</span></a><a class="text-link" href="/publications/">VIEW PUBLICATIONS</a></div>
+   <div class="proof">
+    <div><b>06</b><span>Research<br>themes</span></div>
+    <div><b>10</b><span>Official<br>datasets</span></div>
+    <div><b>04</b><span>Checks on<br>every figure</span></div>
+   </div>
   </div>
   <div class="hero-art">
    <div class="art-top"><span>THE DATA PIONEER / FIELD NOTES</span><span>01 — INDIA</span></div>
@@ -18,13 +23,25 @@
   </div>
  </div>
 </section>
-<div class="strip"><div class="wrap strip-inner"><span class="strip-label">BUILT ON EVIDENCE FROM</span><div class="strip-items"><span>CENSUS</span><span>PLFS</span><span>NFHS</span><span>ASUSE</span><span>UDISE+</span><span>AISHE</span></div></div></div>
+<div class="strip"><div class="wrap strip-inner"><span class="strip-label">BUILT ON EVIDENCE FROM</span><div class="strip-items"><span>CENSUS</span><span>PLFS</span><span>ASUSE</span><span>HCES</span><span>NFHS</span><span>UDISE+</span><span>AISHE</span><span>ISFR</span></div></div></div>
 
 <section class="section" id="research">
  <div class="wrap">
   <div class="section-head"><div><div class="kicker">01 / Areas of inquiry</div><h2>Research that connects<br>people, policy and place.</h2></div><p class="section-intro">Six themes, each studied through carefully sourced data, grounded analysis and a focus on lived realities.</p></div>
   <div class="research-grid">
-   {% for t in themes %}<a class="topic" href="/research/{{ t.slug }}/"><span class="topic-no">{{ t.label | upper }}</span><span class="topic-arrow">↗</span><h3>{{ t.name }}</h3><p>{{ t.short }}</p></a>{% endfor %}
+   {% for t in themes %}<a class="topic" href="/research/{{ t.slug }}/"><span class="topic-no">{{ t.label | upper }}</span><span class="topic-arrow">↗</span><h3>{{ t.name }}</h3><p>{{ t.short }}</p><span class="topic-more">VIEW THEME</span></a>{% endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="section" style="padding-top:0">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 / What we publish</div><h2>Four ways into<br>the evidence.</h2></div><p class="section-intro">Every piece names its sources and explains its method, from a long report to a single chart. <a href="/publications/" style="color:var(--teal);font-weight:600">Browse publications ↗</a></p></div>
+  <div class="types">
+   <div class="type-card"><span class="type-no">01 / REPORTS</span><h3>Research reports</h3><p>In-depth studies of one question, built on unit-level or district-level official data.</p><div class="type-inc">Key findings · Method<br>Charts · PDF · Citation</div></div>
+   <div class="type-card"><span class="type-no">02 / ANALYSIS</span><h3>Articles &amp; analysis</h3><p>Shorter pieces that explain one dataset, one indicator or one policy question in plain language.</p><div class="type-inc">Explainer · Charts<br>Sources</div></div>
+   <div class="type-card"><span class="type-no">03 / VISUAL</span><h3>Visual stories</h3><p>Charts and graphics that make one pattern easy to see, also shared on Instagram.</p><div class="type-inc">Chart · Takeaway<br>Source</div></div>
+   <div class="type-card"><span class="type-no">04 / BRIEFS</span><h3>Research briefs</h3><p>Concise notes with the key findings and what they mean for policy and practice.</p><div class="type-inc">Findings · Policy notes<br>Sources</div></div>
   </div>
  </div>
 </section>
@@ -40,44 +57,50 @@
 </section>
 {% endif %}
 
-<section class="section" id="publications">
+<section class="section" id="publications" style="padding-top:{{ '88px' if featured else '0' }}">
  <div class="wrap">
-  <div class="section-head"><div><div class="kicker">02 / Latest publications</div><h2>Ideas, evidence<br>and perspectives.</h2></div><p class="section-intro">Research reports, articles, visual stories and research briefs built from credible public datasets. <a href="/publications/" style="color:var(--teal);font-weight:600">See all ↗</a></p></div>
+  <div class="section-head"><div><div class="kicker">03 / Latest publications</div><h2>Ideas, evidence<br>and perspectives.</h2></div><p class="section-intro">The newest research reports, articles, visual stories and briefs. <a href="/publications/" style="color:var(--teal);font-weight:600">See all ↗</a></p></div>
   <div class="publications">
    {% if latest %}
     {% for p in latest %}{{ pub_card(p) }}{% endfor %}
    {% else %}
    <article class="pub"><div class="pub-type">Coming soon</div><h3>First publications are in preparation</h3><p>Research on livelihoods, rural and tribal development, education and health will appear here as it is published.</p><a href="{{ instagram }}" target="_blank" rel="noopener">FOLLOW FOR UPDATES ↗</a></article>
    <article class="pub"><div class="pub-type">Methods / Data practice</div><h3>From official datasets to meaningful evidence</h3><p>A transparent approach to sources, definitions, denominators and interpretation.</p><a href="/methods/">DISCOVER THE METHOD ↗</a></article>
+   <article class="pub"><div class="pub-type">Research themes</div><h3>Six questions worth answering</h3><p>See the questions and data sources behind each of the six research themes.</p><a href="/research/">EXPLORE THE THEMES ↗</a></article>
    {% endif %}
+  </div>
+ </div>
+</section>
+
+<section class="section" style="padding-top:0">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">04 / How research is made</div><h2>Careful with data.<br>Clear about evidence.</h2></div><p class="section-intro">Every publication follows the same five steps, from the first question to the final citation. <a href="/methods/" style="color:var(--teal);font-weight:600">Read the full methods ↗</a></p></div>
+  <div class="process">
+   <div class="step"><span class="step-no">01</span><b>Question</b><p>Start from a clear policy question that matters for people's lives.</p></div>
+   <div class="step"><span class="step-no">02</span><b>Official data</b><p>Choose the right official dataset, survey round and unit of analysis.</p></div>
+   <div class="step"><span class="step-no">03</span><b>Analysis</b><p>Clean and analyse the data, at unit level wherever it is released.</p></div>
+   <div class="step"><span class="step-no">04</span><b>Checks</b><p>Verify years, definitions and denominators, and cross-check with a second source.</p></div>
+   <div class="step"><span class="step-no">05</span><b>Publish</b><p>Share the findings with clear charts, the method, sources and a citation.</p></div>
   </div>
  </div>
 </section>
 
 <section class="data-band">
  <div class="wrap data-grid">
-  <div><div class="kicker" style="color:#9DC8BB">03 / Data &amp; Maps · In development</div><h2>See the patterns.<br>Explore the evidence.</h2><p>An interactive space for indicators, state and district comparisons and maps is being built. Until it opens, charts appear inside each publication.</p><a class="btn" href="/data/">SEE WHAT'S COMING <span>↗</span></a></div>
+  <div><div class="kicker" style="color:#9DC8BB">05 / Data &amp; Maps · In development</div><h2>See the patterns.<br>Explore the evidence.</h2><p>An interactive space for indicators, state and district comparisons and maps is being built. Until it opens, charts appear inside each publication.</p><a class="btn" href="/data/">SEE WHAT'S COMING <span>↗</span></a></div>
   <div class="data-list"><div class="data-row"><span>Indicator explorer</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>State and district comparisons</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Maps (GIS)</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Downloadable data</span><span class="soon">IN DEVELOPMENT</span></div></div>
  </div>
 </section>
 
 <section class="section">
- <div class="wrap">
-  <div class="kicker">04 / Research standards</div><h2>Careful with data.<br>Clear about evidence.</h2>
-  <p class="section-intro" style="margin-top:18px">Good research starts with transparent methods. Every dataset needs context; every indicator needs a definition. <a href="/methods/" style="color:var(--teal);font-weight:600">Read the methods ↗</a></p>
-  <div class="methods">
-   <div class="method"><b>01. Source</b><p>Prioritise official datasets and clearly identify the original source.</p></div>
-   <div class="method"><b>02. Context</b><p>Check reference years, definitions, coverage and denominators.</p></div>
-   <div class="method"><b>03. Validate</b><p>Cross-check figures and document limitations or inconsistencies.</p></div>
-   <div class="method"><b>04. Explain</b><p>Present findings with clear visuals, interpretation and caveats.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="section" style="padding-top:0">
  <div class="wrap about-mini">
-  <div><div class="kicker">05 / About</div><h2>An independent research initiative.</h2></div>
-  <div><p>The Data Pioneer is run by <b style="color:var(--ink)">Harsh Vardhan Tyagi</b>, a researcher based in New Delhi who works with large official datasets on public policy, livelihoods and development in India.</p><p>Every publication shows its sources and method, so readers can check the evidence for themselves.</p><a class="text-link" href="/about/">MORE ABOUT THE DATA PIONEER</a></div>
+  <div><div class="kicker">06 / About</div><h2>An independent research initiative.</h2></div>
+  <div>
+   <div class="about-facts"><span class="chip">INDEPENDENT</span><span class="chip">NEW DELHI</span><span class="chip">EST. 2026</span></div>
+   <p>The Data Pioneer is run by <b style="color:var(--ink)">Harsh Vardhan Tyagi</b>, a researcher based in New Delhi who works with large official datasets on public policy, livelihoods and development in India.</p>
+   <p>Every publication shows its sources and method, so readers can check the evidence for themselves. Views are the author's own.</p>
+   <a class="text-link" href="/about/">MORE ABOUT THE DATA PIONEER</a>
+  </div>
  </div>
 </section>
 
