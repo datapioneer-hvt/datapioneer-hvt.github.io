@@ -29,8 +29,8 @@
   [].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){
     var target=parseInt(el.getAttribute('data-count'),10),pad=el.textContent.trim().length;
     if(reduce){return}
-    var t0=null,dur=1400;el.textContent=String(0).padStart(pad,'0');
-    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=String(v).padStart(pad,'0');if(p<1)requestAnimationFrame(step)}
-    setTimeout(function(){requestAnimationFrame(step)},400);
+    var t0=null,dur=1100;
+    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),v=Math.max(1,Math.round(target*(1-Math.pow(1-p,3))));el.textContent=String(v).padStart(pad,'0');if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
   });
 })();
