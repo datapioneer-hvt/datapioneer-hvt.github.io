@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_parts.html" import page_hero, pub_card, cta %}
+{% block content %}
+{{ page_hero([('Research','/research/'),(t.label,None)], t.name, t.intro) }}
+<section class="section" style="padding-top:56px">
+ <div class="wrap two-1">
+  <div>
+   <div class="kicker">Questions I explore</div>
+   <ul class="qlist" style="margin-top:16px">{% for q in t.questions %}<li>{{ q }}</li>{% endfor %}</ul>
+  </div>
+  <div>
+   <div class="kicker">Main data sources</div>
+   <div class="chips" style="margin-top:16px">{% for d in t.data %}<span class="chip">{{ d }}</span>{% endfor %}</div>
+   <p class="lede" style="font-size:15px;margin-top:20px">Every figure links to its original source. <a href="/methods/" style="color:var(--teal);font-weight:600">How I check the data ↗</a></p>
+  </div>
+ </div>
+</section>
+<section class="section" style="padding-top:0">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">Publications</div><h2>Work in this theme</h2></div></div>
+  {% if pubs %}
+  <div class="publications">{% for p in pubs %}{{ pub_card(p) }}{% endfor %}</div>
+  {% else %}
+  <div class="empty">The first publications in this theme are in preparation. Follow <a href="{{ instagram }}" target="_blank" rel="noopener">@thedata.pioneer</a> for new posts, or see <a href="/research/">all six themes</a>.</div>
+  {% endif %}
+ </div>
+</section>
+{{ cta(email, instagram) }}
+{% endblock %}

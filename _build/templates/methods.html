@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_parts.html" import page_hero, cta %}
+{% block content %}
+{{ page_hero([('Home','/'),('Methods',None)], 'Careful with data. Clear about evidence.', 'Every figure on The Data Pioneer comes from an official or clearly named source, and goes through the same checks before it is published.') }}
+<section class="section" style="padding-top:56px">
+ <div class="wrap">
+  <div class="kicker">Research standards</div>
+  <div class="methods">
+   <div class="method"><b>01. Source</b><p>Use official datasets first, and name the original source, with a link, under every table and chart.</p></div>
+   <div class="method"><b>02. Context</b><p>Check the reference year, the definition of each indicator, what the survey covers, and the denominator.</p></div>
+   <div class="method"><b>03. Validate</b><p>Cross-check figures against a second source, and record any limitation or inconsistency found.</p></div>
+   <div class="method"><b>04. Explain</b><p>Present findings with clear charts, plain interpretation and honest caveats.</p></div>
+  </div>
+ </div>
+</section>
+<section class="section" style="padding-top:0">
+ <div class="wrap">
+  <div class="kicker">Data sources</div><h2 style="font-size:clamp(30px,3.4vw,40px);margin-bottom:22px">The datasets I use most</h2>
+  <div class="prose" style="max-width:none">
+  <table>
+   <thead><tr><th>Source</th><th>Published by</th><th>Used for</th></tr></thead>
+   <tbody>
+    <tr><td>Census of India 2011</td><td>Office of the Registrar General &amp; Census Commissioner, India</td><td>Population, Scheduled Tribes, district profiles</td></tr>
+    <tr><td>Periodic Labour Force Survey (PLFS)</td><td>National Statistics Office, MoSPI</td><td>Jobs, unemployment, young people not in work or study</td></tr>
+    <tr><td>Annual Survey of Unincorporated Sector Enterprises (ASUSE)</td><td>National Statistics Office, MoSPI</td><td>Small businesses, workers, credit</td></tr>
+    <tr><td>Household Consumption Expenditure Survey (HCES)</td><td>National Statistics Office, MoSPI</td><td>Spending and living standards</td></tr>
+    <tr><td>National Family Health Survey (NFHS)</td><td>Ministry of Health and Family Welfare, with IIPS Mumbai</td><td>Health, nutrition, women's status</td></tr>
+    <tr><td>UDISE+</td><td>Ministry of Education</td><td>Schools, enrolment, teachers</td></tr>
+    <tr><td>AISHE</td><td>Ministry of Education</td><td>Higher education</td></tr>
+    <tr><td>Water Bodies Census</td><td>Ministry of Jal Shakti</td><td>Ponds, tanks, lakes and their use</td></tr>
+    <tr><td>India State of Forest Report</td><td>Forest Survey of India</td><td>Forest and tree cover</td></tr>
+    <tr><td>Scheme dashboards (MIS)</td><td>The ministry running each scheme</td><td>Targets, coverage and progress</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+<section class="section" style="padding-top:0">
+ <div class="wrap list-rows">
+  <div><b>Definitions and denominators</b><p>Each indicator is defined in the publication where it is used. Shares always state what they are a share of, for example households, persons or enterprises, because the same topic can give very different numbers on a different base.</p></div>
+  <div><b>Comparability</b><p>Survey rounds change their definitions, samples and reference periods. Numbers are compared across years only when they are comparable, and any break is noted beside the chart.</p></div>
+  <div><b>District-level data</b><p>District estimates come from smaller samples than state estimates, so small gaps between districts are treated with care and are not ranked closely.</p></div>
+  <div><b>Maps</b><p>Maps on this site use the official boundaries of India as published by the Survey of India.</p></div>
+  <div><b>Tools</b><p>PostgreSQL (pgAdmin) for large unit-level survey files, and Excel for tables, ratios and checks.</p></div>
+  <div><b>Corrections</b><p>If you find an error, write to <a href="mailto:{{ email }}" style="color:var(--teal)">{{ email }}</a>. Corrections are made openly and noted at the end of the publication, with the date.</p></div>
+  <div><b>Independence</b><p>The Data Pioneer is an independent, personal research initiative. Views are the author's own and do not represent any employer or organisation.</p></div>
+ </div>
+</section>
+{{ cta(email, instagram) }}
+{% endblock %}

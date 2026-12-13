@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_parts.html" import page_hero %}
+{% block content %}
+{{ page_hero([('Home','/'),('Contact',None)], 'Get in touch', "For research collaborations, data enquiries and conversations on India's development.") }}
+<section class="section" style="padding-top:56px">
+ <div class="wrap two-1">
+  <div>
+   <div class="kicker">Email</div>
+   <p style="margin:16px 0 28px"><a class="contact-big" href="mailto:{{ email }}">{{ email }}</a></p>
+   <div class="kicker">Social</div>
+   <p style="margin:12px 0 0;font-size:16px;line-height:2"><a href="{{ instagram }}" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Instagram · @thedata.pioneer ↗</a>{% if linkedin %}<br><a href="{{ linkedin }}" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">LinkedIn ↗</a>{% endif %}</p>
+  </div>
+  <div class="list-rows">
+   <div><b>Research collaboration</b><p>Working on a related question, or want to build on a publication? Share what you have in mind.</p></div>
+   <div><b>Data and publication enquiries</b><p>Questions about a chart, a dataset or a method, or a request for the tables behind a publication.</p></div>
+   <div><b>Corrections</b><p>Spotted an error? Please point to the page and the number. Corrections are made openly.</p></div>
+  </div>
+ </div>
+</section>
+{% endblock %}

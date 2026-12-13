@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The Data Pioneer — independent research and data intelligence on India's development.">
 <title>The Data Pioneer — India, understood through evidence.</title>
+<meta name="description" content="Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.">
+<link rel="canonical" href="https://thedatapioneer.in/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -15,221 +16,90 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Data Pioneer">
 <meta property="og:title" content="The Data Pioneer — India, understood through evidence.">
-<meta property="og:description" content="Independent research and data intelligence on public policy, livelihoods and development in India.">
+<meta property="og:description" content="Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.">
 <meta property="og:url" content="https://thedatapioneer.in/">
 <meta property="og:image" content="https://thedatapioneer.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Data Pioneer — India, understood through evidence.">
-<meta name="twitter:description" content="Independent research and data intelligence on public policy, livelihoods and development in India.">
+<meta name="twitter:description" content="Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.">
 <meta name="twitter:image" content="https://thedatapioneer.in/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<style>
-:root{
- --ink:#172B3A;--paper:#F5F3ED;--teal:#247C72;--copper:#C28B54;
- --slate:#53616A;--muted:#7C878B;--line:#DCDDD5;--white:#FFFFFF;
- --serif:"Source Serif 4",Georgia,serif;--sans:"Inter",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;
- --max:1200px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.wrap{width:min(var(--max),calc(100% - 56px));margin:auto}
-.topbar{height:5px;background:linear-gradient(90deg,var(--teal) 0 68%,var(--copper) 68% 100%)}
-header{position:sticky;top:0;z-index:20;background:rgba(245,243,237,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,43,58,.12)}
-.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.brand{display:flex;align-items:center;gap:12px;min-width:225px}
-.mark{width:42px;height:42px;display:block}
-.brand-name{display:block;font:600 21px var(--serif);letter-spacing:-.5px;line-height:1.05}
-.brand-sub{display:block;font:9px var(--mono);letter-spacing:1.45px;color:var(--slate);margin-top:6px}
-.navlinks{display:flex;align-items:center;gap:25px;font-size:12px;font-weight:600;color:#344752}
-.navlinks a{transition:color .2s}
-.navlinks a:hover{color:var(--teal)}
-.nav-cta{padding:11px 16px;background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;letter-spacing:.3px}
-.menu{display:none;background:none;border:0;color:var(--ink);font-size:24px}
-.hero{padding:92px 0 76px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
-.eyebrow{display:flex;align-items:center;gap:11px;font:500 10px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}
-.eyebrow:before{content:"";width:27px;height:1px;background:var(--copper)}
-h1{font:500 clamp(48px,6.4vw,82px)/.99 var(--serif);letter-spacing:-2.9px;margin:25px 0 24px;max-width:680px}
-h1 em{font-style:normal;color:var(--teal)}
-.hero-copy{font-size:15px;line-height:1.9;color:var(--slate);max-width:540px}
-.hero-actions{display:flex;align-items:center;gap:24px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:15px 19px;background:var(--teal);color:white;font-size:11px;font-weight:700;letter-spacing:.4px;border:1px solid var(--teal);transition:.2s}
-.btn:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-2px)}
-.text-link{font-size:11px;font-weight:700;border-bottom:1px solid var(--copper);padding:7px 0}
-.hero-art{min-height:420px;position:relative;background:var(--ink);overflow:hidden;padding:30px;color:var(--paper)}
-.art-top{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);letter-spacing:1px;color:#C8D2CC}
-.art-title{font:500 28px/1.12 var(--serif);max-width:300px;margin-top:38px}
-.art-title span{color:#8FC2B5}
-.map-graphic{position:absolute;inset:150px 0 0 0;opacity:.96}
-.map-graphic svg{width:100%;height:100%}
-.art-foot{position:absolute;bottom:22px;left:30px;right:30px;display:flex;justify-content:space-between;border-top:1px solid rgba(245,243,237,.24);padding-top:12px;font:9px var(--mono);letter-spacing:.8px;color:#C8D2CC}
-.float-note{position:absolute;right:22px;top:190px;background:var(--copper);color:var(--ink);padding:13px 15px;width:145px;box-shadow:0 12px 35px #0003}
-.float-note strong{display:block;font:600 24px var(--serif)}
-.float-note span{font:9px var(--mono);line-height:1.4;display:block;margin-top:2px}
-.strip{background:var(--ink);color:var(--paper);padding:21px 0}
-.strip-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
-.strip-label{font:9px var(--mono);letter-spacing:1.3px;color:#B9C9C2}
-.strip-items{display:flex;gap:32px;flex-wrap:wrap;font:500 11px var(--mono);color:#E3E8E2}
-.section{padding:88px 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:36px}
-.kicker{font:500 10px var(--mono);letter-spacing:1.5px;color:var(--teal);text-transform:uppercase}
-h2{font:500 clamp(34px,4vw,48px)/1.08 var(--serif);letter-spacing:-1.2px;margin:13px 0 0}
-.section-intro{max-width:390px;color:var(--slate);font-size:13px;line-height:1.8}
-.research-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.topic{padding:26px 25px 27px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:180px;transition:background .2s}
-.topic:hover{background:#ECEDE5}
-.topic-no{font:10px var(--mono);color:var(--copper)}
-.topic h3{font:500 23px/1.15 var(--serif);margin:25px 0 9px}
-.topic p{font-size:11px;color:var(--slate);margin:0;max-width:280px}
-.topic-arrow{float:right;color:var(--teal);font-size:18px}
-.feature{background:#E9EAE2;padding:70px 0}
-.feature-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px;align-items:center}
-.feature-visual{min-height:330px;background:var(--teal);position:relative;overflow:hidden;padding:25px;color:white}
-.feature-visual .big{font:500 64px/.95 var(--serif);letter-spacing:-2px;max-width:260px;position:relative;z-index:2}
-.feature-visual .small{font:9px var(--mono);letter-spacing:1.2px;position:relative;z-index:2}
-.feature-visual svg{position:absolute;right:-20px;bottom:-5px;width:82%;height:75%;opacity:.7}
-.feature-copy h2{max-width:600px}
-.feature-copy p{color:var(--slate);font-size:13px;line-height:1.9;max-width:590px;margin:20px 0 27px}
-.meta{font:9px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
-.publications{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pub{background:#FBFAF6;border:1px solid var(--line);padding:23px;min-height:255px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.pub:hover{transform:translateY(-4px);border-color:var(--teal)}
-.pub-type{font:9px var(--mono);letter-spacing:1px;color:var(--teal);text-transform:uppercase}
-.pub h3{font:500 24px/1.15 var(--serif);margin:25px 0 12px}
-.pub p{font-size:11px;color:var(--slate);margin:0 0 25px}
-.pub a{margin-top:auto;font-size:10px;font-weight:700;color:var(--teal)}
-.data-band{background:var(--ink);color:var(--paper);padding:76px 0}
-.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.data-band h2{max-width:510px}
-.data-band p{font-size:13px;color:#C5D0CB;max-width:500px;line-height:1.9}
-.data-list{border-top:1px solid #ffffff35}
-.data-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #ffffff35;font-size:12px}
-.data-row span:last-child{font:10px var(--mono);color:#9DC8BB}
-.methods{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-top:38px}
-.method{border-top:2px solid var(--teal);padding-top:16px}
-.method b{font:500 21px var(--serif)}
-.method p{font-size:11px;color:var(--slate);line-height:1.8}
-.cta{padding:75px 0;background:var(--teal);color:white}
-.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
-.cta h2{max-width:650px}
-.cta p{font-size:12px;color:#E1EFEB;max-width:470px}
-.cta .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);white-space:nowrap}
-footer{background:#10212D;color:#E9EEE9;padding:50px 0 25px}
-.footer-top{display:flex;justify-content:space-between;gap:50px;padding-bottom:40px}
-.footer-brand{font:500 27px var(--serif);display:flex;align-items:center;gap:14px}
-.footer-mark{width:46px;height:46px;flex:none}
-.footer-desc{max-width:340px;font-size:11px;color:#AEBDB8;margin-top:10px}
-.footer-links{display:flex;gap:55px}
-.footer-col b{font:9px var(--mono);letter-spacing:1px;color:#9DC8BB}
-.footer-col a{display:block;font-size:11px;color:#D3DDD7;margin-top:12px}
-.footer-bottom{border-top:1px solid #ffffff25;padding-top:17px;display:flex;justify-content:space-between;color:#91A29C;font:9px var(--mono);letter-spacing:.4px}
-@media(max-width:900px){.navlinks{gap:13px}.navlinks a{font-size:10px}.hero-grid{gap:35px}.feature-grid{gap:35px}}
-@media(max-width:700px){
- .wrap{width:min(100% - 36px,var(--max))}.nav{height:70px}.menu{display:block}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);padding:20px 24px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav-cta{display:none}
- .hero{padding:60px 0 50px}.hero-grid,.feature-grid,.data-grid{grid-template-columns:1fr}.hero-grid{gap:42px}h1{font-size:57px}.hero-art{min-height:360px}.section{padding:65px 0}.section-head{display:block}.section-intro{margin-top:18px}.research-grid{grid-template-columns:1fr 1fr}.topic{min-height:165px;padding:18px}.topic h3{font-size:20px;margin-top:22px}.publications{grid-template-columns:1fr}.pub{min-height:210px}.feature{padding:55px 0}.feature-visual{min-height:280px}.data-grid{gap:35px}.methods{grid-template-columns:1fr 1fr}.strip-inner{align-items:flex-start;flex-direction:column}.strip-items{gap:15px}.cta-inner,.footer-top{display:block}.cta .btn{margin-top:15px}.footer-links{margin-top:35px;gap:40px}.footer-bottom{gap:15px;flex-direction:column}
-}
-@media(max-width:420px){.research-grid{grid-template-columns:1fr}.hero-actions{gap:16px;flex-wrap:wrap}.brand-name{font-size:19px}.float-note{right:12px;top:185px}.methods{grid-template-columns:1fr 1fr}}
-</style>
+<link rel="stylesheet" href="/assets/site.css?v=202612131754">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"></div>
 <header>
  <div class="wrap nav">
-  <a class="brand" href="#home" aria-label="The Data Pioneer home">
-   <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" fill="none" stroke="#172B3A" stroke-width="2"/><path fill="#172B3A" d="M13.751304231479764 38.0V37.0291256391257L16.751630739308894 36.71500846453011H17.43874595232308L20.466100183017552 37.0291256391257V38.0ZM15.700899147599937 38.0Q15.742899147599935 36.93495406781882 15.753748618032784 35.86281371425092Q15.764598088465632 34.79067336068302 15.764684802550823 33.685543183114376Q15.764771516636014 32.580413005545736 15.764771516636014 31.48823434919119V30.576903163015842Q15.764771516636014 29.48645735234373 15.764684802550823 28.393733448627906Q15.764598088465632 27.301009544912084 15.753835332117976 26.21038769197751Q15.74307257577032 25.119765839042934 15.701072575770318 24.05474645996094H18.50992699253559Q18.488401479840277 25.099317904837427 18.467401479840277 26.18967464329302Q18.44640147984028 27.280031381748614 18.44631476575509 28.372316742815077Q18.446228051669898 29.46460210388154 18.446228051669898 30.576903163015842V31.481477418474853Q18.446228051669898 32.55993851824105 18.44631476575509 33.65483145215735Q18.44640147984028 34.74972438607365 18.467401479840277 35.832101983293896Q18.488401479840277 36.91447958051413 18.50992699253559 38.0ZM11.051622963517904 27.87371525015682 11.18118343000114 24.05474645996094H23.036573069021106L23.159376604788008 27.87371525015682H21.725568137556316L21.102112423792484 24.061052612304685L22.306810971677304 25.152589219011368H11.904188596628607L13.115644075229763 24.061052612304685L12.492188361465931 27.87371525015682Z M25.59716012250632 38.0V37.0291256391257L28.4691098940596 36.71500846453011H28.740543430261315V38.0ZM27.3363977259174 38.0Q27.3783977259174 36.93495406781882 27.389247196350247 35.855954935956746Q27.400096666783096 34.77695580409467 27.400183380868285 33.63753173505515Q27.400270094953477 32.49810766601563 27.400270094953477 31.323623670130967V30.576903163015842Q27.400270094953477 29.485076591186225 27.400183380868285 28.394437105756253Q27.400096666783096 27.30379762032628 27.38933391043544 26.211795006234198Q27.378571154087783 25.119792392142116 27.336571154087782 24.05474645996094H30.159143127441407Q30.137617614746095 25.099317904837427 30.116617614746094 26.18794205357134Q30.095617614746093 27.276566202305254 30.095530900660904 28.370584153093397Q30.095444186575712 29.46460210388154 30.095444186575712 30.576903163015842V31.316866739414632Q30.095444186575712 32.47763317871094 30.095530900660904 33.60682000409812Q30.095617614746093 34.7360068294853 30.116617614746094 35.825243204999715Q30.137617614746095 36.91447958051413 30.159143127441407 38.0ZM28.74746487252414 38.0V36.92303911856562H31.344026551775634Q32.7680327565223 36.92303911856562 33.7735432272777 36.22729195992649Q34.779053698033096 35.53154480128735 35.31455049368739 34.21860994912311Q35.85004728934169 32.90567509695887 35.85004728934169 31.03451251220703Q35.85004728934169 28.15465777736157 34.680808014657345 26.63632378108427Q33.51156873997301 25.117989784806966 31.46372296290845 25.117989784806966H28.74746487252414V24.05474645996094H31.78876193062961Q33.90678346313536 24.05474645996094 35.47180769409239 24.880503390677273Q37.03683192504943 25.706260321393607 37.89608457288519 27.25672617544979Q38.755337220720946 28.80719202950597 38.755337220720946 31.019958081752062Q38.755337220720946 33.253306287318466 37.81945373038202 34.811049356602126Q36.883570240043106 36.36879242588579 35.22908249843121 37.1843962129429Q33.57459475681931 38.0 31.411489654280246 38.0ZM25.59716012250632 25.025620820835233V24.05474645996094H28.740543430261315V25.339737995430827H28.4691098940596Z M41.62316012250632 38.0V37.0291256391257L44.495109894059595 36.71500846453011H45.20215427106619L48.07971648228168 37.0291256391257V38.0ZM43.3623977259174 38.0Q43.4043977259174 36.93495406781882 43.41524719635025 35.86281371425092Q43.426096666783096 34.79067336068302 43.42618338086829 33.685543183114376Q43.42627009495348 32.580413005545736 43.42627009495348 31.48823434919119V30.576903163015842Q43.42627009495348 29.48645735234373 43.42618338086829 28.393733448627906Q43.426096666783096 27.301009544912084 43.415333910435436 26.21038769197751Q43.40457115408778 25.119765839042934 43.36257115408778 24.05474645996094H46.18514312744141Q46.163617614746094 25.099317904837427 46.142617614746094 26.18967464329302Q46.12161761474609 27.280031381748614 46.1215309006609 28.372316742815077Q46.12144418657571 29.46460210388154 46.12144418657571 30.576903163015842V31.848796019025148Q46.12144418657571 32.8259031580463 46.1215309006609 33.82886459424719Q46.12161761474609 34.83182603044808 46.142617614746094 35.87304780004342Q46.163617614746094 36.914269569638776 46.18514312744141 38.0ZM44.76244479047507 32.5681393834576V31.50434027893096H47.14583584272116Q48.265861050240694 31.50434027893096 48.9654000348337 31.093161893267183Q49.664939019426704 30.681983507603405 49.99689449428022 29.93655025995347Q50.328849969133735 29.19111701230354 50.328849969133735 28.219142333984372Q50.328849969133735 26.719222818516194 49.52129973720014 25.91860630166158Q48.71374950526655 25.117989784806966 47.06200927089155 25.117989784806966H44.76244479047507V24.05474645996094H47.281131301008166Q49.25404339747876 24.05474645996094 50.50268285635859 24.57853975398466Q51.75132231523842 25.102333048008383 52.358378559134906 26.041855145961044Q52.965434803031386 26.98137724391371 52.965434803031386 28.224664728949584Q52.965434803031386 29.404480349307995 52.38594431409612 30.395104829195013Q51.80645382516086 31.38572930908203 50.4975838092044 31.976934346269815Q49.18871379324794 32.5681393834576 46.976067246355115 32.5681393834576ZM41.62316012250632 25.025620820835233V24.05474645996094H44.779734427578745V25.339737995430827H44.495109894059595Z"/><rect x="24" y="45" width="16" height="2.2" fill="#C28B54"/></svg>
-   <span><span class="brand-name">The Data Pioneer</span><span class="brand-sub">RESEARCH · DATA · PERSPECTIVES</span></span>
-  </a>
-  <button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+  <a class="brand" href="/" aria-label="The Data Pioneer home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" fill="none" stroke="#172B3A" stroke-width="2"/><path fill="#172B3A" d="M13.751304231479764 38.0V37.0291256391257L16.751630739308894 36.71500846453011H17.43874595232308L20.466100183017552 37.0291256391257V38.0ZM15.700899147599937 38.0Q15.742899147599935 36.93495406781882 15.753748618032784 35.86281371425092Q15.764598088465632 34.79067336068302 15.764684802550823 33.685543183114376Q15.764771516636014 32.580413005545736 15.764771516636014 31.48823434919119V30.576903163015842Q15.764771516636014 29.48645735234373 15.764684802550823 28.393733448627906Q15.764598088465632 27.301009544912084 15.753835332117976 26.21038769197751Q15.74307257577032 25.119765839042934 15.701072575770318 24.05474645996094H18.50992699253559Q18.488401479840277 25.099317904837427 18.467401479840277 26.18967464329302Q18.44640147984028 27.280031381748614 18.44631476575509 28.372316742815077Q18.446228051669898 29.46460210388154 18.446228051669898 30.576903163015842V31.481477418474853Q18.446228051669898 32.55993851824105 18.44631476575509 33.65483145215735Q18.44640147984028 34.74972438607365 18.467401479840277 35.832101983293896Q18.488401479840277 36.91447958051413 18.50992699253559 38.0ZM11.051622963517904 27.87371525015682 11.18118343000114 24.05474645996094H23.036573069021106L23.159376604788008 27.87371525015682H21.725568137556316L21.102112423792484 24.061052612304685L22.306810971677304 25.152589219011368H11.904188596628607L13.115644075229763 24.061052612304685L12.492188361465931 27.87371525015682Z M25.59716012250632 38.0V37.0291256391257L28.4691098940596 36.71500846453011H28.740543430261315V38.0ZM27.3363977259174 38.0Q27.3783977259174 36.93495406781882 27.389247196350247 35.855954935956746Q27.400096666783096 34.77695580409467 27.400183380868285 33.63753173505515Q27.400270094953477 32.49810766601563 27.400270094953477 31.323623670130967V30.576903163015842Q27.400270094953477 29.485076591186225 27.400183380868285 28.394437105756253Q27.400096666783096 27.30379762032628 27.38933391043544 26.211795006234198Q27.378571154087783 25.119792392142116 27.336571154087782 24.05474645996094H30.159143127441407Q30.137617614746095 25.099317904837427 30.116617614746094 26.18794205357134Q30.095617614746093 27.276566202305254 30.095530900660904 28.370584153093397Q30.095444186575712 29.46460210388154 30.095444186575712 30.576903163015842V31.316866739414632Q30.095444186575712 32.47763317871094 30.095530900660904 33.60682000409812Q30.095617614746093 34.7360068294853 30.116617614746094 35.825243204999715Q30.137617614746095 36.91447958051413 30.159143127441407 38.0ZM28.74746487252414 38.0V36.92303911856562H31.344026551775634Q32.7680327565223 36.92303911856562 33.7735432272777 36.22729195992649Q34.779053698033096 35.53154480128735 35.31455049368739 34.21860994912311Q35.85004728934169 32.90567509695887 35.85004728934169 31.03451251220703Q35.85004728934169 28.15465777736157 34.680808014657345 26.63632378108427Q33.51156873997301 25.117989784806966 31.46372296290845 25.117989784806966H28.74746487252414V24.05474645996094H31.78876193062961Q33.90678346313536 24.05474645996094 35.47180769409239 24.880503390677273Q37.03683192504943 25.706260321393607 37.89608457288519 27.25672617544979Q38.755337220720946 28.80719202950597 38.755337220720946 31.019958081752062Q38.755337220720946 33.253306287318466 37.81945373038202 34.811049356602126Q36.883570240043106 36.36879242588579 35.22908249843121 37.1843962129429Q33.57459475681931 38.0 31.411489654280246 38.0ZM25.59716012250632 25.025620820835233V24.05474645996094H28.740543430261315V25.339737995430827H28.4691098940596Z M41.62316012250632 38.0V37.0291256391257L44.495109894059595 36.71500846453011H45.20215427106619L48.07971648228168 37.0291256391257V38.0ZM43.3623977259174 38.0Q43.4043977259174 36.93495406781882 43.41524719635025 35.86281371425092Q43.426096666783096 34.79067336068302 43.42618338086829 33.685543183114376Q43.42627009495348 32.580413005545736 43.42627009495348 31.48823434919119V30.576903163015842Q43.42627009495348 29.48645735234373 43.42618338086829 28.393733448627906Q43.426096666783096 27.301009544912084 43.415333910435436 26.21038769197751Q43.40457115408778 25.119765839042934 43.36257115408778 24.05474645996094H46.18514312744141Q46.163617614746094 25.099317904837427 46.142617614746094 26.18967464329302Q46.12161761474609 27.280031381748614 46.1215309006609 28.372316742815077Q46.12144418657571 29.46460210388154 46.12144418657571 30.576903163015842V31.848796019025148Q46.12144418657571 32.8259031580463 46.1215309006609 33.82886459424719Q46.12161761474609 34.83182603044808 46.142617614746094 35.87304780004342Q46.163617614746094 36.914269569638776 46.18514312744141 38.0ZM44.76244479047507 32.5681393834576V31.50434027893096H47.14583584272116Q48.265861050240694 31.50434027893096 48.9654000348337 31.093161893267183Q49.664939019426704 30.681983507603405 49.99689449428022 29.93655025995347Q50.328849969133735 29.19111701230354 50.328849969133735 28.219142333984372Q50.328849969133735 26.719222818516194 49.52129973720014 25.91860630166158Q48.71374950526655 25.117989784806966 47.06200927089155 25.117989784806966H44.76244479047507V24.05474645996094H47.281131301008166Q49.25404339747876 24.05474645996094 50.50268285635859 24.57853975398466Q51.75132231523842 25.102333048008383 52.358378559134906 26.041855145961044Q52.965434803031386 26.98137724391371 52.965434803031386 28.224664728949584Q52.965434803031386 29.404480349307995 52.38594431409612 30.395104829195013Q51.80645382516086 31.38572930908203 50.4975838092044 31.976934346269815Q49.18871379324794 32.5681393834576 46.976067246355115 32.5681393834576ZM41.62316012250632 25.025620820835233V24.05474645996094H44.779734427578745V25.339737995430827H44.495109894059595Z"/><rect x="24" y="45" width="16" height="2.2" fill="#C28B54"/></svg><span><span class="brand-name">The Data Pioneer</span><span class="brand-sub">RESEARCH · DATA · PERSPECTIVES</span></span></a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav class="navlinks" aria-label="Main navigation">
-   <a href="#research">Research</a><a href="#reports">Reports</a><a href="#explorer">Data Explorer</a><a href="#methods">Methods</a><a href="#about">About</a>
+<a href="/research/">Research</a><a href="/publications/">Publications</a><a href="/data/">Data &amp; Maps</a><a href="/methods/">Methods</a><a href="/about/">About</a>   <a class="only-mobile" href="/contact/">Contact</a>
   </nav>
-  <a class="nav-cta" href="#contact">GET IN TOUCH ↗</a>
+  <a class="nav-cta" href="/contact/">GET IN TOUCH ↗</a>
  </div>
 </header>
-<main id="home">
+<main id="main">
 <section class="hero">
  <div class="wrap hero-grid">
   <div>
-   <div class="eyebrow">Independent research & data intelligence</div>
+   <div class="eyebrow">Independent research &amp; data intelligence</div>
    <h1>India, understood through <em>evidence.</em></h1>
-   <p class="hero-copy">We transform complex datasets into meaningful research, visual insights and evidence-based perspectives on India's development.</p>
-   <div class="hero-actions"><a class="btn" href="#research">EXPLORE RESEARCH <span>↗</span></a><a class="text-link" href="#reports">VIEW PUBLICATIONS</a></div>
+   <p class="hero-copy">The Data Pioneer is an independent research initiative by Harsh Vardhan Tyagi. It turns complex public datasets into clear research, visual insights and evidence on India's development.</p>
+   <div class="hero-actions"><a class="btn" href="/research/">EXPLORE RESEARCH <span>↗</span></a><a class="text-link" href="/publications/">VIEW PUBLICATIONS</a></div>
   </div>
   <div class="hero-art">
    <div class="art-top"><span>THE DATA PIONEER / FIELD NOTES</span><span>01 — INDIA</span></div>
    <div class="art-title">Reading the country through <span>data.</span></div>
-   <div class="map-graphic">
+<div class="map-graphic">
     <svg viewBox="0 0 520 340" fill="none" preserveAspectRatio="xMidYMid meet" aria-label="Abstract map-inspired data illustration">
      <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#A7C7BB" opacity=".65"/></pattern></defs>
      <path d="M118 14L160 29L183 55L218 62L237 91L270 104L291 134L320 147L331 183L361 208L350 244L328 264L313 301L283 326L264 300L245 273L221 258L205 226L176 211L159 179L131 164L112 132L84 111L91 79L72 55Z" fill="url(#dots)" stroke="#9DC8BB" stroke-width="1.4"/>
      <path d="M117 84L183 55M131 164L218 62M159 179L270 104M176 211L291 134M205 226L320 147M245 273L331 183M91 79L237 91M112 132L264 300" stroke="#9DC8BB" stroke-opacity=".38" stroke-width="1"/>
      <g fill="#C28B54"><circle cx="183" cy="55" r="4"/><circle cx="270" cy="104" r="4"/><circle cx="205" cy="226" r="4"/><circle cx="331" cy="183" r="4"/></g>
      <g stroke="#C28B54" stroke-width="1.3" stroke-dasharray="4 5" opacity=".9"><path d="M183 55L270 104L331 183"/><path d="M205 226L270 104"/></g>
-     <path d="M365 70H485M390 95H485M410 120H485" stroke="#9DC8BB" stroke-opacity=".35"/>
-     <text x="368" y="58" fill="#C8D2CC" font-size="9" font-family="monospace">SPATIAL SIGNALS</text>
-     <text x="368" y="87" fill="#C8D2CC" font-size="8" font-family="monospace">DISTRICT LEVEL</text>
-     <text x="368" y="112" fill="#C8D2CC" font-size="8" font-family="monospace">INDICATOR SERIES</text>
     </svg>
-   </div>
-   <div class="float-note"><strong>01 / 08</strong><span>STATES IN FOCUS<br>RESEARCH SERIES</span></div>
+   </div>   <div class="float-note"><strong>06</strong><span>RESEARCH THEMES<br>ONE STANDARD OF EVIDENCE</span></div>
    <div class="art-foot"><span>OBSERVE · ANALYSE · UNDERSTAND</span><span>EST. 2026</span></div>
   </div>
  </div>
 </section>
 <div class="strip"><div class="wrap strip-inner"><span class="strip-label">BUILT ON EVIDENCE FROM</span><div class="strip-items"><span>CENSUS</span><span>PLFS</span><span>NFHS</span><span>ASUSE</span><span>UDISE+</span><span>AISHE</span></div></div></div>
+
 <section class="section" id="research">
  <div class="wrap">
-  <div class="section-head"><div><div class="kicker">01 / Areas of inquiry</div><h2>Research that connects<br>people, policy and place.</h2></div><p class="section-intro">Explore the forces shaping India's development through carefully sourced data, grounded analysis and a focus on lived realities.</p></div>
+  <div class="section-head"><div><div class="kicker">01 / Areas of inquiry</div><h2>Research that connects<br>people, policy and place.</h2></div><p class="section-intro">Six themes, each studied through carefully sourced data, grounded analysis and a focus on lived realities.</p></div>
   <div class="research-grid">
-   <a class="topic" href="#reports"><span class="topic-no">01 / GOVERNANCE</span><span class="topic-arrow">↗</span><h3>Public Policy & Governance</h3><p>Institutions, public services and the systems shaping development.</p></a>
-   <a class="topic" href="#reports"><span class="topic-no">02 / ECONOMY</span><span class="topic-arrow">↗</span><h3>Livelihoods & Employment</h3><p>Work, wages, enterprises and changing rural economies.</p></a>
-   <a class="topic" href="#reports"><span class="topic-no">03 / COMMUNITIES</span><span class="topic-arrow">↗</span><h3>Tribal & Rural Development</h3><p>Regional disparities, community wellbeing and inclusion.</p></a>
-   <a class="topic" href="#reports"><span class="topic-no">04 / HUMAN DEVELOPMENT</span><span class="topic-arrow">↗</span><h3>Education & Skills</h3><p>Access, learning outcomes and pathways to opportunity.</p></a>
-   <a class="topic" href="#reports"><span class="topic-no">05 / WELLBEING</span><span class="topic-arrow">↗</span><h3>Health & Social Development</h3><p>Health systems, social protection and quality of life.</p></a>
-   <a class="topic" href="#reports"><span class="topic-no">06 / ENVIRONMENT</span><span class="topic-arrow">↗</span><h3>Environment & Natural Resources</h3><p>Water, forests, land and the sustainability of communities.</p></a>
-  </div>
+<a class="topic" href="/research/governance/"><span class="topic-no">01 / GOVERNANCE</span><span class="topic-arrow">↗</span><h3>Public Policy &amp; Governance</h3><p>Institutions, public services and the systems shaping development.</p></a><a class="topic" href="/research/livelihoods/"><span class="topic-no">02 / ECONOMY</span><span class="topic-arrow">↗</span><h3>Livelihoods &amp; Employment</h3><p>Work, wages, enterprises and changing rural economies.</p></a><a class="topic" href="/research/tribal-rural/"><span class="topic-no">03 / COMMUNITIES</span><span class="topic-arrow">↗</span><h3>Tribal &amp; Rural Development</h3><p>Regional disparities, community wellbeing and inclusion.</p></a><a class="topic" href="/research/education/"><span class="topic-no">04 / HUMAN DEVELOPMENT</span><span class="topic-arrow">↗</span><h3>Education &amp; Skills</h3><p>Access, learning outcomes and pathways to opportunity.</p></a><a class="topic" href="/research/health/"><span class="topic-no">05 / WELLBEING</span><span class="topic-arrow">↗</span><h3>Health &amp; Social Development</h3><p>Health systems, social protection and quality of life.</p></a><a class="topic" href="/research/environment/"><span class="topic-no">06 / ENVIRONMENT</span><span class="topic-arrow">↗</span><h3>Environment &amp; Natural Resources</h3><p>Water, forests, land and the sustainability of communities.</p></a>  </div>
  </div>
 </section>
-<!-- Featured research hidden until the first real report is published.
-<section class="feature" id="reports">
- <div class="wrap feature-grid">
-  <div class="feature-visual"><div class="small">FEATURED RESEARCH / INDIA</div><div class="big">Beyond the numbers.</div>
-   <svg viewBox="0 0 420 260" fill="none"><path d="M0 225L58 190L108 205L160 142L210 162L270 82L325 104L420 18" stroke="#E8D8BD" stroke-width="2"/><path d="M0 225L58 190L108 205L160 142L210 162L270 82L325 104L420 18V260H0Z" fill="#D8E9DF" fill-opacity=".13"/><g fill="#C28B54"><circle cx="58" cy="190" r="5"/><circle cx="160" cy="142" r="5"/><circle cx="270" cy="82" r="5"/><circle cx="420" cy="18" r="5"/></g><path d="M0 245H420M0 205H420M0 165H420M0 125H420" stroke="#FFFFFF" stroke-opacity=".22" stroke-dasharray="3 6"/></svg>
-  </div>
-  <div class="feature-copy"><div class="kicker">Featured research / 2026</div><h2>Understanding development across India's diverse communities.</h2><p>A multidimensional research approach connecting environment, social development and economic opportunity. Explore how district-level evidence can reveal patterns that national averages often conceal.</p><div class="meta">RESEARCH SERIES · INDIA · MULTI-STATE</div><div style="margin-top:25px"><a class="btn" href="#contact">EXPLORE THE RESEARCH <span>↗</span></a></div></div>
- </div>
-</section>
--->
-<section class="section" id="reports">
+
+
+<section class="section" id="publications">
  <div class="wrap">
-  <div class="section-head"><div><div class="kicker">02 / Latest thinking</div><h2>Ideas, evidence<br>and perspectives.</h2></div><p class="section-intro">A growing library of research reports, analytical notes and visual stories built from credible public datasets.</p></div>
+  <div class="section-head"><div><div class="kicker">02 / Latest publications</div><h2>Ideas, evidence<br>and perspectives.</h2></div><p class="section-intro">Research reports, articles, visual stories and research briefs built from credible public datasets. <a href="/publications/" style="color:var(--teal);font-weight:600">See all ↗</a></p></div>
   <div class="publications">
-   <!-- Sample cards hidden until real reports are added:
-   <article class="pub"><div class="pub-type">Research report / Development</div><h3>Beyond state averages: a district-level view of development</h3><p>Why local patterns and regional context matter when interpreting development indicators.</p><a href="#contact">READ THE REPORT ↗</a></article>
-   <article class="pub"><div class="pub-type">Data story / Livelihoods</div><h3>Understanding work, employment and rural livelihoods</h3><p>Exploring the changing nature of work through household and labour-market data.</p><a href="#contact">EXPLORE THE STORY ↗</a></article>
-   -->
-   <article class="pub"><div class="pub-type">Coming soon</div><h3>First reports are in preparation</h3><p>Research reports and data stories on livelihoods, rural and tribal development, education and health will appear here as they are published.</p><a href="#contact">GET NOTIFIED ↗</a></article>
-   <article class="pub"><div class="pub-type">Methods / Data practice</div><h3>From official datasets to meaningful evidence</h3><p>A transparent approach to sources, definitions, denominators and interpretation.</p><a href="#methods">DISCOVER THE METHOD ↗</a></article>
+   <article class="pub"><div class="pub-type">Coming soon</div><h3>First publications are in preparation</h3><p>Research on livelihoods, rural and tribal development, education and health will appear here as it is published.</p><a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener">FOLLOW FOR UPDATES ↗</a></article>
+   <article class="pub"><div class="pub-type">Methods / Data practice</div><h3>From official datasets to meaningful evidence</h3><p>A transparent approach to sources, definitions, denominators and interpretation.</p><a href="/methods/">DISCOVER THE METHOD ↗</a></article>
   </div>
  </div>
 </section>
-<section class="data-band" id="explorer">
+
+<section class="data-band">
  <div class="wrap data-grid">
-  <div><div class="kicker" style="color:#9DC8BB">03 / Data intelligence</div><h2>See the patterns.<br>Explore the evidence.</h2><p>Move beyond static tables. Discover how interactive charts, comparisons and spatial analysis can make complex development data easier to understand.</p><a class="btn" href="#contact">ENTER DATA EXPLORER <span>↗</span></a></div>
-  <div class="data-list"><div class="data-row"><span>District-level comparisons</span><span>01 / EXPLORE</span></div><div class="data-row"><span>Interactive statistical charts</span><span>02 / VISUALISE</span></div><div class="data-row"><span>GIS & spatial intelligence</span><span>03 / MAP</span></div><div class="data-row"><span>Downloadable data resources</span><span>04 / ACCESS</span></div></div>
+  <div><div class="kicker" style="color:#9DC8BB">03 / Data &amp; Maps · In development</div><h2>See the patterns.<br>Explore the evidence.</h2><p>An interactive space for indicators, state and district comparisons and maps is being built. Until it opens, charts appear inside each publication.</p><a class="btn" href="/data/">SEE WHAT'S COMING <span>↗</span></a></div>
+  <div class="data-list"><div class="data-row"><span>Indicator explorer</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>State and district comparisons</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Maps (GIS)</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Downloadable data</span><span class="soon">IN DEVELOPMENT</span></div></div>
  </div>
 </section>
-<section class="section" id="methods">
+
+<section class="section">
  <div class="wrap">
   <div class="kicker">04 / Research standards</div><h2>Careful with data.<br>Clear about evidence.</h2>
-  <p class="section-intro" style="margin-top:18px">Good research starts with transparent methods. Every dataset needs context; every indicator needs a definition.</p>
+  <p class="section-intro" style="margin-top:18px">Good research starts with transparent methods. Every dataset needs context; every indicator needs a definition. <a href="/methods/" style="color:var(--teal);font-weight:600">Read the methods ↗</a></p>
   <div class="methods">
    <div class="method"><b>01. Source</b><p>Prioritise official datasets and clearly identify the original source.</p></div>
    <div class="method"><b>02. Context</b><p>Check reference years, definitions, coverage and denominators.</p></div>
@@ -238,13 +108,22 @@ footer{background:#10212D;color:#E9EEE9;padding:50px 0 25px}
   </div>
  </div>
 </section>
-<section class="cta" id="contact"><div class="wrap cta-inner"><div><div class="kicker" style="color:#D8E9DF">Continue the conversation</div><h2>Better data. Deeper understanding. Informed decisions.</h2><p>For research collaborations, data enquiries and conversations on India's development.</p><p style="margin-top:10px">Email: <a href="mailto:thedatapioneer.team@gmail.com" style="color:inherit;text-decoration:underline;overflow-wrap:anywhere">thedatapioneer.team@gmail.com</a> · Instagram: <a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@thedata.pioneer</a></p></div><a class="btn" href="mailto:thedatapioneer.team@gmail.com">GET IN TOUCH <span>↗</span></a></div></section>
-</main>
-<footer id="about"><div class="wrap">
- <div class="footer-top"><div><div class="footer-brand"><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" fill="none" stroke="#F5F3ED" stroke-width="2"/><path fill="#F5F3ED" d="M13.751304231479764 38.0V37.0291256391257L16.751630739308894 36.71500846453011H17.43874595232308L20.466100183017552 37.0291256391257V38.0ZM15.700899147599937 38.0Q15.742899147599935 36.93495406781882 15.753748618032784 35.86281371425092Q15.764598088465632 34.79067336068302 15.764684802550823 33.685543183114376Q15.764771516636014 32.580413005545736 15.764771516636014 31.48823434919119V30.576903163015842Q15.764771516636014 29.48645735234373 15.764684802550823 28.393733448627906Q15.764598088465632 27.301009544912084 15.753835332117976 26.21038769197751Q15.74307257577032 25.119765839042934 15.701072575770318 24.05474645996094H18.50992699253559Q18.488401479840277 25.099317904837427 18.467401479840277 26.18967464329302Q18.44640147984028 27.280031381748614 18.44631476575509 28.372316742815077Q18.446228051669898 29.46460210388154 18.446228051669898 30.576903163015842V31.481477418474853Q18.446228051669898 32.55993851824105 18.44631476575509 33.65483145215735Q18.44640147984028 34.74972438607365 18.467401479840277 35.832101983293896Q18.488401479840277 36.91447958051413 18.50992699253559 38.0ZM11.051622963517904 27.87371525015682 11.18118343000114 24.05474645996094H23.036573069021106L23.159376604788008 27.87371525015682H21.725568137556316L21.102112423792484 24.061052612304685L22.306810971677304 25.152589219011368H11.904188596628607L13.115644075229763 24.061052612304685L12.492188361465931 27.87371525015682Z M25.59716012250632 38.0V37.0291256391257L28.4691098940596 36.71500846453011H28.740543430261315V38.0ZM27.3363977259174 38.0Q27.3783977259174 36.93495406781882 27.389247196350247 35.855954935956746Q27.400096666783096 34.77695580409467 27.400183380868285 33.63753173505515Q27.400270094953477 32.49810766601563 27.400270094953477 31.323623670130967V30.576903163015842Q27.400270094953477 29.485076591186225 27.400183380868285 28.394437105756253Q27.400096666783096 27.30379762032628 27.38933391043544 26.211795006234198Q27.378571154087783 25.119792392142116 27.336571154087782 24.05474645996094H30.159143127441407Q30.137617614746095 25.099317904837427 30.116617614746094 26.18794205357134Q30.095617614746093 27.276566202305254 30.095530900660904 28.370584153093397Q30.095444186575712 29.46460210388154 30.095444186575712 30.576903163015842V31.316866739414632Q30.095444186575712 32.47763317871094 30.095530900660904 33.60682000409812Q30.095617614746093 34.7360068294853 30.116617614746094 35.825243204999715Q30.137617614746095 36.91447958051413 30.159143127441407 38.0ZM28.74746487252414 38.0V36.92303911856562H31.344026551775634Q32.7680327565223 36.92303911856562 33.7735432272777 36.22729195992649Q34.779053698033096 35.53154480128735 35.31455049368739 34.21860994912311Q35.85004728934169 32.90567509695887 35.85004728934169 31.03451251220703Q35.85004728934169 28.15465777736157 34.680808014657345 26.63632378108427Q33.51156873997301 25.117989784806966 31.46372296290845 25.117989784806966H28.74746487252414V24.05474645996094H31.78876193062961Q33.90678346313536 24.05474645996094 35.47180769409239 24.880503390677273Q37.03683192504943 25.706260321393607 37.89608457288519 27.25672617544979Q38.755337220720946 28.80719202950597 38.755337220720946 31.019958081752062Q38.755337220720946 33.253306287318466 37.81945373038202 34.811049356602126Q36.883570240043106 36.36879242588579 35.22908249843121 37.1843962129429Q33.57459475681931 38.0 31.411489654280246 38.0ZM25.59716012250632 25.025620820835233V24.05474645996094H28.740543430261315V25.339737995430827H28.4691098940596Z M41.62316012250632 38.0V37.0291256391257L44.495109894059595 36.71500846453011H45.20215427106619L48.07971648228168 37.0291256391257V38.0ZM43.3623977259174 38.0Q43.4043977259174 36.93495406781882 43.41524719635025 35.86281371425092Q43.426096666783096 34.79067336068302 43.42618338086829 33.685543183114376Q43.42627009495348 32.580413005545736 43.42627009495348 31.48823434919119V30.576903163015842Q43.42627009495348 29.48645735234373 43.42618338086829 28.393733448627906Q43.426096666783096 27.301009544912084 43.415333910435436 26.21038769197751Q43.40457115408778 25.119765839042934 43.36257115408778 24.05474645996094H46.18514312744141Q46.163617614746094 25.099317904837427 46.142617614746094 26.18967464329302Q46.12161761474609 27.280031381748614 46.1215309006609 28.372316742815077Q46.12144418657571 29.46460210388154 46.12144418657571 30.576903163015842V31.848796019025148Q46.12144418657571 32.8259031580463 46.1215309006609 33.82886459424719Q46.12161761474609 34.83182603044808 46.142617614746094 35.87304780004342Q46.163617614746094 36.914269569638776 46.18514312744141 38.0ZM44.76244479047507 32.5681393834576V31.50434027893096H47.14583584272116Q48.265861050240694 31.50434027893096 48.9654000348337 31.093161893267183Q49.664939019426704 30.681983507603405 49.99689449428022 29.93655025995347Q50.328849969133735 29.19111701230354 50.328849969133735 28.219142333984372Q50.328849969133735 26.719222818516194 49.52129973720014 25.91860630166158Q48.71374950526655 25.117989784806966 47.06200927089155 25.117989784806966H44.76244479047507V24.05474645996094H47.281131301008166Q49.25404339747876 24.05474645996094 50.50268285635859 24.57853975398466Q51.75132231523842 25.102333048008383 52.358378559134906 26.041855145961044Q52.965434803031386 26.98137724391371 52.965434803031386 28.224664728949584Q52.965434803031386 29.404480349307995 52.38594431409612 30.395104829195013Q51.80645382516086 31.38572930908203 50.4975838092044 31.976934346269815Q49.18871379324794 32.5681393834576 46.976067246355115 32.5681393834576ZM41.62316012250632 25.025620820835233V24.05474645996094H44.779734427578745V25.339737995430827H44.495109894059595Z"/><rect x="24" y="45" width="16" height="2.2" fill="#C28B54"/></svg><span>The Data Pioneer.</span></div><div class="footer-desc">Independent research and data intelligence on public policy, livelihoods and development in India.</div></div>
-  <div class="footer-links"><div class="footer-col"><b>EXPLORE</b><a href="#research">Research</a><a href="#reports">Reports</a><a href="#explorer">Data Explorer</a><a href="#methods">Methods</a></div><div class="footer-col"><b>CONNECT</b><a href="#contact">Contact</a><a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener">Instagram</a><a href="#about">About</a></div></div>
+
+<section class="section" style="padding-top:0">
+ <div class="wrap about-mini">
+  <div><div class="kicker">05 / About</div><h2>An independent research initiative.</h2></div>
+  <div><p>The Data Pioneer is run by <b style="color:var(--ink)">Harsh Vardhan Tyagi</b>, a researcher based in New Delhi who works with large official datasets on public policy, livelihoods and development in India.</p><p>Every publication shows its sources and method, so readers can check the evidence for themselves.</p><a class="text-link" href="/about/">MORE ABOUT THE DATA PIONEER</a></div>
  </div>
- <div class="footer-bottom"><span>© 2026 THE DATA PIONEER. ALL RIGHTS RESERVED.</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
+</section>
+
+<section class="cta"><div class="wrap cta-inner"><div><div class="kicker" style="color:#D8E9DF">Continue the conversation</div><h2>Better data. Deeper understanding. Informed decisions.</h2><p>For research collaborations, data enquiries and conversations on India's development.</p><p style="margin-top:10px">Email: <a href="mailto:thedatapioneer.team@gmail.com" style="color:inherit;text-decoration:underline;overflow-wrap:anywhere">thedatapioneer.team@gmail.com</a> · Instagram: <a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@thedata.pioneer</a></p></div><a class="btn" href="/contact/">GET IN TOUCH <span>↗</span></a></div></section>
+</main>
+<footer><div class="wrap">
+ <div class="footer-top"><div><div class="footer-brand"><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" fill="none" stroke="#F5F3ED" stroke-width="2"/><path fill="#F5F3ED" d="M13.751304231479764 38.0V37.0291256391257L16.751630739308894 36.71500846453011H17.43874595232308L20.466100183017552 37.0291256391257V38.0ZM15.700899147599937 38.0Q15.742899147599935 36.93495406781882 15.753748618032784 35.86281371425092Q15.764598088465632 34.79067336068302 15.764684802550823 33.685543183114376Q15.764771516636014 32.580413005545736 15.764771516636014 31.48823434919119V30.576903163015842Q15.764771516636014 29.48645735234373 15.764684802550823 28.393733448627906Q15.764598088465632 27.301009544912084 15.753835332117976 26.21038769197751Q15.74307257577032 25.119765839042934 15.701072575770318 24.05474645996094H18.50992699253559Q18.488401479840277 25.099317904837427 18.467401479840277 26.18967464329302Q18.44640147984028 27.280031381748614 18.44631476575509 28.372316742815077Q18.446228051669898 29.46460210388154 18.446228051669898 30.576903163015842V31.481477418474853Q18.446228051669898 32.55993851824105 18.44631476575509 33.65483145215735Q18.44640147984028 34.74972438607365 18.467401479840277 35.832101983293896Q18.488401479840277 36.91447958051413 18.50992699253559 38.0ZM11.051622963517904 27.87371525015682 11.18118343000114 24.05474645996094H23.036573069021106L23.159376604788008 27.87371525015682H21.725568137556316L21.102112423792484 24.061052612304685L22.306810971677304 25.152589219011368H11.904188596628607L13.115644075229763 24.061052612304685L12.492188361465931 27.87371525015682Z M25.59716012250632 38.0V37.0291256391257L28.4691098940596 36.71500846453011H28.740543430261315V38.0ZM27.3363977259174 38.0Q27.3783977259174 36.93495406781882 27.389247196350247 35.855954935956746Q27.400096666783096 34.77695580409467 27.400183380868285 33.63753173505515Q27.400270094953477 32.49810766601563 27.400270094953477 31.323623670130967V30.576903163015842Q27.400270094953477 29.485076591186225 27.400183380868285 28.394437105756253Q27.400096666783096 27.30379762032628 27.38933391043544 26.211795006234198Q27.378571154087783 25.119792392142116 27.336571154087782 24.05474645996094H30.159143127441407Q30.137617614746095 25.099317904837427 30.116617614746094 26.18794205357134Q30.095617614746093 27.276566202305254 30.095530900660904 28.370584153093397Q30.095444186575712 29.46460210388154 30.095444186575712 30.576903163015842V31.316866739414632Q30.095444186575712 32.47763317871094 30.095530900660904 33.60682000409812Q30.095617614746093 34.7360068294853 30.116617614746094 35.825243204999715Q30.137617614746095 36.91447958051413 30.159143127441407 38.0ZM28.74746487252414 38.0V36.92303911856562H31.344026551775634Q32.7680327565223 36.92303911856562 33.7735432272777 36.22729195992649Q34.779053698033096 35.53154480128735 35.31455049368739 34.21860994912311Q35.85004728934169 32.90567509695887 35.85004728934169 31.03451251220703Q35.85004728934169 28.15465777736157 34.680808014657345 26.63632378108427Q33.51156873997301 25.117989784806966 31.46372296290845 25.117989784806966H28.74746487252414V24.05474645996094H31.78876193062961Q33.90678346313536 24.05474645996094 35.47180769409239 24.880503390677273Q37.03683192504943 25.706260321393607 37.89608457288519 27.25672617544979Q38.755337220720946 28.80719202950597 38.755337220720946 31.019958081752062Q38.755337220720946 33.253306287318466 37.81945373038202 34.811049356602126Q36.883570240043106 36.36879242588579 35.22908249843121 37.1843962129429Q33.57459475681931 38.0 31.411489654280246 38.0ZM25.59716012250632 25.025620820835233V24.05474645996094H28.740543430261315V25.339737995430827H28.4691098940596Z M41.62316012250632 38.0V37.0291256391257L44.495109894059595 36.71500846453011H45.20215427106619L48.07971648228168 37.0291256391257V38.0ZM43.3623977259174 38.0Q43.4043977259174 36.93495406781882 43.41524719635025 35.86281371425092Q43.426096666783096 34.79067336068302 43.42618338086829 33.685543183114376Q43.42627009495348 32.580413005545736 43.42627009495348 31.48823434919119V30.576903163015842Q43.42627009495348 29.48645735234373 43.42618338086829 28.393733448627906Q43.426096666783096 27.301009544912084 43.415333910435436 26.21038769197751Q43.40457115408778 25.119765839042934 43.36257115408778 24.05474645996094H46.18514312744141Q46.163617614746094 25.099317904837427 46.142617614746094 26.18967464329302Q46.12161761474609 27.280031381748614 46.1215309006609 28.372316742815077Q46.12144418657571 29.46460210388154 46.12144418657571 30.576903163015842V31.848796019025148Q46.12144418657571 32.8259031580463 46.1215309006609 33.82886459424719Q46.12161761474609 34.83182603044808 46.142617614746094 35.87304780004342Q46.163617614746094 36.914269569638776 46.18514312744141 38.0ZM44.76244479047507 32.5681393834576V31.50434027893096H47.14583584272116Q48.265861050240694 31.50434027893096 48.9654000348337 31.093161893267183Q49.664939019426704 30.681983507603405 49.99689449428022 29.93655025995347Q50.328849969133735 29.19111701230354 50.328849969133735 28.219142333984372Q50.328849969133735 26.719222818516194 49.52129973720014 25.91860630166158Q48.71374950526655 25.117989784806966 47.06200927089155 25.117989784806966H44.76244479047507V24.05474645996094H47.281131301008166Q49.25404339747876 24.05474645996094 50.50268285635859 24.57853975398466Q51.75132231523842 25.102333048008383 52.358378559134906 26.041855145961044Q52.965434803031386 26.98137724391371 52.965434803031386 28.224664728949584Q52.965434803031386 29.404480349307995 52.38594431409612 30.395104829195013Q51.80645382516086 31.38572930908203 50.4975838092044 31.976934346269815Q49.18871379324794 32.5681393834576 46.976067246355115 32.5681393834576ZM41.62316012250632 25.025620820835233V24.05474645996094H44.779734427578745V25.339737995430827H44.495109894059595Z"/><rect x="24" y="45" width="16" height="2.2" fill="#C28B54"/></svg><span>The Data Pioneer.</span></div><div class="footer-desc">Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.</div></div>
+  <div class="footer-links"><div class="footer-col"><b>EXPLORE</b><a href="/research/">Research</a><a href="/publications/">Publications</a><a href="/data/">Data &amp; Maps</a><a href="/methods/">Methods</a></div><div class="footer-col"><b>CONNECT</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener">Instagram</a></div></div>
+ </div>
+ <div class="footer-bottom"><span>© 2026 THE DATA PIONEER · BY HARSH VARDHAN TYAGI</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
 </div></footer>
+<script src="/assets/site.js?v=202612131754" defer></script>
 </body>
 </html>

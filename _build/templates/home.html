@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_parts.html" import pub_card, cta %}
+{% block content %}
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Independent research &amp; data intelligence</div>
+   <h1>India, understood through <em>evidence.</em></h1>
+   <p class="hero-copy">The Data Pioneer is an independent research initiative by Harsh Vardhan Tyagi. It turns complex public datasets into clear research, visual insights and evidence on India's development.</p>
+   <div class="hero-actions"><a class="btn" href="/research/">EXPLORE RESEARCH <span>↗</span></a><a class="text-link" href="/publications/">VIEW PUBLICATIONS</a></div>
+  </div>
+  <div class="hero-art">
+   <div class="art-top"><span>THE DATA PIONEER / FIELD NOTES</span><span>01 — INDIA</span></div>
+   <div class="art-title">Reading the country through <span>data.</span></div>
+   {% include "_art.html" %}
+   <div class="float-note"><strong>06</strong><span>RESEARCH THEMES<br>ONE STANDARD OF EVIDENCE</span></div>
+   <div class="art-foot"><span>OBSERVE · ANALYSE · UNDERSTAND</span><span>EST. 2026</span></div>
+  </div>
+ </div>
+</section>
+<div class="strip"><div class="wrap strip-inner"><span class="strip-label">BUILT ON EVIDENCE FROM</span><div class="strip-items"><span>CENSUS</span><span>PLFS</span><span>NFHS</span><span>ASUSE</span><span>UDISE+</span><span>AISHE</span></div></div></div>
+
+<section class="section" id="research">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">01 / Areas of inquiry</div><h2>Research that connects<br>people, policy and place.</h2></div><p class="section-intro">Six themes, each studied through carefully sourced data, grounded analysis and a focus on lived realities.</p></div>
+  <div class="research-grid">
+   {% for t in themes %}<a class="topic" href="/research/{{ t.slug }}/"><span class="topic-no">{{ t.label | upper }}</span><span class="topic-arrow">↗</span><h3>{{ t.name }}</h3><p>{{ t.short }}</p></a>{% endfor %}
+  </div>
+ </div>
+</section>
+
+{% if featured %}
+<section class="feature">
+ <div class="wrap feature-grid">
+  <div class="feature-visual"><div class="small">FEATURED RESEARCH / {{ featured.theme_short | upper or 'INDIA' }}</div><div class="big">Beyond the numbers.</div>
+   <svg viewBox="0 0 420 260" fill="none" aria-hidden="true"><path d="M0 225L58 190L108 205L160 142L210 162L270 82L325 104L420 18" stroke="#E8D8BD" stroke-width="2"/><path d="M0 225L58 190L108 205L160 142L210 162L270 82L325 104L420 18V260H0Z" fill="#D8E9DF" fill-opacity=".13"/><g fill="#C28B54"><circle cx="58" cy="190" r="5"/><circle cx="160" cy="142" r="5"/><circle cx="270" cy="82" r="5"/><circle cx="420" cy="18" r="5"/></g><path d="M0 245H420M0 205H420M0 165H420M0 125H420" stroke="#FFFFFF" stroke-opacity=".22" stroke-dasharray="3 6"/></svg>
+  </div>
+  <div class="feature-copy"><div class="kicker">Featured {{ featured.type_label | lower }} / {{ featured.date_label }}</div><h2>{{ featured.title }}</h2><p>{{ featured.summary }}</p><div style="margin-top:25px"><a class="btn" href="/publications/{{ featured.slug }}/">READ THE {{ featured.type_word | upper }} <span>↗</span></a></div></div>
+ </div>
+</section>
+{% endif %}
+
+<section class="section" id="publications">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 / Latest publications</div><h2>Ideas, evidence<br>and perspectives.</h2></div><p class="section-intro">Research reports, articles, visual stories and research briefs built from credible public datasets. <a href="/publications/" style="color:var(--teal);font-weight:600">See all ↗</a></p></div>
+  <div class="publications">
+   {% if latest %}
+    {% for p in latest %}{{ pub_card(p) }}{% endfor %}
+   {% else %}
+   <article class="pub"><div class="pub-type">Coming soon</div><h3>First publications are in preparation</h3><p>Research on livelihoods, rural and tribal development, education and health will appear here as it is published.</p><a href="{{ instagram }}" target="_blank" rel="noopener">FOLLOW FOR UPDATES ↗</a></article>
+   <article class="pub"><div class="pub-type">Methods / Data practice</div><h3>From official datasets to meaningful evidence</h3><p>A transparent approach to sources, definitions, denominators and interpretation.</p><a href="/methods/">DISCOVER THE METHOD ↗</a></article>
+   {% endif %}
+  </div>
+ </div>
+</section>
+
+<section class="data-band">
+ <div class="wrap data-grid">
+  <div><div class="kicker" style="color:#9DC8BB">03 / Data &amp; Maps · In development</div><h2>See the patterns.<br>Explore the evidence.</h2><p>An interactive space for indicators, state and district comparisons and maps is being built. Until it opens, charts appear inside each publication.</p><a class="btn" href="/data/">SEE WHAT'S COMING <span>↗</span></a></div>
+  <div class="data-list"><div class="data-row"><span>Indicator explorer</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>State and district comparisons</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Maps (GIS)</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Downloadable data</span><span class="soon">IN DEVELOPMENT</span></div></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap">
+  <div class="kicker">04 / Research standards</div><h2>Careful with data.<br>Clear about evidence.</h2>
+  <p class="section-intro" style="margin-top:18px">Good research starts with transparent methods. Every dataset needs context; every indicator needs a definition. <a href="/methods/" style="color:var(--teal);font-weight:600">Read the methods ↗</a></p>
+  <div class="methods">
+   <div class="method"><b>01. Source</b><p>Prioritise official datasets and clearly identify the original source.</p></div>
+   <div class="method"><b>02. Context</b><p>Check reference years, definitions, coverage and denominators.</p></div>
+   <div class="method"><b>03. Validate</b><p>Cross-check figures and document limitations or inconsistencies.</p></div>
+   <div class="method"><b>04. Explain</b><p>Present findings with clear visuals, interpretation and caveats.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" style="padding-top:0">
+ <div class="wrap about-mini">
+  <div><div class="kicker">05 / About</div><h2>An independent research initiative.</h2></div>
+  <div><p>The Data Pioneer is run by <b style="color:var(--ink)">Harsh Vardhan Tyagi</b>, a researcher based in New Delhi who works with large official datasets on public policy, livelihoods and development in India.</p><p>Every publication shows its sources and method, so readers can check the evidence for themselves.</p><a class="text-link" href="/about/">MORE ABOUT THE DATA PIONEER</a></div>
+ </div>
+</section>
+
+{{ cta(email, instagram) }}
+{% endblock %}

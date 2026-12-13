@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_parts.html" import page_hero, cta %}
+{% block content %}
+{{ page_hero([('Home','/'),('Data & Maps',None)], 'Data & Maps', 'An interactive space to explore indicators, compare states and districts, and read India through maps. It is being built now, and each tool will open here when it is ready.', 'In development') }}
+<section class="section" style="padding-top:56px">
+ <div class="wrap two-1">
+  <div><div class="kicker">What is coming</div><h2 style="font-size:clamp(30px,3.4vw,40px)">Four tools, built one at a time.</h2><p class="lede" style="font-size:15px;margin-top:16px">Each tool will start small, with a few well-documented indicators, and grow from there. Every number will show its definition, year and source.</p></div>
+  <div class="list-rows">
+   <div><b>Indicator explorer</b><p>Pick an indicator and see it by state and over time, with its definition and source.</p></div>
+   <div><b>State and district comparisons</b><p>Compare places side by side, from national averages down to districts.</p></div>
+   <div><b>Maps (GIS)</b><p>District-level maps of key indicators, drawn on the official boundaries of India published by the Survey of India.</p></div>
+   <div><b>Downloadable data</b><p>The clean tables behind each chart, wherever the original source allows them to be shared.</p></div>
+  </div>
+ </div>
+</section>
+<section class="section" style="padding-top:0">
+ <div class="wrap">
+  <div class="kicker">Until then</div>
+  <div class="publications" style="margin-top:18px">
+   <a class="pub" href="/publications/"><div class="pub-type">Publications</div><h3>Charts inside each publication</h3><p>Every report and article carries its own charts and tables, with sources underneath.</p><div class="pub-foot"><span>SEE PUBLICATIONS ↗</span><span></span></div></a>
+   <a class="pub" href="/methods/"><div class="pub-type">Methods</div><h3>How the data is checked</h3><p>Sources, definitions, denominators and limitations, explained in one place.</p><div class="pub-foot"><span>READ THE METHODS ↗</span><span></span></div></a>
+   <a class="pub" href="{{ instagram }}" target="_blank" rel="noopener"><div class="pub-type">Updates</div><h3>Hear when a tool opens</h3><p>New charts, maps and publications are announced on Instagram first.</p><div class="pub-foot"><span>FOLLOW @THEDATA.PIONEER ↗</span><span></span></div></a>
+  </div>
+ </div>
+</section>
+{{ cta(email, instagram) }}
+{% endblock %}

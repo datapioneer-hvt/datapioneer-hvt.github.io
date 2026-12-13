@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_parts.html" import pub_card, cta %}
+{% block content %}
+<section class="page-hero"><div class="wrap">
+ <div class="crumbs"><a href="/publications/">Publications</a> / {{ p.type_label }}{% if p.theme_name %} / <a href="/research/{{ p.theme }}/">{{ p.theme_name }}</a>{% endif %}{% if p.draft %} &nbsp;<span class="badge">Draft preview</span>{% endif %}</div>
+ <h1>{{ p.title }}</h1>
+ <p class="lede">{{ p.summary }}</p>
+ <div class="byline"><span>By {{ p.author }}</span><span>{{ p.date_label }}</span><span>{{ p.minutes }} min read</span></div>
+</div></section>
+<div class="wrap layout">
+ <article>
+  {% if p.findings %}<div class="findings"><h2>Key findings</h2><ol>{% for f in p.findings %}<li>{{ f }}</li>{% endfor %}</ol></div>{% endif %}
+  {% if p.cover %}<figure class="prose" style="margin:0 0 30px"><img src="{{ p.cover }}" alt="{{ p.cover_alt or p.title }}"></figure>{% endif %}
+  <div class="prose">{{ p.html | safe }}</div>
+  {% if p.data %}<div class="prose"><h2>Data sources</h2><ul>{% for d in p.data %}<li>{% if d.url %}<a href="{{ d.url }}" target="_blank" rel="noopener">{{ d.name }}</a>{% else %}{{ d.name }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+ </article>
+ <aside class="side">
+  <h3>Details</h3>
+  <dl><dt>Type</dt><dd>{{ p.type_label }}</dd>{% if p.theme_name %}<dt>Theme</dt><dd>{{ p.theme_name }}</dd>{% endif %}<dt>Published</dt><dd>{{ p.date_label }}</dd><dt>Author</dt><dd>{{ p.author }}</dd></dl>
+  {% if p.pdf %}<h3>Download</h3><a class="btn-line" href="{{ p.pdf }}">DOWNLOAD PDF ↓</a>{% endif %}
+  <h3>How to cite</h3>
+  <p class="cite" id="citeText">{{ p.cite }}</p>
+  <button class="btn-line" type="button" data-copy="citeText">COPY CITATION</button>
+  <h3>Questions or corrections</h3>
+  <p class="note">Write to <a href="mailto:{{ email }}" style="color:var(--teal);overflow-wrap:anywhere">{{ email }}</a></p>
+ </aside>
+</div>
+{% if related %}
+<section class="section" style="padding-top:0"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">Keep reading</div><h2>More publications</h2></div></div>
+ <div class="publications">{% for r in related %}{{ pub_card(r) }}{% endfor %}</div>
+</div></section>
+{% endif %}
+{{ cta(email, instagram) }}
+{% endblock %}

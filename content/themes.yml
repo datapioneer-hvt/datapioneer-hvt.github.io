@@ -1,0 +1,66 @@
+# The six research themes. Order here = order on the website.
+- slug: governance
+  label: "01 / Governance"
+  name: "Public Policy & Governance"
+  short: "Institutions, public services and the systems shaping development."
+  intro: "How public policies and schemes are designed, who they reach, and where benefits get stuck between the budget and the people they are meant for."
+  questions:
+    - "How well do public schemes reach the households they are meant for?"
+    - "Where do money and benefits get stuck between allocation and delivery?"
+    - "How do local institutions, such as panchayats and self-help groups, shape outcomes?"
+  data: ["Union Budget documents", "Scheme dashboards (MIS)", "Local Government Directory"]
+
+- slug: livelihoods
+  label: "02 / Economy"
+  name: "Livelihoods & Employment"
+  short: "Work, wages, enterprises and changing rural economies."
+  intro: "Who has work, what kind of work it is, and how secure it is. This theme also looks at the small, unregistered businesses that employ millions of people."
+  questions:
+    - "Who has work, what kind, and how secure is it?"
+    - "Why are so many young people neither working nor studying?"
+    - "Who lends to small, unregistered businesses, and on what terms?"
+  data: ["PLFS", "ASUSE", "HCES"]
+
+- slug: tribal-rural
+  label: "03 / Communities"
+  name: "Tribal & Rural Development"
+  short: "Regional disparities, community wellbeing and inclusion."
+  intro: "Villages and tribal areas: basic services, water, forests and land, and how these places compare with the rest of their states."
+  questions:
+    - "How do tribal and rural districts compare with others on basic services?"
+    - "What do water, forests and land mean for rural livelihoods?"
+    - "Where are regional gaps widest, and are they closing?"
+  data: ["Census of India 2011", "Water Bodies Census", "India State of Forest Report"]
+
+- slug: education
+  label: "04 / Human development"
+  name: "Education & Skills"
+  short: "Access, learning outcomes and pathways to opportunity."
+  intro: "Access to school and college, what students learn, and how education connects to work."
+  questions:
+    - "At which stage do most students leave education, and why?"
+    - "Do girls and rural students have equal access to higher education?"
+    - "How well do skills and education connect to jobs?"
+  data: ["UDISE+", "AISHE", "PLFS"]
+
+- slug: health
+  label: "05 / Wellbeing"
+  name: "Health & Social Development"
+  short: "Health systems, social protection and quality of life."
+  intro: "Health, nutrition and social protection, and the gaps between districts and social groups."
+  questions:
+    - "How do health and nutrition outcomes differ across districts and groups?"
+    - "How well do social protection schemes reach the households that need them?"
+    - "What do district-level numbers tell us, and where do they need care?"
+  data: ["NFHS", "HMIS", "Scheme dashboards (MIS)"]
+
+- slug: environment
+  label: "06 / Environment"
+  name: "Environment & Natural Resources"
+  short: "Water, forests, land and the sustainability of communities."
+  intro: "Water bodies, forests, groundwater and land, and how they shape the lives and livelihoods of communities that depend on them."
+  questions:
+    - "How are water bodies, forests and groundwater changing?"
+    - "How do environmental conditions shape rural and tribal livelihoods?"
+    - "Which districts face the greatest pressure on natural resources?"
+  data: ["Water Bodies Census", "India State of Forest Report", "CGWB groundwater assessments"]

@@ -1,0 +1,20 @@
+{% macro pub_card(p) -%}
+<a class="pub" href="/publications/{{ p.slug }}/" data-type="{{ p.type }}" data-theme="{{ p.theme }}">
+ <div class="pub-type">{{ p.type_label }}{% if p.theme_name %} / {{ p.theme_short }}{% endif %}</div>
+ <h3>{{ p.title }}</h3>
+ <p>{{ p.summary }}</p>
+ <div class="pub-foot"><span>READ ↗</span><span>{{ p.date_label }}</span></div>
+</a>
+{%- endmacro %}
+
+{% macro cta(email, instagram) -%}
+<section class="cta"><div class="wrap cta-inner"><div><div class="kicker" style="color:#D8E9DF">Continue the conversation</div><h2>Better data. Deeper understanding. Informed decisions.</h2><p>For research collaborations, data enquiries and conversations on India's development.</p><p style="margin-top:10px">Email: <a href="mailto:{{ email }}" style="color:inherit;text-decoration:underline;overflow-wrap:anywhere">{{ email }}</a> · Instagram: <a href="{{ instagram }}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@thedata.pioneer</a></p></div><a class="btn" href="/contact/">GET IN TOUCH <span>↗</span></a></div></section>
+{%- endmacro %}
+
+{% macro page_hero(crumbs, title, lede, badge=None) -%}
+<section class="page-hero"><div class="wrap">
+ <div class="crumbs">{% for c in crumbs %}{% if c[1] %}<a href="{{ c[1] }}">{{ c[0] }}</a>{% else %}{{ c[0] }}{% endif %}{% if not loop.last %} / {% endif %}{% endfor %}{% if badge %} &nbsp;<span class="badge">{{ badge }}</span>{% endif %}</div>
+ <h1>{{ title }}</h1>
+ {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+</div></section>
+{%- endmacro %}

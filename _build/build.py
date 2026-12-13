@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Build The Data Pioneer website.
+
+Usage:
+  python3 _build/build.py                 # build the live site into the repo root
+  python3 _build/build.py --drafts --out /tmp/preview   # preview, including drafts
+
+Content lives in /content:
+  content/themes.yml               the six research themes
+  content/publications/*.md        one file per publication (files starting with "_" are templates)
+Needs: pip install jinja2 markdown pyyaml
+"""
+import argparse, datetime, math, re, shutil
+from pathlib import Path
+
+import markdown
+import yaml
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parent.parent
+BUILD = ROOT / "_build"
+CONTENT = ROOT / "content"
+
+SITE = {
+    "site_url": "https://thedatapioneer.in",
+    "email": "thedatapioneer.team@gmail.com",
+    "instagram": "https://www.instagram.com/thedata.pioneer/",
+    "linkedin": "",  # add the LinkedIn link here when ready
+    "author_cite": "Tyagi, H. V.",
+}
+NAV = [
+    {"key": "research", "label": "Research", "href": "/research/"},
+    {"key": "publications", "label": "Publications", "href": "/publications/"},
+    {"key": "data", "label": "Data & Maps", "href": "/data/"},
+    {"key": "methods", "label": "Methods", "href": "/methods/"},
+    {"key": "about", "label": "About", "href": "/about/"},
+]
+TYPES = {
+    "report": {"label": "Research report", "plural": "Research reports", "word": "report"},
+    "article": {"label": "Article & analysis", "plural": "Articles & analysis", "word": "article"},
+    "visual": {"label": "Visual story", "plural": "Visual stories", "word": "story"},
+    "brief": {"label": "Research brief", "plural": "Research briefs", "word": "brief"},
+}
+STATIC_FILES = ["CNAME", ".nojekyll", "favicon.ico", "favicon.svg", "favicon-16x16.png", "favicon-32x32.png",
+                "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest", "og-image.png",
+                "logo-lockup.svg", "logo-lockup-white.svg", "logo-mark.svg", "logo-mark-white.svg"]
+STATIC_DIRS = ["files", "images"]
+
+
+def read_front(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", text, re.S)
+    if not m:
+        raise SystemExit(f"{path.name}: missing front matter between --- lines")
+    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+
+
+def fmt_date(d):
+    return f"{d.day} {d.strftime('%b %Y')}"
+
+
+def load(include_drafts):
+    themes = yaml.safe_load((CONTENT / "themes.yml").read_text(encoding="utf-8"))
+    tmap = {t["slug"]: t for t in themes}
+    pubs = []
+    for f in sorted((CONTENT / "publications").glob("*.md")):
+        meta, body = read_front(f)
+        is_template = f.name.startswith("_")
+        draft = bool(meta.get("draft")) or is_template
+        if draft and not include_drafts:
+            continue
+        slug = meta.get("slug") or f.stem.lstrip("_")
+        ptype = meta.get("type", "article")
+        if ptype not in TYPES:
+            raise SystemExit(f"{f.name}: type must be one of {', '.join(TYPES)}")
+        theme = meta.get("theme") or ""
+        if theme and theme not in tmap:
+            raise SystemExit(f"{f.name}: theme '{theme}' is not in content/themes.yml")
+        d = meta.get("date")
+        if isinstance(d, str):
+            d = datetime.date.fromisoformat(d)
+        if not isinstance(d, datetime.date):
+            raise SystemExit(f"{f.name}: date must look like 2026-12-14")
+        words = len(re.findall(r"\w+", body))
+        html = markdown.markdown(body, extensions=["extra", "sane_lists"])
+        p = {
+            "slug": slug, "title": meta["title"], "summary": meta.get("summary", ""),
+            "author": meta.get("author", "Harsh Vardhan Tyagi"), "date": d, "date_label": fmt_date(d),
+            "type": ptype, "type_label": TYPES[ptype]["label"], "type_word": TYPES[ptype]["word"],
+            "theme": theme, "theme_name": tmap[theme]["name"] if theme else "",
+            "theme_short": tmap[theme]["label"].split("/")[-1].strip() if theme else "",
+            "findings": meta.get("findings") or [], "data": meta.get("data") or [],
+            "pdf": meta.get("pdf") or "", "cover": meta.get("cover") or "", "cover_alt": meta.get("cover_alt") or "",
+            "featured": bool(meta.get("featured")), "draft": draft,
+            "minutes": max(1, math.ceil(words / 200)), "html": html,
+        }
+        end = "" if p["title"].rstrip()[-1:] in ".?!" else "."
+        p["cite"] = f"{SITE['author_cite']} ({d.year}). {p['title']}{end} The Data Pioneer. {SITE['site_url']}/publications/{slug}/"
+        pubs.append(p)
+    pubs.sort(key=lambda p: p["date"], reverse=True)
+    for t in themes:
+        t["count"] = sum(1 for p in pubs if p["theme"] == t["slug"])
+    return themes, pubs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT))
+    ap.add_argument("--drafts", action="store_true")
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    themes, pubs = load(a.drafts)
+
+    env = Environment(loader=FileSystemLoader(BUILD / "templates"), autoescape=select_autoescape(["html", "svg"]),
+                      trim_blocks=True, lstrip_blocks=True)
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    base = dict(SITE, nav=NAV, year=now.year, version=now.strftime("%Y%m%d%H%M"), themes=themes, types=TYPES)
+
+    pages = []  # (path, template, context)
+
+    def page(path, template, title, description, active="", **ctx):
+        pages.append(path)
+        c = dict(base, path=path, active=active, page_title=title, description=description, **ctx)
+        html = env.get_template(template).render(**c)
+        target = out / path.strip("/") / "index.html" if path.endswith("/") else out / path.strip("/")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")
+
+    # Remove old generated publication and theme folders so deleted posts disappear
+    for folder in ["publications", "research"]:
+        if (out / folder).exists():
+            shutil.rmtree(out / folder)
+
+    featured = next((p for p in pubs if p["featured"]), None)
+    page("/", "home.html", "The Data Pioneer — India, understood through evidence.",
+         "Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.",
+         latest=pubs[:3], featured=featured)
+    page("/research/", "research.html", "Research themes — The Data Pioneer",
+         "Six research themes: public policy, livelihoods, tribal and rural development, education, health and environment.", "research")
+    for t in themes:
+        page(f"/research/{t['slug']}/", "theme.html", f"{t['name']} — The Data Pioneer", t["intro"], "research",
+             t=t, pubs=[p for p in pubs if p["theme"] == t["slug"]])
+    page("/publications/", "publications.html", "Publications — The Data Pioneer",
+         "Research reports, articles, visual stories and research briefs on India's development.", "publications", pubs=pubs)
+    for p in pubs:
+        related = [r for r in pubs if r is not p and p["theme"] and r["theme"] == p["theme"]][:3]
+        if not related:
+            related = [r for r in pubs if r is not p][:3]
+        page(f"/publications/{p['slug']}/", "publication.html", f"{p['title']} — The Data Pioneer",
+             p["summary"] or p["title"], "publications", p=p, related=related, og_type="article",
+             og_image=p["cover"] or None)
+    page("/data/", "data.html", "Data & Maps — The Data Pioneer",
+         "Indicator explorer, state and district comparisons and maps, in development.", "data")
+    page("/methods/", "methods.html", "Methods — The Data Pioneer",
+         "How The Data Pioneer sources, checks and explains official data.", "methods")
+    page("/about/", "about.html", "About — The Data Pioneer",
+         "About The Data Pioneer and its researcher, Harsh Vardhan Tyagi.", "about")
+    page("/contact/", "contact.html", "Contact — The Data Pioneer",
+         "Get in touch for research collaborations and data enquiries.", "contact")
+    page("/404.html", "404.html", "Page not found — The Data Pioneer", "Page not found.")
+
+    # Assets
+    (out / "assets").mkdir(exist_ok=True)
+    for f in (BUILD / "assets").iterdir():
+        shutil.copy2(f, out / "assets" / f.name)
+    if out.resolve() != ROOT.resolve():
+        for name in STATIC_FILES:
+            if (ROOT / name).exists():
+                shutil.copy2(ROOT / name, out / name)
+        for d in STATIC_DIRS:
+            if (ROOT / d).exists():
+                shutil.copytree(ROOT / d, out / d, dirs_exist_ok=True)
+
+    # Sitemap and robots
+    today = now.date().isoformat()
+    urls = [p for p in pages if p != "/404.html"]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"  <url><loc>{SITE['site_url']}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
+    sm.append("</urlset>")
+    (out / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_build/\nSitemap: {SITE['site_url']}/sitemap.xml\n", encoding="utf-8")
+    print(f"Built {len(pages)} pages ({len(pubs)} publications{', drafts included' if a.drafts else ''}) into {out}")
+
+
+if __name__ == "__main__":
+    main()
