@@ -421,6 +421,8 @@
   setUnit();
   paint();
   var rT;
+  if ('ResizeObserver' in window) new ResizeObserver(function () { setUnit(); }).observe(svgwrap);
+  window.addEventListener('load', setUnit);
   window.addEventListener('resize', function () {
     clearTimeout(rT);
     rT = setTimeout(function () { setUnit(); if (current) placeCallout(current); }, 120);
