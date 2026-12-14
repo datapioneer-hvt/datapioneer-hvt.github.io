@@ -680,3 +680,6 @@ header.scrolled{box-shadow:0 10px 28px rgba(23,43,58,.09);background:rgba(245,24
  .rail-k{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.atlas-rail,.rail-list li,.rr-name i{animation:none!important;transition:none!important}}
+
+@media(max-width:1180px){.atlas-label,.rail-k,.rc-k,.india-strip dt,.atlas-hint,.ap-type,.ap-label{font-size:11px}.plate-tl,.plate-tr{font-size:10.5px}}
+@media(max-width:600px){.plate-tl,.plate-tr{font-size:9.5px}}

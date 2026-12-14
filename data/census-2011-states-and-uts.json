@@ -1,0 +1,1561 @@
+{
+ "meta": {
+  "source": "Census of India 2011, Primary Census Abstract, Office of the Registrar General & Census Commissioner, India",
+  "compiled_from": "District-level PCA totals, compiled from censusindia.gov.in by github.com/pigshell/india-census-2011",
+  "checked": "India total population (1,210,854,977), SC (201,378,372) and state ST totals match published Census 2011 figures."
+ },
+ "india": {
+  "pop": 1210854977,
+  "sc": 201378372,
+  "st": 104545716,
+  "others": 904930889,
+  "sex_ratio": 943,
+  "child_sex_ratio": 918,
+  "literacy": 72.98,
+  "urban_pct": 31.14,
+  "wpr": 39.8,
+  "households": 249501663,
+  "area": 3166620,
+  "density": 382,
+  "districts": 640,
+  "units": 36
+ },
+ "states": [
+  {
+   "name": "Uttar Pradesh",
+   "slug": "uttar-pradesh",
+   "type": "State",
+   "pop": 199812341,
+   "sc": 41357608,
+   "st": 1134273,
+   "others": 157320460,
+   "male": 104480510,
+   "female": 95331831,
+   "sex_ratio": 912,
+   "child_sex_ratio": 902,
+   "literacy": 67.68,
+   "urban_pct": 22.27,
+   "wpr": 32.94,
+   "households": 33448035,
+   "area": 240928,
+   "density": 829,
+   "districts": 71,
+   "top5": [
+    {
+     "name": "Allahabad",
+     "pop": 5954391
+    },
+    {
+     "name": "Moradabad",
+     "pop": 4772006
+    },
+    {
+     "name": "Ghaziabad",
+     "pop": 4681645
+    },
+    {
+     "name": "Azamgarh",
+     "pop": 4613913
+    },
+    {
+     "name": "Lucknow",
+     "pop": 4589838
+    }
+   ],
+   "note": "",
+   "rank": 1,
+   "share": 16.5
+  },
+  {
+   "name": "Maharashtra",
+   "slug": "maharashtra",
+   "type": "State",
+   "pop": 112374333,
+   "sc": 13275898,
+   "st": 10510213,
+   "others": 88588222,
+   "male": 58243056,
+   "female": 54131277,
+   "sex_ratio": 929,
+   "child_sex_ratio": 894,
+   "literacy": 82.34,
+   "urban_pct": 45.22,
+   "wpr": 43.99,
+   "households": 24421519,
+   "area": 307713,
+   "density": 365,
+   "districts": 35,
+   "top5": [
+    {
+     "name": "Thane",
+     "pop": 11060148
+    },
+    {
+     "name": "Pune",
+     "pop": 9429408
+    },
+    {
+     "name": "Mumbai Suburban",
+     "pop": 9356962
+    },
+    {
+     "name": "Nashik",
+     "pop": 6107187
+    },
+    {
+     "name": "Nagpur",
+     "pop": 4653570
+    }
+   ],
+   "note": "",
+   "rank": 2,
+   "share": 9.28
+  },
+  {
+   "name": "Bihar",
+   "slug": "bihar",
+   "type": "State",
+   "pop": 104099452,
+   "sc": 16567325,
+   "st": 1336573,
+   "others": 86195554,
+   "male": 54278157,
+   "female": 49821295,
+   "sex_ratio": 918,
+   "child_sex_ratio": 935,
+   "literacy": 61.8,
+   "urban_pct": 11.29,
+   "wpr": 33.36,
+   "households": 18913565,
+   "area": 94163,
+   "density": 1106,
+   "districts": 38,
+   "top5": [
+    {
+     "name": "Patna",
+     "pop": 5838465
+    },
+    {
+     "name": "Purba Champaran",
+     "pop": 5099371
+    },
+    {
+     "name": "Muzaffarpur",
+     "pop": 4801062
+    },
+    {
+     "name": "Madhubani",
+     "pop": 4487379
+    },
+    {
+     "name": "Gaya",
+     "pop": 4391418
+    }
+   ],
+   "note": "",
+   "rank": 3,
+   "share": 8.6
+  },
+  {
+   "name": "West Bengal",
+   "slug": "west-bengal",
+   "type": "State",
+   "pop": 91276115,
+   "sc": 21463270,
+   "st": 5296953,
+   "others": 64515892,
+   "male": 46809027,
+   "female": 44467088,
+   "sex_ratio": 950,
+   "child_sex_ratio": 956,
+   "literacy": 76.26,
+   "urban_pct": 31.87,
+   "wpr": 38.08,
+   "households": 20380315,
+   "area": 88752,
+   "density": 1028,
+   "districts": 19,
+   "top5": [
+    {
+     "name": "North Twenty Four Parganas",
+     "pop": 10009781
+    },
+    {
+     "name": "South Twenty Four Parganas",
+     "pop": 8161961
+    },
+    {
+     "name": "Barddhaman",
+     "pop": 7717563
+    },
+    {
+     "name": "Murshidabad",
+     "pop": 7103807
+    },
+    {
+     "name": "Paschim Medinipur",
+     "pop": 5913457
+    }
+   ],
+   "note": "",
+   "rank": 4,
+   "share": 7.54
+  },
+  {
+   "name": "Madhya Pradesh",
+   "slug": "madhya-pradesh",
+   "type": "State",
+   "pop": 72626809,
+   "sc": 11342320,
+   "st": 15316784,
+   "others": 45967705,
+   "male": 37612306,
+   "female": 35014503,
+   "sex_ratio": 931,
+   "child_sex_ratio": 918,
+   "literacy": 69.32,
+   "urban_pct": 27.63,
+   "wpr": 43.47,
+   "households": 15093256,
+   "area": 308252,
+   "density": 236,
+   "districts": 50,
+   "top5": [
+    {
+     "name": "Indore",
+     "pop": 3276697
+    },
+    {
+     "name": "Jabalpur",
+     "pop": 2463289
+    },
+    {
+     "name": "Sagar",
+     "pop": 2378458
+    },
+    {
+     "name": "Bhopal",
+     "pop": 2371061
+    },
+    {
+     "name": "Rewa",
+     "pop": 2365106
+    }
+   ],
+   "note": "",
+   "rank": 5,
+   "share": 6.0
+  },
+  {
+   "name": "Tamil Nadu",
+   "slug": "tamil-nadu",
+   "type": "State",
+   "pop": 72147030,
+   "sc": 14438445,
+   "st": 794697,
+   "others": 56913888,
+   "male": 36137975,
+   "female": 36009055,
+   "sex_ratio": 996,
+   "child_sex_ratio": 943,
+   "literacy": 80.09,
+   "urban_pct": 48.4,
+   "wpr": 45.58,
+   "households": 18524982,
+   "area": 130060,
+   "density": 555,
+   "districts": 32,
+   "top5": [
+    {
+     "name": "Chennai",
+     "pop": 4646732
+    },
+    {
+     "name": "Kancheepuram",
+     "pop": 3998252
+    },
+    {
+     "name": "Vellore",
+     "pop": 3936331
+    },
+    {
+     "name": "Thiruvallur",
+     "pop": 3728104
+    },
+    {
+     "name": "Salem",
+     "pop": 3482056
+    }
+   ],
+   "note": "",
+   "rank": 6,
+   "share": 5.96
+  },
+  {
+   "name": "Rajasthan",
+   "slug": "rajasthan",
+   "type": "State",
+   "pop": 68548437,
+   "sc": 12221593,
+   "st": 9238534,
+   "others": 47088310,
+   "male": 35550997,
+   "female": 32997440,
+   "sex_ratio": 928,
+   "child_sex_ratio": 888,
+   "literacy": 66.11,
+   "urban_pct": 24.87,
+   "wpr": 43.6,
+   "households": 12711146,
+   "area": 342239,
+   "density": 200,
+   "districts": 33,
+   "top5": [
+    {
+     "name": "Jaipur",
+     "pop": 6626178
+    },
+    {
+     "name": "Jodhpur",
+     "pop": 3687165
+    },
+    {
+     "name": "Alwar",
+     "pop": 3674179
+    },
+    {
+     "name": "Nagaur",
+     "pop": 3307743
+    },
+    {
+     "name": "Udaipur",
+     "pop": 3068420
+    }
+   ],
+   "note": "",
+   "rank": 7,
+   "share": 5.66
+  },
+  {
+   "name": "Karnataka",
+   "slug": "karnataka",
+   "type": "State",
+   "pop": 61095297,
+   "sc": 10474992,
+   "st": 4248987,
+   "others": 46371318,
+   "male": 30966657,
+   "female": 30128640,
+   "sex_ratio": 973,
+   "child_sex_ratio": 948,
+   "literacy": 75.36,
+   "urban_pct": 38.67,
+   "wpr": 45.62,
+   "households": 13357027,
+   "area": 191791,
+   "density": 319,
+   "districts": 30,
+   "top5": [
+    {
+     "name": "Bangalore",
+     "pop": 9621551
+    },
+    {
+     "name": "Belgaum",
+     "pop": 4779661
+    },
+    {
+     "name": "Mysore",
+     "pop": 3001127
+    },
+    {
+     "name": "Tumkur",
+     "pop": 2678980
+    },
+    {
+     "name": "Gulbarga",
+     "pop": 2566326
+    }
+   ],
+   "note": "",
+   "rank": 8,
+   "share": 5.05
+  },
+  {
+   "name": "Gujarat",
+   "slug": "gujarat",
+   "type": "State",
+   "pop": 60439692,
+   "sc": 4074447,
+   "st": 8917174,
+   "others": 47448071,
+   "male": 31491260,
+   "female": 28948432,
+   "sex_ratio": 919,
+   "child_sex_ratio": 890,
+   "literacy": 78.03,
+   "urban_pct": 42.6,
+   "wpr": 40.98,
+   "households": 12248428,
+   "area": 196244,
+   "density": 308,
+   "districts": 26,
+   "top5": [
+    {
+     "name": "Ahmadabad",
+     "pop": 7214225
+    },
+    {
+     "name": "Surat",
+     "pop": 6081322
+    },
+    {
+     "name": "Vadodara",
+     "pop": 4165626
+    },
+    {
+     "name": "Rajkot",
+     "pop": 3804558
+    },
+    {
+     "name": "Banas Kantha",
+     "pop": 3120506
+    }
+   ],
+   "note": "",
+   "rank": 9,
+   "share": 4.99
+  },
+  {
+   "name": "Andhra Pradesh",
+   "slug": "andhra-pradesh",
+   "type": "State",
+   "pop": 49386799,
+   "sc": 8445398,
+   "st": 2631145,
+   "others": 38310256,
+   "male": 24738068,
+   "female": 24648731,
+   "sex_ratio": 996,
+   "child_sex_ratio": 944,
+   "literacy": 67.41,
+   "urban_pct": 29.58,
+   "wpr": 46.51,
+   "households": 12664762,
+   "area": 160205,
+   "density": 308,
+   "districts": 13,
+   "top5": [
+    {
+     "name": "East Godavari",
+     "pop": 5154296
+    },
+    {
+     "name": "Guntur",
+     "pop": 4887813
+    },
+    {
+     "name": "Krishna",
+     "pop": 4517398
+    },
+    {
+     "name": "Visakhapatnam",
+     "pop": 4290589
+    },
+    {
+     "name": "Chittoor",
+     "pop": 4174064
+    }
+   ],
+   "note": "Figures are for the 13 districts that remain in Andhra Pradesh after Telangana was formed in 2014.",
+   "rank": 10,
+   "share": 4.08
+  },
+  {
+   "name": "Odisha",
+   "slug": "odisha",
+   "type": "State",
+   "pop": 41974218,
+   "sc": 7188463,
+   "st": 9590756,
+   "others": 25194999,
+   "male": 21212136,
+   "female": 20762082,
+   "sex_ratio": 979,
+   "child_sex_ratio": 941,
+   "literacy": 72.87,
+   "urban_pct": 16.69,
+   "wpr": 41.79,
+   "households": 9637820,
+   "area": 155707,
+   "density": 270,
+   "districts": 30,
+   "top5": [
+    {
+     "name": "Ganjam",
+     "pop": 3529031
+    },
+    {
+     "name": "Cuttack",
+     "pop": 2624470
+    },
+    {
+     "name": "Mayurbhanj",
+     "pop": 2519738
+    },
+    {
+     "name": "Baleshwar",
+     "pop": 2320529
+    },
+    {
+     "name": "Khordha",
+     "pop": 2251673
+    }
+   ],
+   "note": "",
+   "rank": 11,
+   "share": 3.47
+  },
+  {
+   "name": "Telangana",
+   "slug": "telangana",
+   "type": "State",
+   "pop": 35193978,
+   "sc": 5432680,
+   "st": 3286928,
+   "others": 26474370,
+   "male": 17704078,
+   "female": 17489900,
+   "sex_ratio": 988,
+   "child_sex_ratio": 933,
+   "literacy": 66.46,
+   "urban_pct": 38.67,
+   "wpr": 46.75,
+   "households": 8357826,
+   "area": 114840,
+   "density": 306,
+   "districts": 10,
+   "top5": [
+    {
+     "name": "Rangareddy",
+     "pop": 5296741
+    },
+    {
+     "name": "Mahbubnagar",
+     "pop": 4053028
+    },
+    {
+     "name": "Hyderabad",
+     "pop": 3943323
+    },
+    {
+     "name": "Karimnagar",
+     "pop": 3776269
+    },
+    {
+     "name": "Warangal",
+     "pop": 3512576
+    }
+   ],
+   "note": "Part of Andhra Pradesh in 2011. Figures are for the 10 districts that formed Telangana in 2014.",
+   "rank": 12,
+   "share": 2.91
+  },
+  {
+   "name": "Kerala",
+   "slug": "kerala",
+   "type": "State",
+   "pop": 33406061,
+   "sc": 3039573,
+   "st": 484839,
+   "others": 29881649,
+   "male": 16027412,
+   "female": 17378649,
+   "sex_ratio": 1084,
+   "child_sex_ratio": 964,
+   "literacy": 94.0,
+   "urban_pct": 47.7,
+   "wpr": 34.78,
+   "households": 7853754,
+   "area": 38852,
+   "density": 860,
+   "districts": 14,
+   "top5": [
+    {
+     "name": "Malappuram",
+     "pop": 4112920
+    },
+    {
+     "name": "Thiruvananthapuram",
+     "pop": 3301427
+    },
+    {
+     "name": "Ernakulam",
+     "pop": 3282388
+    },
+    {
+     "name": "Thrissur",
+     "pop": 3121200
+    },
+    {
+     "name": "Kozhikode",
+     "pop": 3086293
+    }
+   ],
+   "note": "",
+   "rank": 13,
+   "share": 2.76
+  },
+  {
+   "name": "Jharkhand",
+   "slug": "jharkhand",
+   "type": "State",
+   "pop": 32988134,
+   "sc": 3985644,
+   "st": 8645042,
+   "others": 20357448,
+   "male": 16930315,
+   "female": 16057819,
+   "sex_ratio": 948,
+   "child_sex_ratio": 948,
+   "literacy": 66.41,
+   "urban_pct": 24.05,
+   "wpr": 39.71,
+   "households": 6254781,
+   "area": 79716,
+   "density": 414,
+   "districts": 24,
+   "top5": [
+    {
+     "name": "Ranchi",
+     "pop": 2914253
+    },
+    {
+     "name": "Dhanbad",
+     "pop": 2684487
+    },
+    {
+     "name": "Giridih",
+     "pop": 2445474
+    },
+    {
+     "name": "Purbi Singhbhum",
+     "pop": 2293919
+    },
+    {
+     "name": "Bokaro",
+     "pop": 2062330
+    }
+   ],
+   "note": "",
+   "rank": 14,
+   "share": 2.72
+  },
+  {
+   "name": "Assam",
+   "slug": "assam",
+   "type": "State",
+   "pop": 31205576,
+   "sc": 2231321,
+   "st": 3884371,
+   "others": 25089884,
+   "male": 15939443,
+   "female": 15266133,
+   "sex_ratio": 958,
+   "child_sex_ratio": 962,
+   "literacy": 72.19,
+   "urban_pct": 14.1,
+   "wpr": 38.36,
+   "households": 6406471,
+   "area": 78438,
+   "density": 398,
+   "districts": 27,
+   "top5": [
+    {
+     "name": "Nagaon",
+     "pop": 2823768
+    },
+    {
+     "name": "Dhubri",
+     "pop": 1949258
+    },
+    {
+     "name": "Sonitpur",
+     "pop": 1924110
+    },
+    {
+     "name": "Cachar",
+     "pop": 1736617
+    },
+    {
+     "name": "Barpeta",
+     "pop": 1693622
+    }
+   ],
+   "note": "",
+   "rank": 15,
+   "share": 2.58
+  },
+  {
+   "name": "Punjab",
+   "slug": "punjab",
+   "type": "State",
+   "pop": 27743338,
+   "sc": 8860179,
+   "st": 0,
+   "others": 18883159,
+   "male": 14639465,
+   "female": 13103873,
+   "sex_ratio": 895,
+   "child_sex_ratio": 846,
+   "literacy": 75.84,
+   "urban_pct": 37.48,
+   "wpr": 35.67,
+   "households": 5513071,
+   "area": 50362,
+   "density": 551,
+   "districts": 20,
+   "top5": [
+    {
+     "name": "Ludhiana",
+     "pop": 3498739
+    },
+    {
+     "name": "Amritsar",
+     "pop": 2490656
+    },
+    {
+     "name": "Gurdaspur",
+     "pop": 2298323
+    },
+    {
+     "name": "Jalandhar",
+     "pop": 2193590
+    },
+    {
+     "name": "Firozpur",
+     "pop": 2029074
+    }
+   ],
+   "note": "",
+   "rank": 16,
+   "share": 2.29
+  },
+  {
+   "name": "Chhattisgarh",
+   "slug": "chhattisgarh",
+   "type": "State",
+   "pop": 25545198,
+   "sc": 3274269,
+   "st": 7822902,
+   "others": 14448027,
+   "male": 12832895,
+   "female": 12712303,
+   "sex_ratio": 991,
+   "child_sex_ratio": 969,
+   "literacy": 70.28,
+   "urban_pct": 23.24,
+   "wpr": 47.68,
+   "households": 5650724,
+   "area": 135192,
+   "density": 189,
+   "districts": 18,
+   "top5": [
+    {
+     "name": "Raipur",
+     "pop": 4063872
+    },
+    {
+     "name": "Durg",
+     "pop": 3343872
+    },
+    {
+     "name": "Bilaspur",
+     "pop": 2663629
+    },
+    {
+     "name": "Surguja",
+     "pop": 2359886
+    },
+    {
+     "name": "Janjgir-Champa",
+     "pop": 1619707
+    }
+   ],
+   "note": "",
+   "rank": 17,
+   "share": 2.11
+  },
+  {
+   "name": "Haryana",
+   "slug": "haryana",
+   "type": "State",
+   "pop": 25351462,
+   "sc": 5113615,
+   "st": 0,
+   "others": 20237847,
+   "male": 13494734,
+   "female": 11856728,
+   "sex_ratio": 879,
+   "child_sex_ratio": 834,
+   "literacy": 75.55,
+   "urban_pct": 34.88,
+   "wpr": 35.17,
+   "households": 4857524,
+   "area": 44212,
+   "density": 573,
+   "districts": 21,
+   "top5": [
+    {
+     "name": "Faridabad",
+     "pop": 1809733
+    },
+    {
+     "name": "Hisar",
+     "pop": 1743931
+    },
+    {
+     "name": "Bhiwani",
+     "pop": 1634445
+    },
+    {
+     "name": "Gurgaon",
+     "pop": 1514432
+    },
+    {
+     "name": "Karnal",
+     "pop": 1505324
+    }
+   ],
+   "note": "",
+   "rank": 18,
+   "share": 2.09
+  },
+  {
+   "name": "Delhi",
+   "slug": "delhi",
+   "type": "Union territory",
+   "pop": 16787941,
+   "sc": 2812309,
+   "st": 0,
+   "others": 13975632,
+   "male": 8987326,
+   "female": 7800615,
+   "sex_ratio": 868,
+   "child_sex_ratio": 871,
+   "literacy": 86.21,
+   "urban_pct": 97.5,
+   "wpr": 33.28,
+   "households": 3435999,
+   "area": 1483,
+   "density": 11320,
+   "districts": 9,
+   "top5": [
+    {
+     "name": "North West Delhi",
+     "pop": 3656539
+    },
+    {
+     "name": "South Delhi",
+     "pop": 2731929
+    },
+    {
+     "name": "West Delhi",
+     "pop": 2543243
+    },
+    {
+     "name": "South West Delhi",
+     "pop": 2292958
+    },
+    {
+     "name": "North East Delhi",
+     "pop": 2241624
+    }
+   ],
+   "note": "",
+   "rank": 19,
+   "share": 1.39
+  },
+  {
+   "name": "Jammu & Kashmir",
+   "slug": "jammu-and-kashmir",
+   "type": "Union territory",
+   "pop": 12267013,
+   "sc": 924485,
+   "st": 1275106,
+   "others": 10067422,
+   "male": 6483906,
+   "female": 5783107,
+   "sex_ratio": 892,
+   "child_sex_ratio": 860,
+   "literacy": 67.0,
+   "urban_pct": 27.48,
+   "wpr": 34.2,
+   "households": 2079471,
+   "area": 42241,
+   "density": 290,
+   "districts": 20,
+   "top5": [
+    {
+     "name": "Jammu",
+     "pop": 1529958
+    },
+    {
+     "name": "Srinagar",
+     "pop": 1236829
+    },
+    {
+     "name": "Anantnag",
+     "pop": 1078692
+    },
+    {
+     "name": "Baramula",
+     "pop": 1008039
+    },
+    {
+     "name": "Kupwara",
+     "pop": 870354
+    }
+   ],
+   "note": "Figures leave out Leh and Kargil districts, which now form Ladakh.",
+   "rank": 20,
+   "share": 1.01
+  },
+  {
+   "name": "Uttarakhand",
+   "slug": "uttarakhand",
+   "type": "State",
+   "pop": 10086292,
+   "sc": 1892516,
+   "st": 291903,
+   "others": 7901873,
+   "male": 5137773,
+   "female": 4948519,
+   "sex_ratio": 963,
+   "child_sex_ratio": 890,
+   "literacy": 78.82,
+   "urban_pct": 30.23,
+   "wpr": 38.39,
+   "households": 2056975,
+   "area": 53483,
+   "density": 189,
+   "districts": 13,
+   "top5": [
+    {
+     "name": "Hardwar",
+     "pop": 1890422
+    },
+    {
+     "name": "Dehradun",
+     "pop": 1696694
+    },
+    {
+     "name": "Udham Singh Nagar",
+     "pop": 1648902
+    },
+    {
+     "name": "Nainital",
+     "pop": 954605
+    },
+    {
+     "name": "Garhwal",
+     "pop": 687271
+    }
+   ],
+   "note": "",
+   "rank": 21,
+   "share": 0.83
+  },
+  {
+   "name": "Himachal Pradesh",
+   "slug": "himachal-pradesh",
+   "type": "State",
+   "pop": 6864602,
+   "sc": 1729252,
+   "st": 392126,
+   "others": 4743224,
+   "male": 3481873,
+   "female": 3382729,
+   "sex_ratio": 972,
+   "child_sex_ratio": 909,
+   "literacy": 82.8,
+   "urban_pct": 10.03,
+   "wpr": 51.85,
+   "households": 1483280,
+   "area": 55673,
+   "density": 123,
+   "districts": 12,
+   "top5": [
+    {
+     "name": "Kangra",
+     "pop": 1510075
+    },
+    {
+     "name": "Mandi",
+     "pop": 999777
+    },
+    {
+     "name": "Shimla",
+     "pop": 814010
+    },
+    {
+     "name": "Solan",
+     "pop": 580320
+    },
+    {
+     "name": "Sirmaur",
+     "pop": 529855
+    }
+   ],
+   "note": "",
+   "rank": 22,
+   "share": 0.57
+  },
+  {
+   "name": "Tripura",
+   "slug": "tripura",
+   "type": "State",
+   "pop": 3673917,
+   "sc": 654918,
+   "st": 1166813,
+   "others": 1852186,
+   "male": 1874376,
+   "female": 1799541,
+   "sex_ratio": 960,
+   "child_sex_ratio": 957,
+   "literacy": 87.22,
+   "urban_pct": 26.17,
+   "wpr": 40.0,
+   "households": 855556,
+   "area": 10486,
+   "density": 350,
+   "districts": 4,
+   "top5": [
+    {
+     "name": "West Tripura",
+     "pop": 1725739
+    },
+    {
+     "name": "South Tripura",
+     "pop": 876001
+    },
+    {
+     "name": "North Tripura",
+     "pop": 693947
+    },
+    {
+     "name": "Dhalai",
+     "pop": 378230
+    }
+   ],
+   "note": "",
+   "rank": 23,
+   "share": 0.3
+  },
+  {
+   "name": "Meghalaya",
+   "slug": "meghalaya",
+   "type": "State",
+   "pop": 2966889,
+   "sc": 17355,
+   "st": 2555861,
+   "others": 393673,
+   "male": 1491832,
+   "female": 1475057,
+   "sex_ratio": 989,
+   "child_sex_ratio": 970,
+   "literacy": 74.43,
+   "urban_pct": 20.07,
+   "wpr": 39.96,
+   "households": 548059,
+   "area": 22429,
+   "density": 132,
+   "districts": 7,
+   "top5": [
+    {
+     "name": "East Khasi Hills",
+     "pop": 825922
+    },
+    {
+     "name": "West Garo Hills",
+     "pop": 643291
+    },
+    {
+     "name": "Jaintia Hills",
+     "pop": 395124
+    },
+    {
+     "name": "West Khasi Hills",
+     "pop": 383461
+    },
+    {
+     "name": "East Garo Hills",
+     "pop": 317917
+    }
+   ],
+   "note": "",
+   "rank": 24,
+   "share": 0.25
+  },
+  {
+   "name": "Manipur",
+   "slug": "manipur",
+   "type": "State",
+   "pop": 2855794,
+   "sc": 97328,
+   "st": 1167422,
+   "others": 1591044,
+   "male": 1438586,
+   "female": 1417208,
+   "sex_ratio": 985,
+   "child_sex_ratio": 930,
+   "literacy": 76.94,
+   "urban_pct": 29.21,
+   "wpr": 45.68,
+   "households": 557859,
+   "area": 22327,
+   "density": 128,
+   "districts": 9,
+   "top5": [
+    {
+     "name": "Imphal West",
+     "pop": 517992
+    },
+    {
+     "name": "Senapati",
+     "pop": 479148
+    },
+    {
+     "name": "Imphal East",
+     "pop": 456113
+    },
+    {
+     "name": "Thoubal",
+     "pop": 422168
+    },
+    {
+     "name": "Churachandpur",
+     "pop": 274143
+    }
+   ],
+   "note": "",
+   "rank": 25,
+   "share": 0.24
+  },
+  {
+   "name": "Nagaland",
+   "slug": "nagaland",
+   "type": "State",
+   "pop": 1978502,
+   "sc": 0,
+   "st": 1710973,
+   "others": 267529,
+   "male": 1024649,
+   "female": 953853,
+   "sex_ratio": 931,
+   "child_sex_ratio": 943,
+   "literacy": 79.55,
+   "urban_pct": 28.86,
+   "wpr": 49.24,
+   "households": 396002,
+   "area": 16579,
+   "density": 119,
+   "districts": 11,
+   "top5": [
+    {
+     "name": "Dimapur",
+     "pop": 378811
+    },
+    {
+     "name": "Kohima",
+     "pop": 267988
+    },
+    {
+     "name": "Mon",
+     "pop": 250260
+    },
+    {
+     "name": "Tuensang",
+     "pop": 196596
+    },
+    {
+     "name": "Mokokchung",
+     "pop": 194622
+    }
+   ],
+   "note": "",
+   "rank": 26,
+   "share": 0.16
+  },
+  {
+   "name": "Goa",
+   "slug": "goa",
+   "type": "State",
+   "pop": 1458545,
+   "sc": 25449,
+   "st": 149275,
+   "others": 1283821,
+   "male": 739140,
+   "female": 719405,
+   "sex_ratio": 973,
+   "child_sex_ratio": 942,
+   "literacy": 88.7,
+   "urban_pct": 62.17,
+   "wpr": 39.58,
+   "households": 343611,
+   "area": 3702,
+   "density": 394,
+   "districts": 2,
+   "top5": [
+    {
+     "name": "North Goa",
+     "pop": 818008
+    },
+    {
+     "name": "South Goa",
+     "pop": 640537
+    }
+   ],
+   "note": "",
+   "rank": 27,
+   "share": 0.12
+  },
+  {
+   "name": "Arunachal Pradesh",
+   "slug": "arunachal-pradesh",
+   "type": "State",
+   "pop": 1383727,
+   "sc": 0,
+   "st": 951821,
+   "others": 431906,
+   "male": 713912,
+   "female": 669815,
+   "sex_ratio": 938,
+   "child_sex_ratio": 972,
+   "literacy": 65.38,
+   "urban_pct": 22.94,
+   "wpr": 42.47,
+   "households": 270577,
+   "area": 83743,
+   "density": 17,
+   "districts": 16,
+   "top5": [
+    {
+     "name": "Papum Pare",
+     "pop": 176573
+    },
+    {
+     "name": "Changlang",
+     "pop": 148226
+    },
+    {
+     "name": "Lohit",
+     "pop": 145726
+    },
+    {
+     "name": "West Siang",
+     "pop": 112274
+    },
+    {
+     "name": "Tirap",
+     "pop": 111975
+    }
+   ],
+   "note": "",
+   "rank": 28,
+   "share": 0.11
+  },
+  {
+   "name": "Puducherry",
+   "slug": "puducherry",
+   "type": "Union territory",
+   "pop": 1247953,
+   "sc": 196325,
+   "st": 0,
+   "others": 1051628,
+   "male": 612511,
+   "female": 635442,
+   "sex_ratio": 1037,
+   "child_sex_ratio": 967,
+   "literacy": 85.85,
+   "urban_pct": 68.33,
+   "wpr": 35.66,
+   "households": 302450,
+   "area": 490,
+   "density": 2547,
+   "districts": 4,
+   "top5": [
+    {
+     "name": "Puducherry",
+     "pop": 950289
+    },
+    {
+     "name": "Karaikal",
+     "pop": 200222
+    },
+    {
+     "name": "Yanam",
+     "pop": 55626
+    },
+    {
+     "name": "Mahe",
+     "pop": 41816
+    }
+   ],
+   "note": "",
+   "rank": 29,
+   "share": 0.1
+  },
+  {
+   "name": "Mizoram",
+   "slug": "mizoram",
+   "type": "State",
+   "pop": 1097206,
+   "sc": 1218,
+   "st": 1036115,
+   "others": 59873,
+   "male": 555339,
+   "female": 541867,
+   "sex_ratio": 976,
+   "child_sex_ratio": 970,
+   "literacy": 91.33,
+   "urban_pct": 52.11,
+   "wpr": 44.36,
+   "households": 222853,
+   "area": 21081,
+   "density": 52,
+   "districts": 8,
+   "top5": [
+    {
+     "name": "Aizawl",
+     "pop": 400309
+    },
+    {
+     "name": "Lunglei",
+     "pop": 161428
+    },
+    {
+     "name": "Champhai",
+     "pop": 125745
+    },
+    {
+     "name": "Lawngtlai",
+     "pop": 117894
+    },
+    {
+     "name": "Mamit",
+     "pop": 86364
+    }
+   ],
+   "note": "",
+   "rank": 30,
+   "share": 0.09
+  },
+  {
+   "name": "Chandigarh",
+   "slug": "chandigarh",
+   "type": "Union territory",
+   "pop": 1055450,
+   "sc": 199086,
+   "st": 0,
+   "others": 856364,
+   "male": 580663,
+   "female": 474787,
+   "sex_ratio": 818,
+   "child_sex_ratio": 880,
+   "literacy": 86.05,
+   "urban_pct": 97.25,
+   "wpr": 38.29,
+   "households": 241173,
+   "area": 114,
+   "density": 9258,
+   "districts": 1,
+   "top5": [
+    {
+     "name": "Chandigarh",
+     "pop": 1055450
+    }
+   ],
+   "note": "",
+   "rank": 31,
+   "share": 0.09
+  },
+  {
+   "name": "Sikkim",
+   "slug": "sikkim",
+   "type": "State",
+   "pop": 610577,
+   "sc": 28275,
+   "st": 206360,
+   "others": 375942,
+   "male": 323070,
+   "female": 287507,
+   "sex_ratio": 890,
+   "child_sex_ratio": 957,
+   "literacy": 81.42,
+   "urban_pct": 25.15,
+   "wpr": 50.47,
+   "households": 129006,
+   "area": 7096,
+   "density": 86,
+   "districts": 4,
+   "top5": [
+    {
+     "name": "East District",
+     "pop": 283583
+    },
+    {
+     "name": "South District",
+     "pop": 146850
+    },
+    {
+     "name": "West District",
+     "pop": 136435
+    },
+    {
+     "name": "North District",
+     "pop": 43709
+    }
+   ],
+   "note": "",
+   "rank": 32,
+   "share": 0.05
+  },
+  {
+   "name": "Dadra and Nagar Haveli and Daman and Diu",
+   "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+   "type": "Union territory",
+   "pop": 586956,
+   "sc": 12310,
+   "st": 193927,
+   "others": 380719,
+   "male": 344061,
+   "female": 242895,
+   "sex_ratio": 706,
+   "child_sex_ratio": 918,
+   "literacy": 80.85,
+   "urban_pct": 58.51,
+   "wpr": 47.44,
+   "households": 137414,
+   "area": 602,
+   "density": 975,
+   "districts": 3,
+   "top5": [
+    {
+     "name": "Dadra & Nagar Haveli",
+     "pop": 343709
+    },
+    {
+     "name": "Daman",
+     "pop": 191173
+    },
+    {
+     "name": "Diu",
+     "pop": 52074
+    }
+   ],
+   "note": "Two separate union territories in 2011, merged in 2020. Figures are combined.",
+   "rank": 33,
+   "share": 0.05
+  },
+  {
+   "name": "Andaman & Nicobar",
+   "slug": "andaman-and-nicobar",
+   "type": "Union territory",
+   "pop": 380581,
+   "sc": 0,
+   "st": 28530,
+   "others": 352051,
+   "male": 202871,
+   "female": 177710,
+   "sex_ratio": 876,
+   "child_sex_ratio": 968,
+   "literacy": 86.63,
+   "urban_pct": 37.7,
+   "wpr": 40.08,
+   "households": 94551,
+   "area": 8249,
+   "density": 46,
+   "districts": 3,
+   "top5": [
+    {
+     "name": "South Andaman",
+     "pop": 238142
+    },
+    {
+     "name": "North & Middle Andaman",
+     "pop": 105597
+    },
+    {
+     "name": "Nicobars",
+     "pop": 36842
+    }
+   ],
+   "note": "",
+   "rank": 34,
+   "share": 0.03
+  },
+  {
+   "name": "Ladakh",
+   "slug": "ladakh",
+   "type": "Union territory",
+   "pop": 274289,
+   "sc": 506,
+   "st": 218193,
+   "others": 55590,
+   "male": 156756,
+   "female": 117533,
+   "sex_ratio": 750,
+   "child_sex_ratio": 966,
+   "literacy": 74.28,
+   "urban_pct": 22.61,
+   "wpr": 46.28,
+   "households": 40247,
+   "area": 59146,
+   "density": 5,
+   "districts": 2,
+   "top5": [
+    {
+     "name": "Kargil",
+     "pop": 140802
+    },
+    {
+     "name": "Leh",
+     "pop": 133487
+    }
+   ],
+   "note": "Part of Jammu & Kashmir state in 2011. Figures are for Leh and Kargil districts.",
+   "rank": 35,
+   "share": 0.02
+  },
+  {
+   "name": "Lakshadweep",
+   "slug": "lakshadweep",
+   "type": "Union territory",
+   "pop": 64473,
+   "sc": 0,
+   "st": 61120,
+   "others": 3353,
+   "male": 33123,
+   "female": 31350,
+   "sex_ratio": 946,
+   "child_sex_ratio": 911,
+   "literacy": 91.85,
+   "urban_pct": 78.07,
+   "wpr": 29.09,
+   "households": 11574,
+   "area": 30,
+   "density": 2149,
+   "districts": 1,
+   "top5": [
+    {
+     "name": "Lakshadweep",
+     "pop": 64473
+    }
+   ],
+   "note": "",
+   "rank": 36,
+   "share": 0.01
+  }
+ ]
+}
