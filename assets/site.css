@@ -814,3 +814,36 @@ a:hover .h-go{transform:translateX(5px)}
  .js .h-load{opacity:1;transform:none}
  .h-path{stroke-dashoffset:0}.h-area{opacity:.07}.h-dot{opacity:1}
 }
+
+/* ============ Frosted-glass layer (subtle) ============ */
+/* soft colour washes behind the page so the glass has something to blur */
+body{background:var(--paper)}
+body:before{content:"";position:fixed;inset:-20vh -10vw;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(38vw 38vw at 82% 12%,rgba(36,124,114,.16),transparent 70%),
+  radial-gradient(30vw 30vw at 8% 58%,rgba(194,139,84,.10),transparent 70%),
+  radial-gradient(34vw 34vw at 70% 92%,rgba(36,124,114,.10),transparent 70%);
+ filter:blur(10px)}
+main{position:relative}
+/* header */
+header{background:rgba(245,243,237,.62);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 1px 0 rgba(23,43,58,.08)}
+header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,43,58,.08),0 1px 0 rgba(23,43,58,.08)}
+/* buttons */
+.btn{background:linear-gradient(180deg,rgba(52,150,138,.92),rgba(36,124,114,.94));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px rgba(36,124,114,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:10px}
+.btn:hover{background:linear-gradient(180deg,rgba(36,124,114,.96),rgba(23,43,58,.96));border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 28px rgba(23,43,58,.25)}
+.btn-ghost,.nav-cv{background:rgba(255,255,255,.42);border:1px solid rgba(23,43,58,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px rgba(23,43,58,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:10px}
+.btn-ghost:hover,.nav-cv:hover{background:rgba(23,43,58,.9);color:var(--paper);border-color:rgba(23,43,58,.9)}
+.nav-cta{background:linear-gradient(180deg,rgba(35,60,78,.94),rgba(23,43,58,.96));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px rgba(23,43,58,.2);border-radius:10px}
+.nav-cta:hover{background:linear-gradient(180deg,rgba(52,150,138,.95),rgba(36,124,114,.96))}
+/* cards and filled panels */
+.h-card,.project,.side,.empty,.h-photo,.chip{background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 30px rgba(23,43,58,.06)}
+.h-card,.project,.side,.empty{border-radius:16px}
+.h-photo{border-radius:16px;background:linear-gradient(160deg,rgba(36,124,114,.18),rgba(255,255,255,.5))}
+.chip{border-radius:999px;border-color:rgba(23,43,58,.14)}
+.h-card:hover,.project:hover{border-color:rgba(36,124,114,.45);background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 44px rgba(23,43,58,.10)}
+.empty{border-style:solid}
+.h-list a:hover{background:rgba(255,255,255,.5);border-radius:12px}
+/* mobile menu panel */
+@media(max-width:1100px){.navlinks{background:rgba(245,243,237,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+ .navlinks>a.menu-cv{border-radius:10px;background:rgba(255,255,255,.45)}.menu-cta{border-radius:10px}.menu{border-radius:10px;background:rgba(255,255,255,.5)}}
+@media(prefers-reduced-transparency:reduce){header,.navlinks{background:rgba(245,243,237,.97)}}
