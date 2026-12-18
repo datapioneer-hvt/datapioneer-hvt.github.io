@@ -1,129 +1,97 @@
 {% extends "base.html" %}
-{% from "_parts.html" import pub_card, cta %}
-{% from "_icons.html" import icon %}
 {% block content %}
-<section class="hero3d">
- <canvas id="hero3d" aria-hidden="true"></canvas>
- <div class="hero3d-shade"></div>
- <div class="wrap hero3d-inner">
-  <div>
-   <div class="eyebrow">Independent research &amp; data intelligence</div>
-   <h1>India, understood through <em>evidence.</em></h1>
-   <p class="hero-copy">The Data Pioneer is an independent research initiative by Harsh Vardhan Tyagi. It turns complex public datasets into clear research, visual insights and evidence on India's development.</p>
-   <div class="hero-actions"><a class="btn" href="/research/">EXPLORE RESEARCH <span>↗</span></a><a class="text-link" href="/publications/">VIEW PUBLICATIONS</a></div>
-   <div class="proof">
-    <div><b data-count="6">06</b><span>Research<br>themes</span></div>
-    <div><b data-count="10">10</b><span>Official<br>datasets</span></div>
-    <div><b data-count="4">04</b><span>Checks on<br>every figure</span></div>
+{# Minimal portfolio homepage: intro, latest writing, selected projects, about, contact #}
+
+<section class="h-intro">
+ <div class="wrap h-intro-grid">
+  <div class="h-intro-copy">
+   <p class="h-name h-load" style="--d:80ms">Harsh Vardhan Tyagi <span>·</span> Policy researcher, New Delhi</p>
+   <h1 class="h-load" style="--d:180ms">India, understood through <em>evidence.</em></h1>
+   <p class="h-lede h-load" style="--d:300ms">Independent research on public policy, livelihoods and development in India, built on official government data.</p>
+   <div class="h-actions h-load" style="--d:420ms">
+    <a class="btn" href="#writing">READ MY WORK <span aria-hidden="true">↓</span></a>
+    <a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>
    </div>
   </div>
-  <div class="float-cards" aria-hidden="true">
-   <div class="fcard c1"><small>PLFS · LIVELIHOODS</small><b>Who has work,<br>and what kind?</b></div>
-   <div class="fcard c2"><small>NFHS · HEALTH</small><b>Health gaps<br>across districts</b></div>
-   <div class="fcard c3"><small>UDISE+ · EDUCATION</small><b>Where students<br>drop out</b></div>
-  </div>
- </div>
- <div class="ticker" aria-label="Data sources">
-  <div class="ticker-track">
-   {% for round in [1, 2] %}<span{% if round == 2 %} aria-hidden="true"{% endif %}>
-    {% for s in ['CENSUS OF INDIA','PERIODIC LABOUR FORCE SURVEY','ASUSE','HCES','NFHS','UDISE+','AISHE','WATER BODIES CENSUS','INDIA STATE OF FOREST REPORT','SCHEME DASHBOARDS'] %}<span>{{ s }}</span>{% endfor %}
-   </span>{% endfor %}
+  <div class="h-line" aria-hidden="true">
+   <svg viewBox="0 0 520 300" fill="none" preserveAspectRatio="xMidYMid meet">
+    <g class="h-grid">{% for y in [60, 120, 180, 240] %}<line x1="0" x2="520" y1="{{ y }}" y2="{{ y }}"/>{% endfor %}</g>
+    <path class="h-area" d="M0 250 C60 244 90 214 140 210 S230 196 270 160 S360 132 400 104 S470 60 520 46 V300 H0Z"/>
+    <path class="h-path" pathLength="100" d="M0 250 C60 244 90 214 140 210 S230 196 270 160 S360 132 400 104 S470 60 520 46"/>
+    <path class="h-path h-path-2" pathLength="100" d="M0 270 C70 266 110 252 160 246 S250 232 300 214 S390 196 430 180 S490 164 520 158"/>
+    <circle class="h-dot" cx="520" cy="46" r="5"/>
+   </svg>
   </div>
  </div>
 </section>
 
-<section class="section" id="research">
+<section class="h-section" id="writing">
  <div class="wrap">
-  <div class="section-head" data-reveal><div><div class="kicker">01 / Areas of inquiry</div><h2>Research that connects<br>people, policy and place.</h2></div><p class="section-intro">Six themes, each studied through carefully sourced data, grounded analysis and a focus on lived realities.</p></div>
-  <div class="research-grid">
-   {% for t in themes %}<a class="topic" href="/research/{{ t.slug }}/" data-reveal style="--d:{{ loop.index0 * 90 }}ms"><span class="topic-no">{{ t.label | upper }}</span><span class="topic-arrow">↗</span>{{ icon(t.slug) }}<h3>{{ t.name }}</h3><p>{{ t.short }}</p><span class="topic-more">VIEW THEME</span></a>{% endfor %}
+  <div class="h-head" data-reveal><h2>Latest writing</h2><a class="h-more" href="/publications/">All reports &amp; articles <span aria-hidden="true">→</span></a></div>
+  {% if latest %}
+  <ol class="h-list">
+   {% for p in latest %}
+   <li data-reveal style="--d:{{ loop.index0 * 80 }}ms"><a href="/publications/{{ p.slug }}/">
+    <span class="h-date">{{ p.date_label }}</span>
+    <span class="h-body"><b>{{ p.title }}</b>{% if p.findings %}<span>{{ p.findings[0] }}</span>{% elif p.summary %}<span>{{ p.summary }}</span>{% endif %}
+    {% if p.data %}<small>Source: {{ p.data | map(attribute='name') | join(', ') }}</small>{% endif %}</span>
+    <span class="h-go" aria-hidden="true">→</span>
+   </a></li>
+   {% endfor %}
+  </ol>
+  {% else %}
+  <div class="h-empty" data-reveal>
+   <p><b>The first pieces are in preparation.</b> Reports and articles on livelihoods, rural and tribal development, education and health will appear here, each with its sources and method.</p>
+   <a class="h-more" href="{{ instagram }}" target="_blank" rel="noopener">Follow @thedata.pioneer for updates <span aria-hidden="true">→</span></a>
   </div>
+  {% endif %}
  </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="h-section" id="projects">
  <div class="wrap">
-  <div class="section-head" data-reveal><div><div class="kicker">02 / What we publish</div><h2>Four ways into<br>the evidence.</h2></div><p class="section-intro">Every piece names its sources and explains its method, from a long report to a single chart. <a href="/publications/" style="color:var(--teal);font-weight:700">Browse publications ↗</a></p></div>
-  <div class="types">
-   <div class="type-card" data-reveal style="--d:0ms"><span class="type-no">01 / REPORTS</span>{{ icon('report') }}<h3>Research reports</h3><p>In-depth studies of one question, built on unit-level or district-level official data.</p><div class="type-inc">Key findings · Method<br>Charts · PDF · Citation</div></div>
-   <div class="type-card" data-reveal style="--d:100ms"><span class="type-no">02 / ANALYSIS</span>{{ icon('article') }}<h3>Articles &amp; analysis</h3><p>Shorter pieces that explain one dataset, one indicator or one policy question in plain language.</p><div class="type-inc">Explainer · Charts<br>Sources</div></div>
-   <div class="type-card" data-reveal style="--d:200ms"><span class="type-no">03 / VISUAL</span>{{ icon('visual') }}<h3>Visual stories</h3><p>Charts and graphics that make one pattern easy to see, also shared on Instagram.</p><div class="type-inc">Chart · Takeaway<br>Source</div></div>
-   <div class="type-card" data-reveal style="--d:300ms"><span class="type-no">04 / BRIEFS</span>{{ icon('brief') }}<h3>Research briefs</h3><p>Concise notes with the key findings and what they mean for policy and practice.</p><div class="type-inc">Findings · Policy notes<br>Sources</div></div>
+  <div class="h-head" data-reveal><h2>Selected projects</h2><a class="h-more" href="/projects/">All projects <span aria-hidden="true">→</span></a></div>
+  <div class="h-cards">
+   <a class="h-card" href="/data/" data-reveal>
+    <span class="h-tag">Live · Interactive map</span>
+    <h3>India State Explorer</h3>
+    <p>Click any of India's 36 states and union territories to see population, SC and ST population, literacy, sex ratio and districts.</p>
+    <small>Source: Census of India, 2011</small>
+    <span class="h-go" aria-hidden="true">→</span>
+   </a>
+   <a class="h-card" href="/data/census-2011-states-and-uts.csv" download data-reveal style="--d:100ms">
+    <span class="h-tag">Open data · CSV</span>
+    <h3>Census 2011 state dataset</h3>
+    <p>A clean, checked table of the same indicators for every state and union territory, ready to use in Excel or PostgreSQL.</p>
+    <small>Source: Census of India, 2011</small>
+    <span class="h-go" aria-hidden="true">↓</span>
+   </a>
   </div>
  </div>
 </section>
 
-{% if featured %}
-<section class="feature" data-reveal>
- <div class="wrap feature-grid">
-  <div class="feature-visual"><div class="small">FEATURED RESEARCH / {{ featured.theme_short | upper or 'INDIA' }}</div><div class="big">Beyond the numbers.</div>
-   <svg viewBox="0 0 420 260" fill="none" aria-hidden="true"><path d="M0 225L58 190L108 205L160 142L210 162L270 82L325 104L420 18" stroke="#E8D8BD" stroke-width="2"/><path d="M0 225L58 190L108 205L160 142L210 162L270 82L325 104L420 18V260H0Z" fill="#D8E9DF" fill-opacity=".13"/><g fill="#C28B54"><circle cx="58" cy="190" r="5"/><circle cx="160" cy="142" r="5"/><circle cx="270" cy="82" r="5"/><circle cx="420" cy="18" r="5"/></g><path d="M0 245H420M0 205H420M0 165H420M0 125H420" stroke="#FFFFFF" stroke-opacity=".22" stroke-dasharray="3 6"/></svg>
-  </div>
-  <div class="feature-copy"><div class="kicker">Featured {{ featured.type_label | lower }} / {{ featured.date_label }}</div><h2>{{ featured.title }}</h2><p>{{ featured.summary }}</p><div style="margin-top:25px"><a class="btn" href="/publications/{{ featured.slug }}/">READ THE {{ featured.type_word | upper }} <span>↗</span></a></div></div>
- </div>
-</section>
-{% endif %}
-
-<section class="section" id="publications" style="padding-top:{{ '88px' if featured else '0' }}">
- <div class="wrap">
-  <div class="section-head" data-reveal><div><div class="kicker">03 / Latest publications</div><h2>Ideas, evidence<br>and perspectives.</h2></div><p class="section-intro">The newest research reports, articles, visual stories and briefs. <a href="/publications/" style="color:var(--teal);font-weight:700">See all ↗</a></p></div>
-  <div class="publications">
-   {% if latest %}
-    {% for p in latest %}<div data-reveal style="--d:{{ loop.index0 * 100 }}ms;display:flex">{{ pub_card(p) }}</div>{% endfor %}
-   {% else %}
-   <article class="pub" data-reveal><div class="pub-type">Coming soon</div><h3>First publications are in preparation</h3><p>Research on livelihoods, rural and tribal development, education and health will appear here as it is published.</p><a href="{{ instagram }}" target="_blank" rel="noopener">FOLLOW FOR UPDATES ↗</a></article>
-   <article class="pub" data-reveal style="--d:100ms"><div class="pub-type">Methods / Data practice</div><h3>From official datasets to meaningful evidence</h3><p>A transparent approach to sources, definitions, denominators and interpretation.</p><a href="/methods/">DISCOVER THE METHOD ↗</a></article>
-   <article class="pub" data-reveal style="--d:200ms"><div class="pub-type">Research themes</div><h3>Six questions worth answering</h3><p>See the questions and data sources behind each of the six research themes.</p><a href="/research/">EXPLORE THE THEMES ↗</a></article>
-   {% endif %}
-  </div>
- </div>
-</section>
-
-<section class="section" style="padding-top:0">
- <div class="wrap">
-  <div class="section-head" data-reveal><div><div class="kicker">04 / How research is made</div><h2>Careful with data.<br>Clear about evidence.</h2></div><p class="section-intro">Every publication follows the same five steps, from the first question to the final citation. <a href="/methods/" style="color:var(--teal);font-weight:700">Read the full methods ↗</a></p></div>
-  <div class="process" data-reveal>
-   <div class="step" style="--i:0"><span class="step-no">01</span><b>Question</b><p>Start from a clear policy question that matters for people's lives.</p></div>
-   <div class="step" style="--i:1"><span class="step-no">02</span><b>Official data</b><p>Choose the right official dataset, survey round and unit of analysis.</p></div>
-   <div class="step" style="--i:2"><span class="step-no">03</span><b>Analysis</b><p>Clean and analyse the data, at unit level wherever it is released.</p></div>
-   <div class="step" style="--i:3"><span class="step-no">04</span><b>Checks</b><p>Verify years, definitions and denominators, and cross-check with a second source.</p></div>
-   <div class="step" style="--i:4"><span class="step-no">05</span><b>Publish</b><p>Share the findings with clear charts, the method, sources and a citation.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="data-band">
- <div class="wrap data-grid">
-  <div data-reveal><div class="kicker" style="color:#9DC8BB">05 / Data &amp; Maps · In development</div><h2>See the patterns.<br>Explore the evidence.</h2><p>An interactive space for indicators, state and district comparisons and maps is being built. Until it opens, charts appear inside each publication.</p><a class="btn" href="/data/">SEE WHAT'S COMING <span>↗</span></a></div>
-  <div data-reveal style="--d:150ms">
-   <div class="explorer" aria-hidden="true">
-    <div class="explorer-top"><span>INDICATOR EXPLORER</span><span>PREVIEW · ILLUSTRATION</span></div>
-    <div class="explorer-bars">
-     {% for h in [34,48,41,62,55,70,58,76,66,84,72,90,80,96] %}<i style="--h:{{ h }}%;--i:{{ loop.index0 }}"{% if loop.last %} class="hi"{% endif %}></i>{% endfor %}
-     <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="100" d="M3 72 L17 60 L31 64 L45 46 L59 50 L73 33 L87 30 L97 12" fill="none" stroke="#E3C49F" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-    </div>
-    <div class="explorer-foot"><span>STATES · DISTRICTS · YEARS</span><span>SOURCE NOTE ON EVERY CHART</span></div>
-   </div>
-   <div class="data-list"><div class="data-row"><span>Indicator explorer</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>State and district comparisons</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Maps (GIS)</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Downloadable data</span><span class="soon">IN DEVELOPMENT</span></div></div>
-  </div>
- </div>
-</section>
-
-<section class="section">
- <div class="wrap about-mini">
-  <div data-reveal><div class="kicker">06 / About</div><h2>An independent research initiative.</h2></div>
+<section class="h-section" id="about">
+ <div class="wrap h-about">
+  <div class="h-photo" data-reveal aria-hidden="true"><span>HVT</span></div>
   <div data-reveal style="--d:120ms">
-   <div class="about-facts"><span class="chip">INDEPENDENT</span><span class="chip">NEW DELHI</span><span class="chip">EST. 2026</span></div>
-   <p>The Data Pioneer is run by <b style="color:var(--ink)">Harsh Vardhan Tyagi</b>, a researcher based in New Delhi who works with large official datasets on public policy, livelihoods and development in India.</p>
-   <p>Every publication shows its sources and method, so readers can check the evidence for themselves. Views are the author's own.</p>
-   <a class="text-link" href="/about/">MORE ABOUT THE DATA PIONEER</a>
+   <h2>About</h2>
+   <p>I am a policy researcher based in New Delhi. I work with large official datasets, including the Census, PLFS, ASUSE, NFHS and UDISE+, to study livelihoods, rural and tribal development, education and health in India.</p>
+   <p>The Data Pioneer is my independent research portfolio. Every piece names its sources and explains its <a href="/methods/">method</a>.</p>
+   <p class="h-note">Views are my own and do not represent any employer or organisation.</p>
+   <div class="h-actions">
+    <a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>
+    {% if linkedin %}<a class="h-more" href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
+    <a class="h-more" href="/about/">More about me <span aria-hidden="true">→</span></a>
+   </div>
   </div>
  </div>
 </section>
 
-{{ cta(email, instagram) }}
-{% endblock %}
-{% block scripts %}
-<script src="/assets/three.min.js" defer></script>
-<script src="/assets/hero3d.js?v={{ version }}" defer></script>
+<section class="h-section h-contact" id="contact">
+ <div class="wrap" data-reveal>
+  <h2>Get in touch</h2>
+  <p>For research collaborations, data questions and conversations on India's development.</p>
+  <a class="h-mail" href="mailto:{{ email }}">{{ email }}</a>
+ </div>
+</section>
 {% endblock %}

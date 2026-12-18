@@ -26,13 +26,14 @@ SITE = {
     "email": "thedatapioneer.team@gmail.com",
     "instagram": "https://www.instagram.com/thedata.pioneer/",
     "linkedin": "",  # add the LinkedIn link here when ready
+    "cv": "/cv/Harsh-Vardhan-Tyagi-CV.pdf",  # put the CV PDF at cv/Harsh-Vardhan-Tyagi-CV.pdf
     "author_cite": "Tyagi, H. V.",
 }
 NAV = [
-    {"key": "research", "label": "Research", "href": "/research/"},
-    {"key": "publications", "label": "Publications", "href": "/publications/"},
-    {"key": "data", "label": "Data & Maps", "href": "/data/"},
-    {"key": "methods", "label": "Methods", "href": "/methods/"},
+    {"key": "research", "label": "My Research", "href": "/research/"},
+    {"key": "publications", "label": "Reports & Articles", "href": "/publications/"},
+    {"key": "data", "label": "Maps & Data", "href": "/data/"},
+    {"key": "projects", "label": "Projects", "href": "/projects/"},
     {"key": "about", "label": "About", "href": "/about/"},
 ]
 TYPES = {
@@ -44,7 +45,7 @@ TYPES = {
 STATIC_FILES = ["CNAME", ".nojekyll", "favicon.ico", "favicon.svg", "favicon-16x16.png", "favicon-32x32.png",
                 "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest", "og-image.png",
                 "logo-lockup.svg", "logo-lockup-white.svg", "logo-mark.svg", "logo-mark-white.svg"]
-STATIC_DIRS = ["files", "images"]
+STATIC_DIRS = ["files", "images", "cv"]
 
 
 def read_front(path):
@@ -167,7 +168,7 @@ def main():
     for t in themes:
         page(f"/research/{t['slug']}/", "theme.html", f"{t['name']} — The Data Pioneer", t["intro"], "research",
              t=t, pubs=[p for p in pubs if p["theme"] == t["slug"]])
-    page("/publications/", "publications.html", "Publications — The Data Pioneer",
+    page("/publications/", "publications.html", "Reports & Articles — The Data Pioneer",
          "Research reports, articles, visual stories and research briefs on India's development.", "publications", pubs=pubs)
     for p in pubs:
         related = [r for r in pubs if r is not p and p["theme"] and r["theme"] == p["theme"]][:3]
@@ -179,11 +180,13 @@ def main():
     census = json.loads((CONTENT / "data" / "census2011_states.json").read_text(encoding="utf-8"))
     india_map = json.loads((BUILD / "data" / "india_states_map.json").read_text(encoding="utf-8"))
     census_json = json.dumps(census, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    page("/data/", "data.html", "Data & Maps: India state explorer, Census 2011 — The Data Pioneer",
+    page("/data/", "data.html", "Maps & Data: India state explorer, Census 2011 — The Data Pioneer",
          "Click any state or union territory of India to see Census 2011 population, SC and ST population, districts, "
          "literacy, sex ratio and the five most populous districts.", "data",
          census=census, census_json=census_json, india_map=india_map)
     write_census_downloads(census, out / "data")
+    page("/projects/", "projects.html", "Projects — The Data Pioneer",
+         "Data tools and research projects by Harsh Vardhan Tyagi, built on official Indian datasets.", "projects")
     page("/methods/", "methods.html", "Methods — The Data Pioneer",
          "How The Data Pioneer sources, checks and explains official data.", "methods")
     page("/about/", "about.html", "About — The Data Pioneer",

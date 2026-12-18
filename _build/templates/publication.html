@@ -2,7 +2,7 @@
 {% from "_parts.html" import pub_card, cta %}
 {% block content %}
 <section class="page-hero"><div class="wrap">
- <div class="crumbs"><a href="/publications/">Publications</a> / {{ p.type_label }}{% if p.theme_name %} / <a href="/research/{{ p.theme }}/">{{ p.theme_name }}</a>{% endif %}{% if p.draft %} &nbsp;<span class="badge">Draft preview</span>{% endif %}</div>
+ <div class="crumbs"><a href="/publications/">Reports &amp; Articles</a> / {{ p.type_label }}{% if p.theme_name %} / <a href="/research/{{ p.theme }}/">{{ p.theme_name }}</a>{% endif %}{% if p.draft %} &nbsp;<span class="badge">Draft preview</span>{% endif %}</div>
  <h1>{{ p.title }}</h1>
  <p class="lede">{{ p.summary }}</p>
  <div class="byline"><span>By {{ p.author }}</span><span>{{ p.date_label }}</span><span>{{ p.minutes }} min read</span></div>

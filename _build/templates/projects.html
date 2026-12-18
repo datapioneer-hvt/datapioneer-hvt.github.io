@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_parts.html" import page_hero, cta %}
+{% block content %}
+{{ page_hero([('Home','/'),('Projects',None)], 'Projects', 'Data tools and research projects built on official Indian datasets. Each one shows its source, year and method.') }}
+<section class="section" style="padding-top:56px">
+ <div class="wrap">
+  <div class="projects">
+   <a class="project" href="/data/">
+    <div class="project-meta"><span class="kicker">Live · Data tool</span><span class="crumbs">Census of India 2011</span></div>
+    <h2>India State Explorer</h2>
+    <p>An interactive map of India's 36 states and union territories. Click any state to see its population, Scheduled Caste and Scheduled Tribe population, districts, literacy rate, sex ratio and five most populous districts. The full table can be downloaded as CSV.</p>
+    <div class="chips"><span class="chip">Census 2011</span><span class="chip">Interactive map</span><span class="chip">CSV download</span></div>
+    <span class="project-link">OPEN THE EXPLORER ↗</span>
+   </a>
+  </div>
+  <p class="empty" style="margin-top:28px">More projects will be added here as they are completed. Follow <a href="{{ instagram }}" target="_blank" rel="noopener">@thedata.pioneer</a> for updates, or read the <a href="/methods/">methods</a> behind every project.</p>
+ </div>
+</section>
+{{ cta(email, instagram) }}
+{% endblock %}
