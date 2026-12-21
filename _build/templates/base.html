@@ -39,29 +39,8 @@
   <a class="brand" href="/" aria-label="The Data Pioneer home">{% with mark_color='#172B3A', mark_class='mark' %}{% include '_mark.svg' %}{% endwith %}<span><span class="brand-name">The Data Pioneer</span><span class="brand-sub">RESEARCH · DATA · PERSPECTIVES</span></span></a>
   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav">☰</button>
   <nav class="navlinks" id="mainnav" aria-label="Main navigation">
-   <div class="nav-item has-menu">
-    <a href="/research/"{% if active == 'research' %} aria-current="page"{% endif %}>My Research<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-    <div class="mega" role="group" aria-label="Research themes">
-     <div class="mega-head"><span>Research themes</span><span>06 areas of inquiry</span></div>
-     <div class="mega-grid">
-      {% for t in themes %}<a class="mi" href="/research/{{ t.slug }}/"><small>{{ t.label | upper }}</small><b>{{ t.name }}</b><span>{{ t.short }}</span></a>{% endfor %}
-     </div>
-     <a class="mega-foot" href="/research/">ALL RESEARCH THEMES <span>↗</span></a>
-    </div>
-   </div>
-   <div class="nav-item has-menu">
-    <a href="/publications/"{% if active == 'publications' %} aria-current="page"{% endif %}>Reports &amp; Articles<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-    <div class="mega mega-sm" role="group" aria-label="Publication types">
-     <div class="mega-head"><span>Reports &amp; Articles</span><span>04 formats</span></div>
-     <div class="mega-grid">
-      <a class="mi" href="/publications/?type=report"><b>Research reports</b><span>In-depth studies with method, charts and PDF.</span></a>
-      <a class="mi" href="/publications/?type=article"><b>Articles &amp; analysis</b><span>Plain-language explainers on one question.</span></a>
-      <a class="mi" href="/publications/?type=visual"><b>Visual stories</b><span>One chart, one clear pattern.</span></a>
-      <a class="mi" href="/publications/?type=brief"><b>Research briefs</b><span>Key findings and what they mean for policy.</span></a>
-     </div>
-     <a class="mega-foot" href="/publications/">ALL REPORTS &amp; ARTICLES <span>↗</span></a>
-    </div>
-   </div>
+   <a href="/research/"{% if active == 'research' %} aria-current="page"{% endif %}>My Research</a>
+   <a href="/publications/"{% if active == 'publications' %} aria-current="page"{% endif %}>Reports &amp; Articles</a>
    <a href="/data/"{% if active == 'data' %} aria-current="page"{% endif %}>Maps &amp; Data</a>
    <a href="/projects/"{% if active == 'projects' %} aria-current="page"{% endif %}>Projects</a>
    <a href="/about/"{% if active == 'about' %} aria-current="page"{% endif %}>About</a>
