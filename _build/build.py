@@ -129,6 +129,34 @@ def write_census_downloads(census, folder):
     (folder / "census-2011-states-and-uts.json").write_text(json.dumps(census, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+LIT_BREAKS = [(65, "#DCEFEA"), (70, "#A9D6CC"), (75, "#6FB8A9"), (85, "#3A9585"), (101, "#135A52")]
+
+
+def hero_data(census, india_map):
+    """Real Census 2011 figures for the homepage hero."""
+    states = census["states"]
+    india = census["india"]
+    by_slug = {s["slug"]: s for s in states}
+    def lit_colour(v):
+        for limit, colour in LIT_BREAKS:
+            if v < limit:
+                return colour
+        return LIT_BREAKS[-1][1]
+    paths = []
+    for p in india_map["paths"]:
+        st = by_slug.get(p["slug"])
+        paths.append({"d": p["d"], "name": p["name"], "fill": lit_colour(st["literacy"]) if st else "#E6E3DC",
+                      "lit": st["literacy"] if st else None})
+    lit = sorted(states, key=lambda s: s["literacy"])
+    return {
+        "viewBox": india_map["viewBox"], "outline": india_map["outline"], "paths": paths,
+        "legend": [("Below 65%", LIT_BREAKS[0][1]), ("65–70%", LIT_BREAKS[1][1]), ("70–75%", LIT_BREAKS[2][1]),
+                   ("75–85%", LIT_BREAKS[3][1]), ("85% and above", LIT_BREAKS[4][1])],
+        "lit_low": lit[0], "lit_high": lit[-1],
+        "india": india,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT))
@@ -163,9 +191,11 @@ def main():
             shutil.rmtree(out / folder)
 
     featured = next((p for p in pubs if p["featured"]), None)
+    hero = hero_data(json.loads((CONTENT / "data" / "census2011_states.json").read_text(encoding="utf-8")),
+                     json.loads((BUILD / "data" / "india_states_map.json").read_text(encoding="utf-8")))
     page("/", "home.html", "The Data Pioneer — India, understood through evidence.",
          "Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.",
-         latest=pubs[:3], featured=featured)
+         latest=pubs[:3], featured=featured, hero=hero)
     page("/research/", "research.html", "Research themes — The Data Pioneer",
          "Six research themes: public policy, livelihoods, tribal and rural development, education, health and environment.", "research")
     for t in themes:
