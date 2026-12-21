@@ -5,21 +5,18 @@
 
 {% include "_hero.html" %}
 
-{% if profile.right_now %}
-<section class="h-now-wrap">
+
+
+<section class="h-section" id="writing">
  <div class="wrap">
+  {% if profile.right_now %}
   <div class="h-now" data-reveal>
    <div class="h-now-head"><span class="h-now-pulse" aria-hidden="true"></span><b>Right now</b>{% if profile.right_now_updated %}<small>Updated {{ profile.right_now_updated }}</small>{% endif %}</div>
    <dl>
     {% for item in profile.right_now if item.label %}<div><dt>{{ item.label }}</dt><dd>{% if item.text %}{{ item.text }}{% else %}{{ todo(item.label | lower) }}{% endif %}</dd></div>{% endfor %}
    </dl>
   </div>
- </div>
-</section>
-{% endif %}
-
-<section class="h-section" id="writing">
- <div class="wrap">
+  {% endif %}
   <div class="h-head" data-reveal><h2>Latest writing</h2><a class="h-more" href="/publications/">All reports &amp; articles <span aria-hidden="true">→</span></a></div>
   {% if latest %}
   <ol class="h-list">
