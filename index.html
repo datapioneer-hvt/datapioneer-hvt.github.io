@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=202612182027">
+<link rel="stylesheet" href="/assets/site.css?v=202612211933">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -40,7 +40,7 @@
   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav">☰</button>
   <nav class="navlinks" id="mainnav" aria-label="Main navigation">
    <div class="nav-item has-menu">
-    <a href="/research/">Research<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <a href="/research/">My Research<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     <div class="mega" role="group" aria-label="Research themes">
      <div class="mega-head"><span>Research themes</span><span>06 areas of inquiry</span></div>
      <div class="mega-grid">
@@ -49,160 +49,112 @@
     </div>
    </div>
    <div class="nav-item has-menu">
-    <a href="/publications/">Publications<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <a href="/publications/">Reports &amp; Articles<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     <div class="mega mega-sm" role="group" aria-label="Publication types">
-     <div class="mega-head"><span>Publications</span><span>04 formats</span></div>
+     <div class="mega-head"><span>Reports &amp; Articles</span><span>04 formats</span></div>
      <div class="mega-grid">
       <a class="mi" href="/publications/?type=report"><b>Research reports</b><span>In-depth studies with method, charts and PDF.</span></a>
       <a class="mi" href="/publications/?type=article"><b>Articles &amp; analysis</b><span>Plain-language explainers on one question.</span></a>
       <a class="mi" href="/publications/?type=visual"><b>Visual stories</b><span>One chart, one clear pattern.</span></a>
       <a class="mi" href="/publications/?type=brief"><b>Research briefs</b><span>Key findings and what they mean for policy.</span></a>
      </div>
-     <a class="mega-foot" href="/publications/">ALL PUBLICATIONS <span>↗</span></a>
+     <a class="mega-foot" href="/publications/">ALL REPORTS &amp; ARTICLES <span>↗</span></a>
     </div>
    </div>
-   <a href="/data/">Data &amp; Maps</a>
-   <a href="/methods/">Methods</a>
+   <a href="/data/">Maps &amp; Data</a>
+   <a href="/projects/">Projects</a>
    <a href="/about/">About</a>
    <a class="only-mobile" href="/contact/">Contact</a>
    <a class="menu-cta" href="mailto:thedatapioneer.team@gmail.com">EMAIL THE DATA PIONEER ↗</a>
   </nav>
-  <a class="nav-cta" href="/contact/">GET IN TOUCH ↗</a>
+  <div class="nav-actions"><a class="nav-cta" href="/contact/">CONTACT ↗</a></div>
  </div>
 </header>
 <main id="main">
-<section class="hero3d">
- <canvas id="hero3d" aria-hidden="true"></canvas>
- <div class="hero3d-shade"></div>
- <div class="wrap hero3d-inner">
-  <div>
-   <div class="eyebrow">Independent research &amp; data intelligence</div>
-   <h1>India, understood through <em>evidence.</em></h1>
-   <p class="hero-copy">The Data Pioneer is an independent research initiative by Harsh Vardhan Tyagi. It turns complex public datasets into clear research, visual insights and evidence on India's development.</p>
-   <div class="hero-actions"><a class="btn" href="/research/">EXPLORE RESEARCH <span>↗</span></a><a class="text-link" href="/publications/">VIEW PUBLICATIONS</a></div>
-   <div class="proof">
-    <div><b data-count="6">06</b><span>Research<br>themes</span></div>
-    <div><b data-count="10">10</b><span>Official<br>datasets</span></div>
-    <div><b data-count="4">04</b><span>Checks on<br>every figure</span></div>
+
+<section class="h-intro">
+ <div class="wrap h-intro-grid">
+  <div class="h-intro-copy">
+   <p class="h-name h-load" style="--d:80ms">Harsh Vardhan Tyagi <span>·</span> Policy researcher, New Delhi</p>
+   <h1 class="h-load" style="--d:180ms">India, understood through <em>evidence.</em></h1>
+   <p class="h-lede h-load" style="--d:300ms">Independent research on public policy, livelihoods and development in India, built on official government data.</p>
+   <div class="h-actions h-load" style="--d:420ms">
+    <a class="btn" href="#writing">READ MY WORK <span aria-hidden="true">↓</span></a>
    </div>
   </div>
-  <div class="float-cards" aria-hidden="true">
-   <div class="fcard c1"><small>PLFS · LIVELIHOODS</small><b>Who has work,<br>and what kind?</b></div>
-   <div class="fcard c2"><small>NFHS · HEALTH</small><b>Health gaps<br>across districts</b></div>
-   <div class="fcard c3"><small>UDISE+ · EDUCATION</small><b>Where students<br>drop out</b></div>
+  <div class="h-line" aria-hidden="true">
+   <svg viewBox="0 0 520 300" fill="none" preserveAspectRatio="xMidYMid meet">
+    <g class="h-grid"><line x1="0" x2="520" y1="60" y2="60"/><line x1="0" x2="520" y1="120" y2="120"/><line x1="0" x2="520" y1="180" y2="180"/><line x1="0" x2="520" y1="240" y2="240"/></g>
+    <path class="h-area" d="M0 250 C60 244 90 214 140 210 S230 196 270 160 S360 132 400 104 S470 60 520 46 V300 H0Z"/>
+    <path class="h-path" pathLength="100" d="M0 250 C60 244 90 214 140 210 S230 196 270 160 S360 132 400 104 S470 60 520 46"/>
+    <path class="h-path h-path-2" pathLength="100" d="M0 270 C70 266 110 252 160 246 S250 232 300 214 S390 196 430 180 S490 164 520 158"/>
+    <circle class="h-dot" cx="520" cy="46" r="5"/>
+   </svg>
   </div>
- </div>
- <div class="ticker" aria-label="Data sources">
-  <div class="ticker-track">
-<span>
-<span>CENSUS OF INDIA</span><span>PERIODIC LABOUR FORCE SURVEY</span><span>ASUSE</span><span>HCES</span><span>NFHS</span><span>UDISE+</span><span>AISHE</span><span>WATER BODIES CENSUS</span><span>INDIA STATE OF FOREST REPORT</span><span>SCHEME DASHBOARDS</span>   </span><span aria-hidden="true">
-<span>CENSUS OF INDIA</span><span>PERIODIC LABOUR FORCE SURVEY</span><span>ASUSE</span><span>HCES</span><span>NFHS</span><span>UDISE+</span><span>AISHE</span><span>WATER BODIES CENSUS</span><span>INDIA STATE OF FOREST REPORT</span><span>SCHEME DASHBOARDS</span>   </span>  </div>
  </div>
 </section>
 
-<section class="section" id="research">
+<section class="h-section" id="writing">
  <div class="wrap">
-  <div class="section-head" data-reveal><div><div class="kicker">01 / Areas of inquiry</div><h2>Research that connects<br>people, policy and place.</h2></div><p class="section-intro">Six themes, each studied through carefully sourced data, grounded analysis and a focus on lived realities.</p></div>
-  <div class="research-grid">
-<a class="topic" href="/research/governance/" data-reveal style="--d:0ms"><span class="topic-no">01 / GOVERNANCE</span><span class="topic-arrow">↗</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M6 40h36M9 40V21M17 40V21M31 40V21M39 40V21M5 21h38L24 8 5 21z"/><path pathLength="100" d="M21 40v-8h6v8"/>
-</svg><h3>Public Policy &amp; Governance</h3><p>Institutions, public services and the systems shaping development.</p><span class="topic-more">VIEW THEME</span></a><a class="topic" href="/research/livelihoods/" data-reveal style="--d:90ms"><span class="topic-no">02 / ECONOMY</span><span class="topic-arrow">↗</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M7 40h34M11 40V30M19 40V24M27 40V27M35 40V17"/><path pathLength="100" d="M9 22l9-8 7 5 13-11M32 8h6v6"/>
-</svg><h3>Livelihoods &amp; Employment</h3><p>Work, wages, enterprises and changing rural economies.</p><span class="topic-more">VIEW THEME</span></a><a class="topic" href="/research/tribal-rural/" data-reveal style="--d:180ms"><span class="topic-no">03 / COMMUNITIES</span><span class="topic-arrow">↗</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M4 40h40M13 40V29"/><circle pathLength="100" cx="13" cy="21" r="8"/><path pathLength="100" d="M25 40V29l8-7 8 7v11M31 40v-6h4v6"/>
-</svg><h3>Tribal &amp; Rural Development</h3><p>Regional disparities, community wellbeing and inclusion.</p><span class="topic-more">VIEW THEME</span></a><a class="topic" href="/research/education/" data-reveal style="--d:270ms"><span class="topic-no">04 / HUMAN DEVELOPMENT</span><span class="topic-arrow">↗</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M5 18l19-9 19 9-19 9-19-9z"/><path pathLength="100" d="M13 22v10c3 3 7 4 11 4s8-1 11-4V22M43 18v12"/>
-</svg><h3>Education &amp; Skills</h3><p>Access, learning outcomes and pathways to opportunity.</p><span class="topic-more">VIEW THEME</span></a><a class="topic" href="/research/health/" data-reveal style="--d:360ms"><span class="topic-no">05 / WELLBEING</span><span class="topic-arrow">↗</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M24 40S7 30 7 18a8.5 8.5 0 0117-3 8.5 8.5 0 0117 3c0 12-17 22-17 22z"/><path pathLength="100" d="M11 25h7l3-6 4 11 3-5h9"/>
-</svg><h3>Health &amp; Social Development</h3><p>Health systems, social protection and quality of life.</p><span class="topic-more">VIEW THEME</span></a><a class="topic" href="/research/environment/" data-reveal style="--d:450ms"><span class="topic-no">06 / ENVIRONMENT</span><span class="topic-arrow">↗</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M10 38C10 20 22 10 40 9c0 18-10 29-28 29"/><path pathLength="100" d="M10 38l16-16"/><path pathLength="100" d="M33 30c0 3-2 5-4 5"/>
-</svg><h3>Environment &amp; Natural Resources</h3><p>Water, forests, land and the sustainability of communities.</p><span class="topic-more">VIEW THEME</span></a>  </div>
+  <div class="h-head" data-reveal><h2>Latest writing</h2><a class="h-more" href="/publications/">All reports &amp; articles <span aria-hidden="true">→</span></a></div>
+  <div class="h-empty" data-reveal>
+   <p><b>The first pieces are in preparation.</b> Reports and articles on livelihoods, rural and tribal development, education and health will appear here, each with its sources and method.</p>
+   <a class="h-more" href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener">Follow @thedata.pioneer for updates <span aria-hidden="true">→</span></a>
+  </div>
  </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="h-section" id="projects">
  <div class="wrap">
-  <div class="section-head" data-reveal><div><div class="kicker">02 / What we publish</div><h2>Four ways into<br>the evidence.</h2></div><p class="section-intro">Every piece names its sources and explains its method, from a long report to a single chart. <a href="/publications/" style="color:var(--teal);font-weight:700">Browse publications ↗</a></p></div>
-  <div class="types">
-   <div class="type-card" data-reveal style="--d:0ms"><span class="type-no">01 / REPORTS</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M12 6h17l9 9v27H12z"/><path pathLength="100" d="M29 6v9h9M17 24h14M17 30h14M17 36h9"/>
-</svg><h3>Research reports</h3><p>In-depth studies of one question, built on unit-level or district-level official data.</p><div class="type-inc">Key findings · Method<br>Charts · PDF · Citation</div></div>
-   <div class="type-card" data-reveal style="--d:100ms"><span class="type-no">02 / ANALYSIS</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M8 10h32v28H8z"/><path pathLength="100" d="M13 17h22M13 23h22M13 29h14"/>
-</svg><h3>Articles &amp; analysis</h3><p>Shorter pieces that explain one dataset, one indicator or one policy question in plain language.</p><div class="type-inc">Explainer · Charts<br>Sources</div></div>
-   <div class="type-card" data-reveal style="--d:200ms"><span class="type-no">03 / VISUAL</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M8 40V8M8 40h32"/><path pathLength="100" d="M13 33l8-9 7 5 10-13"/><circle pathLength="100" cx="38" cy="16" r="2"/>
-</svg><h3>Visual stories</h3><p>Charts and graphics that make one pattern easy to see, also shared on Instagram.</p><div class="type-inc">Chart · Takeaway<br>Source</div></div>
-   <div class="type-card" data-reveal style="--d:300ms"><span class="type-no">04 / BRIEFS</span><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path pathLength="100" d="M10 8h28v32H10z"/><path pathLength="100" d="M16 17l3 3 6-6M16 29l3 3 6-6M29 18h4M29 30h4"/>
-</svg><h3>Research briefs</h3><p>Concise notes with the key findings and what they mean for policy and practice.</p><div class="type-inc">Findings · Policy notes<br>Sources</div></div>
+  <div class="h-head" data-reveal><h2>Selected projects</h2><a class="h-more" href="/projects/">All projects <span aria-hidden="true">→</span></a></div>
+  <div class="h-cards">
+   <a class="h-card" href="/data/" data-reveal>
+    <span class="h-tag">Live · Interactive map</span>
+    <h3>India State Explorer</h3>
+    <p>Click any of India's 36 states and union territories to see population, SC and ST population, literacy, sex ratio and districts.</p>
+    <small>Source: Census of India, 2011</small>
+    <span class="h-go" aria-hidden="true">→</span>
+   </a>
+   <a class="h-card" href="/data/census-2011-states-and-uts.csv" download data-reveal style="--d:100ms">
+    <span class="h-tag">Open data · CSV</span>
+    <h3>Census 2011 state dataset</h3>
+    <p>A clean, checked table of the same indicators for every state and union territory, ready to use in Excel or PostgreSQL.</p>
+    <small>Source: Census of India, 2011</small>
+    <span class="h-go" aria-hidden="true">↓</span>
+   </a>
   </div>
  </div>
 </section>
 
-
-<section class="section" id="publications" style="padding-top:0">
- <div class="wrap">
-  <div class="section-head" data-reveal><div><div class="kicker">03 / Latest publications</div><h2>Ideas, evidence<br>and perspectives.</h2></div><p class="section-intro">The newest research reports, articles, visual stories and briefs. <a href="/publications/" style="color:var(--teal);font-weight:700">See all ↗</a></p></div>
-  <div class="publications">
-   <article class="pub" data-reveal><div class="pub-type">Coming soon</div><h3>First publications are in preparation</h3><p>Research on livelihoods, rural and tribal development, education and health will appear here as it is published.</p><a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener">FOLLOW FOR UPDATES ↗</a></article>
-   <article class="pub" data-reveal style="--d:100ms"><div class="pub-type">Methods / Data practice</div><h3>From official datasets to meaningful evidence</h3><p>A transparent approach to sources, definitions, denominators and interpretation.</p><a href="/methods/">DISCOVER THE METHOD ↗</a></article>
-   <article class="pub" data-reveal style="--d:200ms"><div class="pub-type">Research themes</div><h3>Six questions worth answering</h3><p>See the questions and data sources behind each of the six research themes.</p><a href="/research/">EXPLORE THE THEMES ↗</a></article>
-  </div>
- </div>
-</section>
-
-<section class="section" style="padding-top:0">
- <div class="wrap">
-  <div class="section-head" data-reveal><div><div class="kicker">04 / How research is made</div><h2>Careful with data.<br>Clear about evidence.</h2></div><p class="section-intro">Every publication follows the same five steps, from the first question to the final citation. <a href="/methods/" style="color:var(--teal);font-weight:700">Read the full methods ↗</a></p></div>
-  <div class="process" data-reveal>
-   <div class="step" style="--i:0"><span class="step-no">01</span><b>Question</b><p>Start from a clear policy question that matters for people's lives.</p></div>
-   <div class="step" style="--i:1"><span class="step-no">02</span><b>Official data</b><p>Choose the right official dataset, survey round and unit of analysis.</p></div>
-   <div class="step" style="--i:2"><span class="step-no">03</span><b>Analysis</b><p>Clean and analyse the data, at unit level wherever it is released.</p></div>
-   <div class="step" style="--i:3"><span class="step-no">04</span><b>Checks</b><p>Verify years, definitions and denominators, and cross-check with a second source.</p></div>
-   <div class="step" style="--i:4"><span class="step-no">05</span><b>Publish</b><p>Share the findings with clear charts, the method, sources and a citation.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="data-band">
- <div class="wrap data-grid">
-  <div data-reveal><div class="kicker" style="color:#9DC8BB">05 / Data &amp; Maps · In development</div><h2>See the patterns.<br>Explore the evidence.</h2><p>An interactive space for indicators, state and district comparisons and maps is being built. Until it opens, charts appear inside each publication.</p><a class="btn" href="/data/">SEE WHAT'S COMING <span>↗</span></a></div>
-  <div data-reveal style="--d:150ms">
-   <div class="explorer" aria-hidden="true">
-    <div class="explorer-top"><span>INDICATOR EXPLORER</span><span>PREVIEW · ILLUSTRATION</span></div>
-    <div class="explorer-bars">
-<i style="--h:34%;--i:0"></i><i style="--h:48%;--i:1"></i><i style="--h:41%;--i:2"></i><i style="--h:62%;--i:3"></i><i style="--h:55%;--i:4"></i><i style="--h:70%;--i:5"></i><i style="--h:58%;--i:6"></i><i style="--h:76%;--i:7"></i><i style="--h:66%;--i:8"></i><i style="--h:84%;--i:9"></i><i style="--h:72%;--i:10"></i><i style="--h:90%;--i:11"></i><i style="--h:80%;--i:12"></i><i style="--h:96%;--i:13" class="hi"></i>     <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="100" d="M3 72 L17 60 L31 64 L45 46 L59 50 L73 33 L87 30 L97 12" fill="none" stroke="#E3C49F" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-    </div>
-    <div class="explorer-foot"><span>STATES · DISTRICTS · YEARS</span><span>SOURCE NOTE ON EVERY CHART</span></div>
-   </div>
-   <div class="data-list"><div class="data-row"><span>Indicator explorer</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>State and district comparisons</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Maps (GIS)</span><span class="soon">IN DEVELOPMENT</span></div><div class="data-row"><span>Downloadable data</span><span class="soon">IN DEVELOPMENT</span></div></div>
-  </div>
- </div>
-</section>
-
-<section class="section">
- <div class="wrap about-mini">
-  <div data-reveal><div class="kicker">06 / About</div><h2>An independent research initiative.</h2></div>
+<section class="h-section" id="about">
+ <div class="wrap h-about">
+  <div class="h-photo" data-reveal aria-hidden="true"><span>HVT</span></div>
   <div data-reveal style="--d:120ms">
-   <div class="about-facts"><span class="chip">INDEPENDENT</span><span class="chip">NEW DELHI</span><span class="chip">EST. 2026</span></div>
-   <p>The Data Pioneer is run by <b style="color:var(--ink)">Harsh Vardhan Tyagi</b>, a researcher based in New Delhi who works with large official datasets on public policy, livelihoods and development in India.</p>
-   <p>Every publication shows its sources and method, so readers can check the evidence for themselves. Views are the author's own.</p>
-   <a class="text-link" href="/about/">MORE ABOUT THE DATA PIONEER</a>
+   <h2>About</h2>
+   <p>I am a policy researcher based in New Delhi. I work with large official datasets, including the Census, PLFS, ASUSE, NFHS and UDISE+, to study livelihoods, rural and tribal development, education and health in India.</p>
+   <p>The Data Pioneer is my independent research portfolio. Every piece names its sources and explains its <a href="/methods/">method</a>.</p>
+   <p class="h-note">Views are my own and do not represent any employer or organisation.</p>
+   <div class="h-actions">
+    <a class="h-more" href="/about/">More about me <span aria-hidden="true">→</span></a>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="cta"><div class="wrap cta-inner"><div><div class="kicker" style="color:#D8E9DF">Continue the conversation</div><h2>Better data. Deeper understanding. Informed decisions.</h2><p>For research collaborations, data enquiries and conversations on India's development.</p><p style="margin-top:10px">Email: <a href="mailto:thedatapioneer.team@gmail.com" style="color:inherit;text-decoration:underline;overflow-wrap:anywhere">thedatapioneer.team@gmail.com</a> · Instagram: <a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@thedata.pioneer</a></p></div><a class="btn" href="/contact/">GET IN TOUCH <span>↗</span></a></div></section>
+<section class="h-section h-contact" id="contact">
+ <div class="wrap" data-reveal>
+  <h2>Get in touch</h2>
+  <p>For research collaborations, data questions and conversations on India's development.</p>
+  <a class="h-mail" href="mailto:thedatapioneer.team@gmail.com">thedatapioneer.team@gmail.com</a>
+ </div>
+</section>
 </main>
 <footer><div class="wrap">
  <div class="footer-top"><div><div class="footer-brand"><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" fill="none" stroke="#F5F3ED" stroke-width="2"/><path fill="#F5F3ED" d="M13.751304231479764 38.0V37.0291256391257L16.751630739308894 36.71500846453011H17.43874595232308L20.466100183017552 37.0291256391257V38.0ZM15.700899147599937 38.0Q15.742899147599935 36.93495406781882 15.753748618032784 35.86281371425092Q15.764598088465632 34.79067336068302 15.764684802550823 33.685543183114376Q15.764771516636014 32.580413005545736 15.764771516636014 31.48823434919119V30.576903163015842Q15.764771516636014 29.48645735234373 15.764684802550823 28.393733448627906Q15.764598088465632 27.301009544912084 15.753835332117976 26.21038769197751Q15.74307257577032 25.119765839042934 15.701072575770318 24.05474645996094H18.50992699253559Q18.488401479840277 25.099317904837427 18.467401479840277 26.18967464329302Q18.44640147984028 27.280031381748614 18.44631476575509 28.372316742815077Q18.446228051669898 29.46460210388154 18.446228051669898 30.576903163015842V31.481477418474853Q18.446228051669898 32.55993851824105 18.44631476575509 33.65483145215735Q18.44640147984028 34.74972438607365 18.467401479840277 35.832101983293896Q18.488401479840277 36.91447958051413 18.50992699253559 38.0ZM11.051622963517904 27.87371525015682 11.18118343000114 24.05474645996094H23.036573069021106L23.159376604788008 27.87371525015682H21.725568137556316L21.102112423792484 24.061052612304685L22.306810971677304 25.152589219011368H11.904188596628607L13.115644075229763 24.061052612304685L12.492188361465931 27.87371525015682Z M25.59716012250632 38.0V37.0291256391257L28.4691098940596 36.71500846453011H28.740543430261315V38.0ZM27.3363977259174 38.0Q27.3783977259174 36.93495406781882 27.389247196350247 35.855954935956746Q27.400096666783096 34.77695580409467 27.400183380868285 33.63753173505515Q27.400270094953477 32.49810766601563 27.400270094953477 31.323623670130967V30.576903163015842Q27.400270094953477 29.485076591186225 27.400183380868285 28.394437105756253Q27.400096666783096 27.30379762032628 27.38933391043544 26.211795006234198Q27.378571154087783 25.119792392142116 27.336571154087782 24.05474645996094H30.159143127441407Q30.137617614746095 25.099317904837427 30.116617614746094 26.18794205357134Q30.095617614746093 27.276566202305254 30.095530900660904 28.370584153093397Q30.095444186575712 29.46460210388154 30.095444186575712 30.576903163015842V31.316866739414632Q30.095444186575712 32.47763317871094 30.095530900660904 33.60682000409812Q30.095617614746093 34.7360068294853 30.116617614746094 35.825243204999715Q30.137617614746095 36.91447958051413 30.159143127441407 38.0ZM28.74746487252414 38.0V36.92303911856562H31.344026551775634Q32.7680327565223 36.92303911856562 33.7735432272777 36.22729195992649Q34.779053698033096 35.53154480128735 35.31455049368739 34.21860994912311Q35.85004728934169 32.90567509695887 35.85004728934169 31.03451251220703Q35.85004728934169 28.15465777736157 34.680808014657345 26.63632378108427Q33.51156873997301 25.117989784806966 31.46372296290845 25.117989784806966H28.74746487252414V24.05474645996094H31.78876193062961Q33.90678346313536 24.05474645996094 35.47180769409239 24.880503390677273Q37.03683192504943 25.706260321393607 37.89608457288519 27.25672617544979Q38.755337220720946 28.80719202950597 38.755337220720946 31.019958081752062Q38.755337220720946 33.253306287318466 37.81945373038202 34.811049356602126Q36.883570240043106 36.36879242588579 35.22908249843121 37.1843962129429Q33.57459475681931 38.0 31.411489654280246 38.0ZM25.59716012250632 25.025620820835233V24.05474645996094H28.740543430261315V25.339737995430827H28.4691098940596Z M41.62316012250632 38.0V37.0291256391257L44.495109894059595 36.71500846453011H45.20215427106619L48.07971648228168 37.0291256391257V38.0ZM43.3623977259174 38.0Q43.4043977259174 36.93495406781882 43.41524719635025 35.86281371425092Q43.426096666783096 34.79067336068302 43.42618338086829 33.685543183114376Q43.42627009495348 32.580413005545736 43.42627009495348 31.48823434919119V30.576903163015842Q43.42627009495348 29.48645735234373 43.42618338086829 28.393733448627906Q43.426096666783096 27.301009544912084 43.415333910435436 26.21038769197751Q43.40457115408778 25.119765839042934 43.36257115408778 24.05474645996094H46.18514312744141Q46.163617614746094 25.099317904837427 46.142617614746094 26.18967464329302Q46.12161761474609 27.280031381748614 46.1215309006609 28.372316742815077Q46.12144418657571 29.46460210388154 46.12144418657571 30.576903163015842V31.848796019025148Q46.12144418657571 32.8259031580463 46.1215309006609 33.82886459424719Q46.12161761474609 34.83182603044808 46.142617614746094 35.87304780004342Q46.163617614746094 36.914269569638776 46.18514312744141 38.0ZM44.76244479047507 32.5681393834576V31.50434027893096H47.14583584272116Q48.265861050240694 31.50434027893096 48.9654000348337 31.093161893267183Q49.664939019426704 30.681983507603405 49.99689449428022 29.93655025995347Q50.328849969133735 29.19111701230354 50.328849969133735 28.219142333984372Q50.328849969133735 26.719222818516194 49.52129973720014 25.91860630166158Q48.71374950526655 25.117989784806966 47.06200927089155 25.117989784806966H44.76244479047507V24.05474645996094H47.281131301008166Q49.25404339747876 24.05474645996094 50.50268285635859 24.57853975398466Q51.75132231523842 25.102333048008383 52.358378559134906 26.041855145961044Q52.965434803031386 26.98137724391371 52.965434803031386 28.224664728949584Q52.965434803031386 29.404480349307995 52.38594431409612 30.395104829195013Q51.80645382516086 31.38572930908203 50.4975838092044 31.976934346269815Q49.18871379324794 32.5681393834576 46.976067246355115 32.5681393834576ZM41.62316012250632 25.025620820835233V24.05474645996094H44.779734427578745V25.339737995430827H44.495109894059595Z"/><rect x="24" y="45" width="16" height="2.2" fill="#C28B54"/></svg><span>The Data Pioneer.</span></div><div class="footer-desc">Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.</div></div>
-  <div class="footer-links"><div class="footer-col"><b>EXPLORE</b><a href="/research/">Research</a><a href="/publications/">Publications</a><a href="/data/">Data &amp; Maps</a><a href="/methods/">Methods</a></div><div class="footer-col"><b>CONNECT</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener">Instagram</a></div></div>
+  <div class="footer-links"><div class="footer-col"><b>EXPLORE</b><a href="/research/">My Research</a><a href="/publications/">Reports &amp; Articles</a><a href="/data/">Maps &amp; Data</a><a href="/projects/">Projects</a><a href="/methods/">Methods</a></div><div class="footer-col"><b>CONNECT</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/thedata.pioneer/" target="_blank" rel="noopener">Instagram</a></div></div>
  </div>
  <div class="footer-bottom"><span>© 2026 THE DATA PIONEER · BY HARSH VARDHAN TYAGI</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
 </div></footer>
-<script src="/assets/three.min.js" defer></script>
-<script src="/assets/hero3d.js?v=202612182027" defer></script>
-<script src="/assets/site.js?v=202612182027" defer></script>
+<script src="/assets/site.js?v=202612211933" defer></script>
 </body>
 </html>
