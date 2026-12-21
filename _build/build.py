@@ -26,7 +26,6 @@ SITE = {
     "email": "thedatapioneer.team@gmail.com",
     "instagram": "https://www.instagram.com/thedata.pioneer/",
     "linkedin": "",  # add the LinkedIn link here when ready
-    "hero": "map",  # homepage hero design: "map", "dark" or "facts"
     "cv": "/cv/Harsh-Vardhan-Tyagi-CV.pdf",  # put the CV PDF at cv/Harsh-Vardhan-Tyagi-CV.pdf
     "author_cite": "Tyagi, H. V.",
 }
@@ -148,15 +147,12 @@ def hero_data(census, india_map):
         st = by_slug.get(p["slug"])
         paths.append({"d": p["d"], "name": p["name"], "fill": lit_colour(st["literacy"]) if st else "#E6E3DC",
                       "lit": st["literacy"] if st else None})
-    top5 = sorted(states, key=lambda s: -s["pop"])[:5]
     lit = sorted(states, key=lambda s: s["literacy"])
     return {
         "viewBox": india_map["viewBox"], "outline": india_map["outline"], "paths": paths,
         "legend": [("Below 65%", LIT_BREAKS[0][1]), ("65–70%", LIT_BREAKS[1][1]), ("70–75%", LIT_BREAKS[2][1]),
                    ("75–85%", LIT_BREAKS[3][1]), ("85% and above", LIT_BREAKS[4][1])],
         "lit_low": lit[0], "lit_high": lit[-1],
-        "top5": [{"name": s["name"], "share": round(100 * s["pop"] / india["pop"], 1)} for s in top5],
-        "top5_total": round(100 * sum(s["pop"] for s in top5) / india["pop"], 1),
         "india": india,
     }
 
@@ -166,10 +162,7 @@ def main():
     ap.add_argument("--out", default=str(ROOT))
     ap.add_argument("--drafts", action="store_true")
     ap.add_argument("--templates", action="store_true", help="also show the _template files (layout testing)")
-    ap.add_argument("--hero", choices=["map", "dark", "facts"], help="preview another homepage hero design")
     a = ap.parse_args()
-    if a.hero:
-        SITE["hero"] = a.hero
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     themes, pubs = load(a.drafts, a.templates)
@@ -202,7 +195,7 @@ def main():
                      json.loads((BUILD / "data" / "india_states_map.json").read_text(encoding="utf-8")))
     page("/", "home.html", "The Data Pioneer — India, understood through evidence.",
          "Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.",
-         latest=pubs[:3], featured=featured, hero=hero, site_hero=SITE["hero"])
+         latest=pubs[:3], featured=featured, hero=hero)
     page("/research/", "research.html", "Research themes — The Data Pioneer",
          "Six research themes: public policy, livelihoods, tribal and rural development, education, health and environment.", "research")
     for t in themes:

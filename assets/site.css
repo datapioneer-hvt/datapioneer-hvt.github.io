@@ -848,7 +848,7 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
  .navlinks>a.menu-cv{border-radius:10px;background:rgba(255,255,255,.45)}.menu-cta{border-radius:10px}.menu{border-radius:10px;background:rgba(255,255,255,.5)}}
 @media(prefers-reduced-transparency:reduce){header,.navlinks{background:rgba(245,243,237,.97)}}
 
-/* ============ Homepage hero options (map · dark · facts) ============ */
+/* ============ Homepage hero: India literacy map ============ */
 .hx{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hx-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:clamp(64px,9vh,110px) 0 clamp(72px,10vh,120px)}
 .hx h1{font:700 clamp(44px,5.4vw,76px)/1.04 var(--serif);margin:0 0 24px;max-width:11.5em}
@@ -862,7 +862,7 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
 .hx-src a{color:var(--teal)}
 /* A · map */
 .hx-mapcard{margin:0;padding:22px 24px 18px;border-radius:22px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 30px 60px rgba(23,43,58,.12)}
-.hx-mapcard figcaption small,.hx-panel figcaption small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.hx-mapcard figcaption small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 .hx-mapcard figcaption b{display:block;font-size:22px;line-height:1.25;margin:6px 0 6px}
 .hx-svg{width:100%;height:auto;max-height:460px;display:block}
 .hx-outline{fill:none;stroke:rgba(23,43,58,.18);stroke-width:6;stroke-linejoin:round}
@@ -872,41 +872,7 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
 .hx-st:hover{filter:brightness(1.08) drop-shadow(0 4px 8px rgba(23,43,58,.25))}
 .hx-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--slate);margin-top:6px}
 .hx-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-/* B · dark */
-.hx-dark{background:radial-gradient(120% 120% at 85% 10%,#1F3A4C 0%,#172B3A 45%,#0E1D2A 100%);color:var(--paper);border-bottom:0}
-.hx-glow{position:absolute;width:60vw;height:60vw;right:-15vw;top:-25vw;background:radial-gradient(closest-side,rgba(36,124,114,.45),transparent);filter:blur(20px);animation:hxFloat 14s ease-in-out infinite alternate}
-@keyframes hxFloat{to{transform:translate(-6vw,8vw)}}
-.hx-dark .hx-grid{position:relative}
-.hx-dark h1{color:#F5F3ED}
-.hx-dark h1 em{background:linear-gradient(90deg,#6FB8A9,#A9D6CC);-webkit-background-clip:text;background-clip:text}
-.hx-dark .hx-name{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#C8D2CC;box-shadow:none}
-.hx-dark .hx-lede{color:#C8D2CC}
-.hx-dark .hx-link{color:#8FC2B5}
-.btn-ghost.on-dark{background:rgba(255,255,255,.08);color:var(--paper);border-color:rgba(255,255,255,.35);box-shadow:none}
-.hx-panel{margin:0;padding:26px 28px 22px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.25)}
-.hx-panel figcaption small{color:#8FC2B5}
-.hx-panel figcaption b{display:block;font-size:26px;line-height:1.2;margin:8px 0 18px;color:#F5F3ED}
-.hx-bars{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.hx-bars li{display:grid;grid-template-columns:130px 1fr 56px;align-items:center;gap:12px;font-size:16px;color:#D9E2DE}
-.hx-bars i{height:12px;border-radius:999px;background:linear-gradient(90deg,#247C72,#6FB8A9);width:var(--w);transform-origin:left;box-shadow:0 0 18px rgba(111,184,169,.35)}
-.js .hx-bars i{transform:scaleX(0);animation:hxBar 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(700ms + var(--i) * 120ms)}
-@keyframes hxBar{to{transform:scaleX(1)}}
-.hx-bars b{text-align:right;color:#F5F3ED;font-variant-numeric:tabular-nums}
-.hx-panel .hx-src{color:#91A29C}
-/* C · facts */
-.hx-facts{text-align:center;padding:clamp(72px,10vh,120px) 0 clamp(64px,9vh,100px)}
-.hx-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-.hx-facts h1{max-width:9.6em;margin-left:auto;margin-right:auto;font-size:clamp(48px,6.2vw,88px)}
-.hx-facts .hx-lede{margin:0 auto}
-.hx-actions-c{justify-content:center}
-.hx-facts{isolation:isolate}.hx-watermark{position:absolute;left:50%;top:52%;width:min(560px,80vw);height:auto;max-height:92%;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:-1}
-.hx-watermark path{fill:var(--teal)}
-.hx-facts-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:min(900px,100%);margin-top:56px}
-.hx-fact{padding:22px 18px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 16px 36px rgba(23,43,58,.08)}
-.hx-fact b{display:block;font-size:clamp(30px,3.2vw,42px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
-.hx-fact>span{display:block;font-size:16px;color:var(--slate);margin-top:6px}
-.hx-facts .hx-src{margin-top:18px}
-@media(max-width:900px){.hx-grid{grid-template-columns:1fr;gap:40px}.hx-bars li{grid-template-columns:110px 1fr 50px}}
-@media(max-width:700px){.hx-facts-row{grid-template-columns:1fr}.hx-name{font-size:14px}.hx-bars li{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.js .hx-st{opacity:1}.js .hx-bars i{transform:none}.hx-glow{animation:none}}
-@media(max-width:700px){.hx-name{border-radius:16px;font-size:13.5px;padding:7px 14px}.hx-facts h1{font-size:clamp(38px,11vw,48px);max-width:none}.hx h1{font-size:clamp(38px,11vw,48px)}}
+@media(max-width:900px){.hx-grid{grid-template-columns:1fr;gap:40px}}
+@media(max-width:700px){.hx-name{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.js .hx-st{opacity:1}}
+@media(max-width:700px){.hx-name{border-radius:16px;font-size:13.5px;padding:7px 14px}.hx h1{font-size:clamp(38px,11vw,48px)}}

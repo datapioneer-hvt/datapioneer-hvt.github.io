@@ -45,15 +45,3 @@
 
 (function(){var h=document.querySelector('header');if(!h)return;var on=function(){h.classList.toggle('scrolled',window.scrollY>8)};on();window.addEventListener('scroll',on,{passive:true})})();
 
-// Count-up for hero facts (Census 2011 figures; final values are already in the HTML)
-(function(){
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var els=[].slice.call(document.querySelectorAll('[data-countto]'));if(!els.length)return;
-  els.forEach(function(el){el.dataset.final=el.textContent});
-  setTimeout(function(){
-    var t0=performance.now(),dur=1400;
-    (function step(){var p=Math.min(1,(performance.now()-t0)/dur),e=1-Math.pow(1-p,3);
-      els.forEach(function(el){var to=parseFloat(el.dataset.countto),dec=parseInt(el.dataset.dec||'0',10);el.textContent=p<1?(to*e).toFixed(dec):el.dataset.final});
-      if(p<1)requestAnimationFrame(step)})();
-  },650);
-})();
