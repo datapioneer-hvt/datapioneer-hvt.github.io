@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
+{% macro todo(what) %}<span class="ph">To add: {{ what }}</span>{% endmacro %}
 {# Minimal portfolio homepage: intro, latest writing, selected projects, about, contact #}
 
 <section class="h-intro">
@@ -24,6 +25,19 @@
   </div>
  </div>
 </section>
+
+{% if profile.right_now %}
+<section class="h-now-wrap">
+ <div class="wrap">
+  <div class="h-now" data-reveal>
+   <div class="h-now-head"><span class="h-now-pulse" aria-hidden="true"></span><b>Right now</b>{% if profile.right_now_updated %}<small>Updated {{ profile.right_now_updated }}</small>{% endif %}</div>
+   <dl>
+    {% for item in profile.right_now if item.label %}<div><dt>{{ item.label }}</dt><dd>{% if item.text %}{{ item.text }}{% else %}{{ todo(item.label | lower) }}{% endif %}</dd></div>{% endfor %}
+   </dl>
+  </div>
+ </div>
+</section>
+{% endif %}
 
 <section class="h-section" id="writing">
  <div class="wrap">
@@ -52,21 +66,52 @@
  <div class="wrap">
   <div class="h-head" data-reveal><h2>Selected projects</h2><a class="h-more" href="/projects/">All projects <span aria-hidden="true">→</span></a></div>
   <div class="h-cards">
-   <a class="h-card" href="/data/" data-reveal>
+   <article class="h-card" data-reveal>
+    <span class="h-no">01</span>
     <span class="h-tag">Live · Interactive map</span>
-    <h3>India State Explorer</h3>
+    <h3><a href="/data/">India State Explorer</a></h3>
     <p>Click any of India's 36 states and union territories to see population, SC and ST population, literacy, sex ratio and districts.</p>
-    <small>Source: Census of India, 2011</small>
-    <span class="h-go" aria-hidden="true">→</span>
-   </a>
-   <a class="h-card" href="/data/census-2011-states-and-uts.csv" download data-reveal style="--d:100ms">
-    <span class="h-tag">Open data · CSV</span>
-    <h3>Census 2011 state dataset</h3>
-    <p>A clean, checked table of the same indicators for every state and union territory, ready to use in Excel or PostgreSQL.</p>
-    <small>Source: Census of India, 2011</small>
-    <span class="h-go" aria-hidden="true">↓</span>
-   </a>
+    <div class="h-finding"><small>Key finding</small><b>Five states hold 47.9% of India's population</b><span>Uttar Pradesh, Maharashtra, Bihar, West Bengal and Madhya Pradesh.</span><small class="h-src">Source: Census of India, 2011 (Primary Census Abstract)</small></div>
+    <div class="h-tools"><span>Census 2011</span><span>Interactive map</span><span>State comparisons</span></div>
+    <a class="h-more" href="/data/">Open the explorer <span aria-hidden="true">→</span></a>
+   </article>
+   <article class="h-card" data-reveal style="--d:100ms">
+    <span class="h-no">02</span>
+    <span class="h-tag">Open data · CSV and JSON</span>
+    <h3><a href="/data/census-2011-states-and-uts.csv" download>Census 2011 state dataset</a></h3>
+    <p>A clean, checked table of population, SC and ST, literacy, sex ratio, urban share and work participation for every state and union territory.</p>
+    <div class="h-finding"><small>Key finding</small><b>Literacy ranges from 61.8% in Bihar to 94.0% in Kerala</b><span>Literacy rate, population aged 7 and above.</span><small class="h-src">Source: Census of India, 2011 (Primary Census Abstract)</small></div>
+    <div class="h-tools"><span>Data cleaning</span><span>CSV</span><span>JSON</span></div>
+    <a class="h-more" href="/data/census-2011-states-and-uts.csv" download>Download the CSV <span aria-hidden="true">↓</span></a>
+   </article>
   </div>
+ </div>
+</section>
+
+<section class="h-section" id="experience">
+ <div class="wrap">
+  <div class="h-head" data-reveal><h2>Experience &amp; education</h2>{% if linkedin %}<a class="h-more" href="{{ linkedin }}" target="_blank" rel="noopener">Full profile on LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}</div>
+  <ol class="h-timeline">
+   {% for e in profile.experience or [] %}
+   <li data-reveal style="--d:{{ loop.index0 * 80 }}ms">
+    <div class="h-when">{% if e.dates %}{{ e.dates }}{% else %}{{ todo('dates') }}{% endif %}</div>
+    <div class="h-what">
+     <b>{{ e.role }}</b>
+     <span>{{ e.org }}{% if e.place %} · {{ e.place }}{% endif %}</span>
+     {% if e.points %}<ul>{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% else %}<p>{{ todo('2 to 4 key results in this role') }}</p>{% endif %}
+    </div>
+   </li>
+   {% endfor %}
+   {% for ed in profile.education or [] %}
+   <li class="is-edu" data-reveal style="--d:{{ (loop.index0 + 1) * 80 }}ms">
+    <div class="h-when">{% if ed.years %}{{ ed.years }}{% else %}{{ todo('years') }}{% endif %}</div>
+    <div class="h-what">
+     <b>{{ ed.degree }}{% if ed.field %}, {{ ed.field }}{% endif %}</b>
+     <span>{% if ed.institution %}{{ ed.institution }}{% else %}{{ todo('university or college') }}{% endif %}</span>
+    </div>
+   </li>
+   {% endfor %}
+  </ol>
  </div>
 </section>
 

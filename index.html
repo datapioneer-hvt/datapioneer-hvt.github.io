@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=202612211933">
+<link rel="stylesheet" href="/assets/site.css?v=202612211940">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -94,6 +94,16 @@
  </div>
 </section>
 
+<section class="h-now-wrap">
+ <div class="wrap">
+  <div class="h-now" data-reveal>
+   <div class="h-now-head"><span class="h-now-pulse" aria-hidden="true"></span><b>Right now</b></div>
+   <dl>
+<div><dt>Working on</dt><dd><span class="ph">To add: working on</span></dd></div><div><dt>Studying</dt><dd><span class="ph">To add: studying</span></dd></div><div><dt>Exploring</dt><dd><span class="ph">To add: exploring</span></dd></div><div><dt>Off-screen</dt><dd><span class="ph">To add: off-screen</span></dd></div>   </dl>
+  </div>
+ </div>
+</section>
+
 <section class="h-section" id="writing">
  <div class="wrap">
   <div class="h-head" data-reveal><h2>Latest writing</h2><a class="h-more" href="/publications/">All reports &amp; articles <span aria-hidden="true">→</span></a></div>
@@ -108,21 +118,54 @@
  <div class="wrap">
   <div class="h-head" data-reveal><h2>Selected projects</h2><a class="h-more" href="/projects/">All projects <span aria-hidden="true">→</span></a></div>
   <div class="h-cards">
-   <a class="h-card" href="/data/" data-reveal>
+   <article class="h-card" data-reveal>
+    <span class="h-no">01</span>
     <span class="h-tag">Live · Interactive map</span>
-    <h3>India State Explorer</h3>
+    <h3><a href="/data/">India State Explorer</a></h3>
     <p>Click any of India's 36 states and union territories to see population, SC and ST population, literacy, sex ratio and districts.</p>
-    <small>Source: Census of India, 2011</small>
-    <span class="h-go" aria-hidden="true">→</span>
-   </a>
-   <a class="h-card" href="/data/census-2011-states-and-uts.csv" download data-reveal style="--d:100ms">
-    <span class="h-tag">Open data · CSV</span>
-    <h3>Census 2011 state dataset</h3>
-    <p>A clean, checked table of the same indicators for every state and union territory, ready to use in Excel or PostgreSQL.</p>
-    <small>Source: Census of India, 2011</small>
-    <span class="h-go" aria-hidden="true">↓</span>
-   </a>
+    <div class="h-finding"><small>Key finding</small><b>Five states hold 47.9% of India's population</b><span>Uttar Pradesh, Maharashtra, Bihar, West Bengal and Madhya Pradesh.</span><small class="h-src">Source: Census of India, 2011 (Primary Census Abstract)</small></div>
+    <div class="h-tools"><span>Census 2011</span><span>Interactive map</span><span>State comparisons</span></div>
+    <a class="h-more" href="/data/">Open the explorer <span aria-hidden="true">→</span></a>
+   </article>
+   <article class="h-card" data-reveal style="--d:100ms">
+    <span class="h-no">02</span>
+    <span class="h-tag">Open data · CSV and JSON</span>
+    <h3><a href="/data/census-2011-states-and-uts.csv" download>Census 2011 state dataset</a></h3>
+    <p>A clean, checked table of population, SC and ST, literacy, sex ratio, urban share and work participation for every state and union territory.</p>
+    <div class="h-finding"><small>Key finding</small><b>Literacy ranges from 61.8% in Bihar to 94.0% in Kerala</b><span>Literacy rate, population aged 7 and above.</span><small class="h-src">Source: Census of India, 2011 (Primary Census Abstract)</small></div>
+    <div class="h-tools"><span>Data cleaning</span><span>CSV</span><span>JSON</span></div>
+    <a class="h-more" href="/data/census-2011-states-and-uts.csv" download>Download the CSV <span aria-hidden="true">↓</span></a>
+   </article>
   </div>
+ </div>
+</section>
+
+<section class="h-section" id="experience">
+ <div class="wrap">
+  <div class="h-head" data-reveal><h2>Experience &amp; education</h2></div>
+  <ol class="h-timeline">
+   <li data-reveal style="--d:0ms">
+    <div class="h-when"><span class="ph">To add: dates</span></div>
+    <div class="h-what">
+     <b>Research Associate</b>
+     <span>Rajiv Gandhi Institute for Contemporary Studies (RGICS) · New Delhi</span>
+<p><span class="ph">To add: 2 to 4 key results in this role</span></p>    </div>
+   </li>
+   <li class="is-edu" data-reveal style="--d:80ms">
+    <div class="h-when"><span class="ph">To add: years</span></div>
+    <div class="h-what">
+     <b>MBA, IT and Marketing</b>
+     <span><span class="ph">To add: university or college</span></span>
+    </div>
+   </li>
+   <li class="is-edu" data-reveal style="--d:160ms">
+    <div class="h-when"><span class="ph">To add: years</span></div>
+    <div class="h-what">
+     <b>BSc, Computer Science</b>
+     <span><span class="ph">To add: university or college</span></span>
+    </div>
+   </li>
+  </ol>
  </div>
 </section>
 
@@ -155,6 +198,6 @@
  </div>
  <div class="footer-bottom"><span>© 2026 THE DATA PIONEER · BY HARSH VARDHAN TYAGI</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
 </div></footer>
-<script src="/assets/site.js?v=202612211933" defer></script>
+<script src="/assets/site.js?v=202612211940" defer></script>
 </body>
 </html>

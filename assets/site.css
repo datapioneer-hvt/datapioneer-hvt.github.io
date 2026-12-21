@@ -847,3 +847,41 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
 @media(max-width:1100px){.navlinks{background:rgba(245,243,237,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
  .navlinks>a.menu-cv{border-radius:10px;background:rgba(255,255,255,.45)}.menu-cta{border-radius:10px}.menu{border-radius:10px;background:rgba(255,255,255,.5)}}
 @media(prefers-reduced-transparency:reduce){header,.navlinks{background:rgba(245,243,237,.97)}}
+
+/* ============ Right now · numbered projects · experience ============ */
+.ph{display:inline-block;padding:2px 10px;border:1px dashed rgba(83,97,106,.55);border-radius:8px;font-style:italic;font-size:.88em;color:var(--slate);background:rgba(255,255,255,.35)}
+.h-now-wrap{padding:0;margin-top:-44px;position:relative;z-index:2}
+.h-now{border-radius:18px;padding:22px 28px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 40px rgba(23,43,58,.08);display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:start}
+.h-now-head{display:flex;flex-direction:column;gap:4px}
+.h-now-head b{font-size:21px;display:flex;align-items:center;gap:10px}
+.h-now-head small{font-size:14px;color:var(--slate)}
+.h-now-head{position:relative;padding-left:20px}
+.h-now-pulse{position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(36,124,114,.5);animation:nowPulse 2.4s ease-out infinite}
+@keyframes nowPulse{0%{box-shadow:0 0 0 0 rgba(36,124,114,.45)}80%,100%{box-shadow:0 0 0 10px rgba(36,124,114,0)}}
+.h-now dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.h-now dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.h-now dd{margin:0;font-size:17px;line-height:1.45}
+.h-no{position:absolute;right:28px;top:22px;font:700 44px/1 var(--serif);color:rgba(36,124,114,.16);letter-spacing:.02em;transition:color .35s ease}
+.h-card:hover .h-no{color:rgba(36,124,114,.32)}
+.h-card h3 a{color:inherit}
+.h-finding{margin:20px 0 16px;padding:14px 16px;border-left:3px solid var(--teal);background:rgba(36,124,114,.06);border-radius:0 10px 10px 0}
+.h-finding small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.h-finding b{display:block;font-size:20px;line-height:1.3;margin:4px 0 2px}
+.h-finding span{display:block;font-size:16px;color:var(--slate)}
+.h-finding .h-src{text-transform:none;letter-spacing:0;color:var(--slate);font-size:14px;margin-top:6px}
+.h-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.h-tools span{font-size:14px;padding:4px 11px;border-radius:999px;border:1px solid rgba(23,43,58,.14);background:rgba(255,255,255,.5)}
+.h-card .h-go{display:none}
+/* timeline */
+.h-timeline{list-style:none;margin:0;padding:0;position:relative;border-top:1px solid var(--ink)}
+.h-timeline>li{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);position:relative}
+.h-timeline>li:before{content:"";position:absolute;left:170px;top:36px;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(36,124,114,.15)}
+.h-timeline>li.is-edu:before{background:var(--paper);border:2px solid var(--teal);width:7px;height:7px}
+.h-when{font-size:16px;color:var(--slate);padding-top:4px}
+.h-what b{display:block;font-size:22px;line-height:1.3}
+.h-what>span{display:block;font-size:17px;color:var(--slate);margin-top:2px}
+.h-what ul{margin:12px 0 0;padding-left:1.1em;font-size:17px;line-height:1.55}
+.h-what p{margin:12px 0 0}
+@media(max-width:900px){.h-now{grid-template-columns:1fr}.h-now dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.h-now-wrap{margin-top:-28px}.h-now{padding:20px}.h-now dl{grid-template-columns:1fr;gap:14px}
+ .h-timeline>li{grid-template-columns:1fr;gap:6px;padding-left:22px}.h-timeline>li:before{left:0;top:32px}.h-no{font-size:36px}}

@@ -1,0 +1,32 @@
+# Your profile details for the homepage.
+# Fill in the empty "" values. Anything left empty shows a dashed "To add" note in previews,
+# so please fill every field before this goes live.
+
+right_now_updated: ""   # month you last updated the Right now box, e.g. December 2026
+
+right_now:
+  - label: Working on
+    text: ""        # e.g. the research question or report you are working on now
+  - label: Studying
+    text: ""        # e.g. a course, a method or a dataset you are learning
+  - label: Exploring
+    text: ""        # e.g. a topic or dataset you are curious about
+  - label: Off-screen
+    text: ""        # e.g. a hobby, reading or travel
+
+experience:
+  - role: Research Associate
+    org: Rajiv Gandhi Institute for Contemporary Studies (RGICS)
+    place: New Delhi
+    dates: ""       # e.g. 2024 – present
+    points: []      # 2 to 4 short results, e.g. "Analysed PLFS unit-level data for ..."
+
+education:
+  - degree: MBA
+    field: IT and Marketing
+    institution: ""  # university or college name
+    years: ""        # e.g. 2020 – 2022
+  - degree: BSc
+    field: Computer Science
+    institution: ""
+    years: ""
