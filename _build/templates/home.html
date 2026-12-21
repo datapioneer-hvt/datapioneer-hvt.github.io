@@ -2,28 +2,7 @@
 {% block content %}
 {# Minimal portfolio homepage: intro, latest writing, selected projects, about, contact #}
 
-<section class="h-intro">
- <div class="wrap h-intro-grid">
-  <div class="h-intro-copy">
-   <p class="h-name h-load" style="--d:80ms">Harsh Vardhan Tyagi <span>·</span> Policy researcher, New Delhi</p>
-   <h1 class="h-load" style="--d:180ms">India, understood through <em>evidence.</em></h1>
-   <p class="h-lede h-load" style="--d:300ms">Independent research on public policy, livelihoods and development in India, built on official government data.</p>
-   <div class="h-actions h-load" style="--d:420ms">
-    <a class="btn" href="#writing">READ MY WORK <span aria-hidden="true">↓</span></a>
-    {% if cv %}<a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}
-   </div>
-  </div>
-  <div class="h-line" aria-hidden="true">
-   <svg viewBox="0 0 520 300" fill="none" preserveAspectRatio="xMidYMid meet">
-    <g class="h-grid">{% for y in [60, 120, 180, 240] %}<line x1="0" x2="520" y1="{{ y }}" y2="{{ y }}"/>{% endfor %}</g>
-    <path class="h-area" d="M0 250 C60 244 90 214 140 210 S230 196 270 160 S360 132 400 104 S470 60 520 46 V300 H0Z"/>
-    <path class="h-path" pathLength="100" d="M0 250 C60 244 90 214 140 210 S230 196 270 160 S360 132 400 104 S470 60 520 46"/>
-    <path class="h-path h-path-2" pathLength="100" d="M0 270 C70 266 110 252 160 246 S250 232 300 214 S390 196 430 180 S490 164 520 158"/>
-    <circle class="h-dot" cx="520" cy="46" r="5"/>
-   </svg>
-  </div>
- </div>
-</section>
+{% include "_hero.html" %}
 
 <section class="h-section" id="writing">
  <div class="wrap">
