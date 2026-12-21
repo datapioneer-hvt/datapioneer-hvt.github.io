@@ -1,0 +1,23 @@
+{# Homepage hero: India literacy map. All figures: Census of India 2011. #}
+{% set H = hero %}
+{% set cvbtn %}{% if cv %}<a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}{% endset %}
+
+<section class="hx hx-map">
+ <div class="wrap hx-grid">
+  <div>
+   <p class="hx-name h-load" style="--d:80ms"><span class="hx-dot"></span>Harsh Vardhan Tyagi · Policy researcher, New Delhi</p>
+   <h1 class="h-load" style="--d:180ms">India, understood through <em>evidence.</em></h1>
+   <p class="hx-lede h-load" style="--d:300ms">Independent research on public policy, livelihoods and development in India, built on official government data.</p>
+   <div class="h-actions h-load" style="--d:420ms"><a class="btn" href="#writing">READ MY WORK <span aria-hidden="true">↓</span></a>{{ cvbtn }}<a class="hx-link" href="/data/">Explore the map <span aria-hidden="true">→</span></a></div>
+  </div>
+  <figure class="hx-mapcard h-load" style="--d:260ms">
+   <figcaption><small>Literacy rate, age 7+ · by state</small><b>From {{ '%.1f' % H.lit_low.literacy }}% in {{ H.lit_low.name }} to {{ '%.1f' % H.lit_high.literacy }}% in {{ H.lit_high.name }}</b></figcaption>
+   <svg class="hx-svg" viewBox="{{ H.viewBox }}" role="img" aria-label="Map of India's states shaded by literacy rate, Census 2011">
+    <path class="hx-outline" d="{{ H.outline }}"/>
+    {% for p in H.paths %}<path class="hx-st" d="{{ p.d }}" fill="{{ p.fill }}" style="--i:{{ loop.index0 }}"><title>{{ p.name }}: {{ '%.1f' % p.lit if p.lit is not none else 'n/a' }}%</title></path>{% endfor %}
+   </svg>
+   <div class="hx-legend">{% for label, c in H.legend %}<span><i style="background:{{ c }}"></i>{{ label }}</span>{% endfor %}</div>
+   <p class="hx-src">Source: Census of India, 2011 (Primary Census Abstract). Boundaries: DataMeet, simplified.</p>
+  </figure>
+ </div>
+</section>
