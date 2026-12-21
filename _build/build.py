@@ -84,7 +84,7 @@ def load(include_drafts, include_templates=False):
             d = datetime.date.fromisoformat(d)
         if not isinstance(d, datetime.date):
             raise SystemExit(f"{f.name}: date must look like 2026-12-14")
-        words = len(re.findall(r"\w+", body))
+        words = len(re.findall(r"\w+", re.sub(r"\]\([^)]*\)|<[^>]+>", " ", body)))  # count words, not links or chart markup
         html = markdown.markdown(body, extensions=["extra", "sane_lists"])
         p = {
             "slug": slug, "title": meta["title"], "summary": meta.get("summary", ""),
@@ -95,12 +95,12 @@ def load(include_drafts, include_templates=False):
             "findings": meta.get("findings") or [], "data": meta.get("data") or [],
             "pdf": meta.get("pdf") or "", "cover": meta.get("cover") or "", "cover_alt": meta.get("cover_alt") or "",
             "featured": bool(meta.get("featured")), "draft": draft,
-            "minutes": max(1, math.ceil(words / 200)), "html": html,
+            "minutes": max(1, math.ceil(words / 230)), "html": html,
         }
         end = "" if p["title"].rstrip()[-1:] in ".?!" else "."
         p["cite"] = f"{SITE['author_cite']} ({d.year}). {p['title']}{end} The Data Pioneer. {SITE['site_url']}/publications/{slug}/"
         pubs.append(p)
-    pubs.sort(key=lambda p: p["date"], reverse=True)
+    pubs.sort(key=lambda p: (p["date"], p["featured"]), reverse=True)
     for t in themes:
         t["count"] = sum(1 for p in pubs if p["theme"] == t["slug"])
     return themes, pubs
