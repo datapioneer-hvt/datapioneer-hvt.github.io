@@ -10,7 +10,7 @@
    <p class="h-lede h-load" style="--d:300ms">Independent research on public policy, livelihoods and development in India, built on official government data.</p>
    <div class="h-actions h-load" style="--d:420ms">
     <a class="btn" href="#writing">READ MY WORK <span aria-hidden="true">↓</span></a>
-    <a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>
+    {% if cv %}<a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}
    </div>
   </div>
   <div class="h-line" aria-hidden="true">
@@ -79,7 +79,7 @@
    <p>The Data Pioneer is my independent research portfolio. Every piece names its sources and explains its <a href="/methods/">method</a>.</p>
    <p class="h-note">Views are my own and do not represent any employer or organisation.</p>
    <div class="h-actions">
-    <a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>
+    {% if cv %}<a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}
     {% if linkedin %}<a class="h-more" href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
     <a class="h-more" href="/about/">More about me <span aria-hidden="true">→</span></a>
    </div>

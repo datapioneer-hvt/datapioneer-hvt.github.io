@@ -66,10 +66,10 @@
    <a href="/projects/"{% if active == 'projects' %} aria-current="page"{% endif %}>Projects</a>
    <a href="/about/"{% if active == 'about' %} aria-current="page"{% endif %}>About</a>
    <a class="only-mobile" href="/contact/"{% if active == 'contact' %} aria-current="page"{% endif %}>Contact</a>
-   <a class="menu-cv" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>
+   {% if cv %}<a class="menu-cv" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}
    <a class="menu-cta" href="mailto:{{ email }}">EMAIL THE DATA PIONEER ↗</a>
   </nav>
-  <div class="nav-actions"><a class="nav-cv" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a><a class="nav-cta" href="/contact/">CONTACT ↗</a></div>
+  <div class="nav-actions">{% if cv %}<a class="nav-cv" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}<a class="nav-cta" href="/contact/">CONTACT ↗</a></div>
  </div>
 </header>
 <main id="main">
@@ -77,7 +77,7 @@
 </main>
 <footer><div class="wrap">
  <div class="footer-top"><div><div class="footer-brand">{% with mark_color='#F5F3ED', mark_class='footer-mark' %}{% include '_mark.svg' %}{% endwith %}<span>The Data Pioneer.</span></div><div class="footer-desc">Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.</div></div>
-  <div class="footer-links"><div class="footer-col"><b>EXPLORE</b><a href="/research/">My Research</a><a href="/publications/">Reports &amp; Articles</a><a href="/data/">Maps &amp; Data</a><a href="/projects/">Projects</a><a href="/methods/">Methods</a></div><div class="footer-col"><b>CONNECT</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="{{ cv }}" download>Download CV ↓</a><a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a>{% if linkedin %}<a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}</div></div>
+  <div class="footer-links"><div class="footer-col"><b>EXPLORE</b><a href="/research/">My Research</a><a href="/publications/">Reports &amp; Articles</a><a href="/data/">Maps &amp; Data</a><a href="/projects/">Projects</a><a href="/methods/">Methods</a></div><div class="footer-col"><b>CONNECT</b><a href="/about/">About</a><a href="/contact/">Contact</a>{% if cv %}<a href="{{ cv }}" download>Download CV ↓</a>{% endif %}<a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a>{% if linkedin %}<a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}</div></div>
  </div>
  <div class="footer-bottom"><span>© {{ year }} THE DATA PIONEER · BY HARSH VARDHAN TYAGI</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
 </div></footer>

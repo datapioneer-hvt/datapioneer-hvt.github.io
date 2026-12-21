@@ -142,6 +142,9 @@ def main():
     env = Environment(loader=FileSystemLoader(BUILD / "templates"), autoescape=select_autoescape(["html", "svg"]),
                       trim_blocks=True, lstrip_blocks=True)
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    # Download CV links appear only once the PDF is in the repo
+    if not (ROOT / SITE["cv"].lstrip("/")).exists():
+        SITE["cv"] = ""
     base = dict(SITE, nav=NAV, year=now.year, version=now.strftime("%Y%m%d%H%M"), themes=themes, types=TYPES)
 
     pages = []  # (path, template, context)
