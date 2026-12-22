@@ -421,3 +421,9 @@ body.is-pro .ct-map{grid-column:3;grid-row:1 / span 2;align-self:center}
 @media (max-width:700px){
  body.is-pro .ct-hero-grid>.crumbs,body.is-pro .ct-hero h1,body.is-pro .ct-intro{grid-column:1}
 }
+/* contact map: a bit bigger and moved a little left */
+body.is-pro .ct-map{width:clamp(190px,17vw,270px);margin-right:clamp(24px,4.5vw,72px)}
+@media (max-width:1000px){body.is-pro .ct-map{width:clamp(170px,22vw,210px);margin-right:clamp(16px,3vw,32px)}}
+body.is-pro .ct-where{column-gap:24px;row-gap:8px}
+body.is-pro .ct-map{width:clamp(190px,17vw,240px);margin-right:clamp(24px,4.5vw,56px)}
+body.is-pro .ct-main .ct-value{font-size:clamp(17px,1.45vw,20px)}
