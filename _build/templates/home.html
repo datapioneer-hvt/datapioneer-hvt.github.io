@@ -10,10 +10,24 @@
 {# ---------- 1. Hero: headline and two tiles ---------- #}
 <section class="p-hero">
  <div class="wrap">
-  <h1 class="p-in"><span>Turning India’s data</span> <span class="p-indent">into clear evidence.</span></h1>
-  <div class="p-intro p-in" style="--d:120ms">
-   <p>Independent research by Harshvardhan on livelihoods, rural and tribal development, education and health in India, built on official government surveys.</p>
-   <a class="p-round" href="/publications/" aria-label="Read my research"><span aria-hidden="true">→</span></a>
+  <div class="p-top">
+   <div class="p-top-copy">
+    <h1 class="p-in"><span>Turning India’s data</span> <span class="p-indent">into clear evidence.</span></h1>
+    <div class="p-intro p-in" style="--d:120ms">
+     <p>Independent research by Harshvardhan on livelihoods, rural and tribal development, education and health in India, built on official government surveys.</p>
+     <a class="p-round" href="/publications/" aria-label="Read my research"><span aria-hidden="true">→</span></a>
+    </div>
+   </div>
+   <aside class="p-glance p-in" style="--d:200ms" aria-label="At a glance">
+    <p class="p-label">At a glance</p>
+    <dl class="p-glance-stats">
+     <div><dt>Research themes</dt><dd><span data-bcount="{{ themes|length }}">{{ themes|length }}</span></dd></div>
+     <div><dt>States and UTs mapped</dt><dd><span data-bcount="{{ I.units }}">{{ I.units }}</span></dd></div>
+     <div><dt>People in the Census 2011 data</dt><dd><span data-bcount="121">121</span> <small>crore</small></dd></div>
+    </dl>
+    <p class="p-label">Data I work with</p>
+    <ul class="p-sources"><li>Census 2011</li><li>PLFS</li><li>NFHS</li><li>UDISE+</li><li>ASUSE</li><li>NSS MIS</li></ul>
+   </aside>
   </div>
 
   <div class="p-tiles">
