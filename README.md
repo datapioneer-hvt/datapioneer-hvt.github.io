@@ -1,6 +1,6 @@
 # The Data Pioneer
 
-Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.
+Independent research and data intelligence on public policy, livelihoods and development in India, by Harshvardhan.
 Live site: https://thedatapioneer.in (GitHub Pages, branch `main`, root folder).
 
 ## How the site is organised

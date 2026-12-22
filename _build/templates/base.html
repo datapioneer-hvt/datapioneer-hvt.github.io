@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ description }}">
+<meta name="author" content="Harshvardhan">
 <link rel="canonical" href="{{ site_url }}{{ path }}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -55,10 +56,10 @@
 {% block content %}{% endblock %}
 </main>
 <footer><div class="wrap">
- <div class="footer-top"><div><div class="footer-brand">{% with mark_color='#F5F3ED', mark_class='footer-mark' %}{% include '_mark.svg' %}{% endwith %}<span>The Data Pioneer.</span></div><div class="footer-desc">Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.</div></div>
+ <div class="footer-top"><div><div class="footer-brand">{% with mark_color='#F5F3ED', mark_class='footer-mark' %}{% include '_mark.svg' %}{% endwith %}<span>The Data Pioneer.</span></div><div class="footer-desc">Independent research and data intelligence on public policy, livelihoods and development in India, by Harshvardhan.</div></div>
   <div class="footer-links"><div class="footer-col"><b>EXPLORE</b><a href="/research/">My Research</a><a href="/publications/">Reports &amp; Articles</a><a href="/data/">Maps &amp; Data</a><a href="/projects/">Projects</a><a href="/methods/">Methods</a></div><div class="footer-col"><b>CONNECT</b><a href="/about/">About</a><a href="/contact/">Contact</a>{% if cv %}<a href="{{ cv }}" download>Download CV ↓</a>{% endif %}<a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a>{% if linkedin %}<a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}</div></div>
  </div>
- <div class="footer-bottom"><span>© {{ year }} THE DATA PIONEER · BY HARSH VARDHAN TYAGI</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
+ <div class="footer-bottom"><span>© {{ year }} THE DATA PIONEER · BY HARSHVARDHAN</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
 </div></footer>
 {% block scripts %}{% endblock %}
 <script src="/assets/site.js?v={{ version }}" defer></script>

@@ -26,8 +26,8 @@ SITE = {
     "email": "thedatapioneer.team@gmail.com",
     "instagram": "https://www.instagram.com/thedata.pioneer/",
     "linkedin": "",  # add the LinkedIn link here when ready
-    "cv": "/cv/Harsh-Vardhan-Tyagi-CV.pdf",  # put the CV PDF at cv/Harsh-Vardhan-Tyagi-CV.pdf
-    "author_cite": "Tyagi, H. V.",
+    "cv": "/cv/Harshvardhan-CV.pdf",  # put the CV PDF at cv/Harshvardhan-CV.pdf
+    "author_cite": "Harshvardhan",
 }
 NAV = [
     {"key": "research", "label": "My Research", "href": "/research/"},
@@ -88,7 +88,7 @@ def load(include_drafts, include_templates=False):
         html = markdown.markdown(body, extensions=["extra", "sane_lists"])
         p = {
             "slug": slug, "title": meta["title"], "summary": meta.get("summary", ""),
-            "author": meta.get("author", "Harsh Vardhan Tyagi"), "date": d, "date_label": fmt_date(d),
+            "author": meta.get("author", "Harshvardhan"), "date": d, "date_label": fmt_date(d),
             "type": ptype, "type_label": TYPES[ptype]["label"], "type_word": TYPES[ptype]["word"],
             "theme": theme, "theme_name": tmap[theme]["name"] if theme else "",
             "theme_short": tmap[theme]["label"].split("/")[-1].strip() if theme else "",
@@ -194,7 +194,7 @@ def main():
     hero = hero_data(json.loads((CONTENT / "data" / "census2011_states.json").read_text(encoding="utf-8")),
                      json.loads((BUILD / "data" / "india_states_map.json").read_text(encoding="utf-8")))
     page("/", "home.html", "The Data Pioneer — India, understood through evidence.",
-         "Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.",
+         "Independent research and data intelligence on public policy, livelihoods and development in India, by Harshvardhan.",
          latest=pubs[:3], featured=featured, hero=hero)
     page("/research/", "research.html", "Research themes — The Data Pioneer",
          "Six research themes: public policy, livelihoods, tribal and rural development, education, health and environment.", "research")
@@ -219,11 +219,11 @@ def main():
          census=census, census_json=census_json, india_map=india_map)
     write_census_downloads(census, out / "data")
     page("/projects/", "projects.html", "Projects — The Data Pioneer",
-         "Data tools and research projects by Harsh Vardhan Tyagi, built on official Indian datasets.", "projects")
+         "Data tools and research projects by Harshvardhan, built on official Indian datasets.", "projects")
     page("/methods/", "methods.html", "Methods — The Data Pioneer",
          "How The Data Pioneer sources, checks and explains official data.", "methods")
     page("/about/", "about.html", "About — The Data Pioneer",
-         "About The Data Pioneer and its researcher, Harsh Vardhan Tyagi.", "about")
+         "About The Data Pioneer and its researcher, Harshvardhan.", "about")
     page("/contact/", "contact.html", "Contact — The Data Pioneer",
          "Get in touch for research collaborations and data enquiries.", "contact")
     page("/404.html", "404.html", "Page not found — The Data Pioneer", "Page not found.")

@@ -4,7 +4,7 @@ date: 2026-12-21
 type: "brief"
 theme: "livelihoods"
 summary: "A two-page brief: India’s youth unemployment rate is about 10%, yet one in four young people is NEET. The gap comes from different denominators, and it matters most for young women."
-author: "Harsh Vardhan Tyagi"
+author: "Harshvardhan"
 featured: false
 findings:
   - "Youth UR was 9.9% and youth NEET 25.0% in PLFS 2025, the same survey and year."

@@ -6,7 +6,7 @@ date: 2026-12-20
 type: report            # report | article | visual | brief
 theme: livelihoods      # governance | livelihoods | tribal-rural | education | health | environment
 summary: "A one- or two-sentence summary that appears on cards and at the top of the page."
-author: "Harsh Vardhan Tyagi"
+author: "Harshvardhan"
 featured: false         # true = shown as Featured research on the home page
 findings:
   - "First key finding, one sentence with its number."
