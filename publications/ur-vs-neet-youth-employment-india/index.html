@@ -26,9 +26,9 @@
 <meta name="twitter:title" content="UR and NEET: Why Unemployment Alone Does Not Capture India’s Youth Employment Challenge — The Data Pioneer">
 <meta name="twitter:description" content="India’s youth unemployment rate is about 10%, yet one in four young people is not in employment, education or training (NEET). This article explains why the two numbers differ, what NEET is made of, and why young women are at the centre of the gap.">
 <meta name="twitter:image" content="https://thedatapioneer.in/og-image.png">
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=202612221636">
-<link rel="stylesheet" href="/assets/site.css?v=202612221636">
-<link rel="stylesheet" href="/assets/pro.css?v=202612221636">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=202612221639">
+<link rel="stylesheet" href="/assets/site.css?v=202612221639">
+<link rel="stylesheet" href="/assets/pro.css?v=202612221639">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="is-pro ">
@@ -500,27 +500,33 @@
  <div class="footer-bottom"><span>© 2026 THE DATA PIONEER · BY HARSHVARDHAN</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
 </div></footer>
 <script>
-/* Simple view count: eye icon + number. Each browser is counted once a day; other visits only read the number. */
+/* Live view count: eye icon + number. Each browser is counted once a day; the number refreshes every 20 seconds while the page is open. */
 (function () {
   var el = document.querySelector('[data-views]');
   if (!el || !window.fetch) return;
-  var key = el.getAttribute('data-views'), api = 'https://abacus.jasoncameron.dev/';
+  var key = el.getAttribute('data-views'), base = 'https://abacus.jasoncameron.dev/';
+  var path = '/thedatapioneer.in/' + key, num = el.querySelector('b'), fmt = new Intl.NumberFormat('en-IN'), last = null;
   var today = new Date().toISOString().slice(0, 10), mark = 'tdp-viewed-' + key, seen = null;
   try { seen = localStorage.getItem(mark); } catch (e) {}
-  var count = location.hostname === 'thedatapioneer.in' && seen !== today;
-  fetch(api + (count ? 'hit' : 'get') + '/thedatapioneer.in/' + key)
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d || typeof d.value !== 'number') return;
-      if (count) { try { localStorage.setItem(mark, today); } catch (e) {} }
-      var label = d.value + (d.value === 1 ? ' view' : ' views');
-      el.querySelector('b').textContent = new Intl.NumberFormat('en-IN').format(d.value);
-      el.setAttribute('title', label); el.setAttribute('aria-label', label);
-      el.hidden = false;
-    })
-    .catch(function () {});
+  function show(v) {
+    if (typeof v !== 'number') return;
+    var label = v + (v === 1 ? ' view' : ' views');
+    if (last !== null && v !== last) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    last = v; num.textContent = fmt.format(v);
+    el.setAttribute('title', label); el.setAttribute('aria-label', label); el.hidden = false;
+  }
+  function get(kind) {
+    return fetch(base + kind + path, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.value; }).catch(function () { return null; });
+  }
+  var counts = location.hostname === 'thedatapioneer.in' && seen !== today;
+  get(counts ? 'hit' : 'get').then(function (v) {
+    if (counts && typeof v === 'number') { try { localStorage.setItem(mark, today); } catch (e) {} }
+    show(v);
+    setInterval(function () { if (!document.hidden) get('get').then(show); }, 20000);
+  });
 })();
 </script>
-<script src="/assets/site.js?v=202612221636" defer></script>
+<script src="/assets/site.js?v=202612221639" defer></script>
 </body>
 </html>

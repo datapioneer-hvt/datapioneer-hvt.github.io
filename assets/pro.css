@@ -186,3 +186,6 @@ body.is-pro .meta{font-family:var(--sans);color:var(--blue)}
 body.is-pro .byline .views{display:inline-flex;align-items:center;gap:6px}
 body.is-pro .byline .views[hidden]{display:none}
 body.is-pro .byline .views b{font-weight:600;color:#fff}
+body.is-pro .byline .views.bump b{animation:viewBump .9s ease}
+@keyframes viewBump{0%{color:var(--cyan)}100%{color:#fff}}
+@media (prefers-reduced-motion:reduce){body.is-pro .byline .views.bump b{animation:none}}
