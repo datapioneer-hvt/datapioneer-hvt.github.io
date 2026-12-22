@@ -206,7 +206,7 @@ def main():
     hero = hero_data(json.loads((CONTENT / "data" / "census2011_states.json").read_text(encoding="utf-8")),
                      json.loads((BUILD / "data" / "india_states_map.json").read_text(encoding="utf-8")))
     page("/", "home.html", "The Data Pioneer — India, understood through evidence.",
-         "Independent research and data intelligence on public policy, livelihoods and development in India, by Harshvardhan.",
+         "Research and data intelligence on public policy, livelihoods and development in India, by Harshvardhan.",
          latest=pubs[:3], featured=featured, hero=hero)
     page("/research/", "research.html", "Research themes — The Data Pioneer",
          "Six research themes: public policy, livelihoods, tribal and rural development, education, health and environment.", "research")
