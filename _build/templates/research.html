@@ -1,12 +1,20 @@
 {% extends "base.html" %}
 {% from "_parts.html" import page_hero, cta %}
-{% from "_icons.html" import icon %}
+{% from "_theme_art.html" import art %}
 {% block content %}
 {{ page_hero([('Home','/'),('My Research',None)], 'Research that connects people, policy and place.', 'My work is organised into six themes. Each theme has its own questions, its main data sources and the publications that belong to it.') }}
 <section class="section" style="padding-top:56px">
  <div class="wrap">
-  <div class="research-grid">
-   {% for t in themes %}<a class="topic" href="/research/{{ t.slug }}/"><span class="topic-no">{{ t.label | upper }}</span><span class="topic-arrow">↗</span>{{ icon(t.slug) }}<h3>{{ t.name }}</h3><p>{{ t.short }}</p><p style="margin-top:14px;font:400 13px var(--mono);letter-spacing:.8px;color:var(--teal)">{% if t.count %}{{ t.count }} PUBLICATION{{ 'S' if t.count != 1 }}{% else %}FIRST WORK IN PREPARATION{% endif %}</p></a>{% endfor %}
+  <div class="p-themes">
+   {% for t in themes %}
+   <a class="p-theme" href="/research/{{ t.slug }}/">
+    {{ art(t.slug) }}
+    <span class="p-tno">{{ t.label }}</span>
+    <h3>{{ t.name }} <span class="p-chev" aria-hidden="true">›</span></h3>
+    <p>{{ t.short }}</p>
+    <span class="p-status">{% if t.count %}{{ t.count }} publication{{ 's' if t.count != 1 }}{% else %}First work in preparation{% endif %}</span>
+   </a>
+   {% endfor %}
   </div>
  </div>
 </section>

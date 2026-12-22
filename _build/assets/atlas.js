@@ -45,7 +45,7 @@
   function p1(x) { return x.toFixed(1) + '%'; }
 
   /* ---------- map colour themes ---------- */
-  var RAMP = ['#E9E4D3', '#BCD8CC', '#7FB6A6', '#3E8A7C', '#1A574F'];
+  var RAMP = ['#E4EBF7', '#B7C9EE', '#7E9DE3', '#3F68D1', '#152F86'];
   var INK = ['#172B3A', '#172B3A', '#172B3A', '#FFFFFF', '#FFFFFF'];
   var M = {
     pop: { title: 'Total population', unit: 'million people', breaks: [1, 10, 30, 70],

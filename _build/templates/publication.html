@@ -5,7 +5,7 @@
  <div class="crumbs"><a href="/publications/">Reports &amp; Articles</a> / {{ p.type_label }}{% if p.theme_name %} / <a href="/research/{{ p.theme }}/">{{ p.theme_name }}</a>{% endif %}{% if p.draft %} &nbsp;<span class="badge">Draft preview</span>{% endif %}</div>
  <h1>{{ p.title }}</h1>
  <p class="lede">{{ p.summary }}</p>
- <div class="byline"><span>By {{ p.author }}</span><span>{{ p.date_label }}</span><span>{{ p.minutes }} min read</span></div>
+ <div class="byline"><span>By {{ p.author }}</span><span>{{ p.date_label }}</span><span>{{ p.minutes }} min read</span><span class="views" data-views="{{ p.slug }}" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b></b></span></div>
 </div></section>
 <div class="wrap layout">
  <article>
@@ -17,7 +17,7 @@
  <aside class="side">
   <h3>Details</h3>
   <dl><dt>Type</dt><dd>{{ p.type_label }}</dd>{% if p.theme_name %}<dt>Theme</dt><dd>{{ p.theme_name }}</dd>{% endif %}<dt>Published</dt><dd>{{ p.date_label }}</dd><dt>Author</dt><dd>{{ p.author }}</dd></dl>
-  {% if p.pdf %}<h3>Download</h3><a class="btn-line" href="{{ p.pdf }}">DOWNLOAD PDF ↓</a>{% endif %}
+  {% if p.pdf %}<h3>Download</h3><a class="btn-line" href="{{ p.pdf }}">{{ "FULL ARTICLE (PDF)" if p.brief_pdf else "DOWNLOAD PDF" }} ↓</a>{% endif %}{% if p.brief_pdf %}<a class="btn-line brief-btn" href="{{ p.brief_pdf }}" target="_blank" rel="noopener">2-PAGE BRIEF (PDF) ↗</a>{% endif %}
   <h3>How to cite</h3>
   <p class="cite" id="citeText">{{ p.cite }}</p>
   <button class="btn-line" type="button" data-copy="citeText">COPY CITATION</button>
@@ -32,4 +32,34 @@
 </div></section>
 {% endif %}
 {{ cta(email, instagram) }}
+{% endblock %}
+{% block scripts %}
+<script>
+/* Live view count: eye icon + number. Each browser is counted once a day; the number refreshes every 20 seconds while the page is open. */
+(function () {
+  var el = document.querySelector('[data-views]');
+  if (!el || !window.fetch) return;
+  var key = el.getAttribute('data-views'), base = 'https://abacus.jasoncameron.dev/';
+  var path = '/thedatapioneer.in/' + key, num = el.querySelector('b'), fmt = new Intl.NumberFormat('en-IN'), last = null;
+  var today = new Date().toISOString().slice(0, 10), mark = 'tdp-viewed-' + key, seen = null;
+  try { seen = localStorage.getItem(mark); } catch (e) {}
+  function show(v) {
+    if (typeof v !== 'number') return;
+    var label = v + (v === 1 ? ' view' : ' views');
+    if (last !== null && v !== last) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    last = v; num.textContent = fmt.format(v);
+    el.setAttribute('title', label); el.setAttribute('aria-label', label); el.hidden = false;
+  }
+  function get(kind) {
+    return fetch(base + kind + path, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.value; }).catch(function () { return null; });
+  }
+  var counts = location.hostname === 'thedatapioneer.in' && seen !== today;
+  get(counts ? 'hit' : 'get').then(function (v) {
+    if (counts && typeof v === 'number') { try { localStorage.setItem(mark, today); } catch (e) {} }
+    show(v);
+    setInterval(function () { if (!document.hidden) get('get').then(show); }, 20000);
+  });
+})();
+</script>
 {% endblock %}

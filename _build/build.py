@@ -26,8 +26,8 @@ SITE = {
     "email": "thedatapioneer.team@gmail.com",
     "instagram": "https://www.instagram.com/thedata.pioneer/",
     "linkedin": "",  # add the LinkedIn link here when ready
-    "cv": "/cv/Harsh-Vardhan-Tyagi-CV.pdf",  # put the CV PDF at cv/Harsh-Vardhan-Tyagi-CV.pdf
-    "author_cite": "Tyagi, H. V.",
+    "cv": "/cv/Harshvardhan-CV.pdf",  # put the CV PDF at cv/Harshvardhan-CV.pdf
+    "author_cite": "Harshvardhan",
 }
 NAV = [
     {"key": "research", "label": "My Research", "href": "/research/"},
@@ -42,7 +42,7 @@ TYPES = {
     "visual": {"label": "Visual story", "plural": "Visual stories", "word": "story"},
     "brief": {"label": "Research brief", "plural": "Research briefs", "word": "brief"},
 }
-STATIC_FILES = ["CNAME", ".nojekyll", "favicon.ico", "favicon.svg", "favicon-16x16.png", "favicon-32x32.png",
+STATIC_FILES = ["CNAME", ".nojekyll", "googled033f3e495d04854.html", "favicon.ico", "favicon.svg", "favicon-16x16.png", "favicon-32x32.png",
                 "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest", "og-image.png",
                 "logo-lockup.svg", "logo-lockup-white.svg", "logo-mark.svg", "logo-mark-white.svg"]
 STATIC_DIRS = ["files", "images", "cv"]
@@ -84,23 +84,35 @@ def load(include_drafts, include_templates=False):
             d = datetime.date.fromisoformat(d)
         if not isinstance(d, datetime.date):
             raise SystemExit(f"{f.name}: date must look like 2026-12-14")
-        words = len(re.findall(r"\w+", body))
+        words = len(re.findall(r"\w+", re.sub(r"\]\([^)]*\)|<[^>]+>", " ", body)))  # count words, not links or chart markup
         html = markdown.markdown(body, extensions=["extra", "sane_lists"])
         p = {
             "slug": slug, "title": meta["title"], "summary": meta.get("summary", ""),
-            "author": meta.get("author", "Harsh Vardhan Tyagi"), "date": d, "date_label": fmt_date(d),
+            "author": meta.get("author", "Harshvardhan"), "date": d, "date_label": fmt_date(d),
             "type": ptype, "type_label": TYPES[ptype]["label"], "type_word": TYPES[ptype]["word"],
             "theme": theme, "theme_name": tmap[theme]["name"] if theme else "",
             "theme_short": tmap[theme]["label"].split("/")[-1].strip() if theme else "",
             "findings": meta.get("findings") or [], "data": meta.get("data") or [],
             "pdf": meta.get("pdf") or "", "cover": meta.get("cover") or "", "cover_alt": meta.get("cover_alt") or "",
             "featured": bool(meta.get("featured")), "draft": draft,
-            "minutes": max(1, math.ceil(words / 200)), "html": html,
+            "minutes": max(1, math.ceil(words / 230)), "html": html,
+            "pages": meta.get("pages") or 0, "charts": html.count('class="dchart'),
+            "highlight": meta.get("highlight") or [], "highlight_note": meta.get("highlight_note") or "",
+            "companion": meta.get("companion") or "", "brief_pdf": meta.get("brief_pdf") or "",
+            "sources_short": meta.get("sources_short") or ", ".join(dict.fromkeys(
+                d["name"].split(",")[0].strip() for d in (meta.get("data") or []) if d.get("name"))),
         }
         end = "" if p["title"].rstrip()[-1:] in ".?!" else "."
         p["cite"] = f"{SITE['author_cite']} ({d.year}). {p['title']}{end} The Data Pioneer. {SITE['site_url']}/publications/{slug}/"
         pubs.append(p)
-    pubs.sort(key=lambda p: p["date"], reverse=True)
+    pubs.sort(key=lambda p: (p["date"], p["featured"]), reverse=True)
+    titles = {p["slug"]: p["title"] for p in pubs}
+    for p in pubs:  # a brief names the full article it shortens
+        p["companion_title"] = titles.get(p["companion"], "")
+        if p["highlight"]:
+            top = max(float(h["value"]) for h in p["highlight"]) or 1
+            for h in p["highlight"]:
+                h["w"] = round(100 * float(h["value"]) / top, 1)
     for t in themes:
         t["count"] = sum(1 for p in pubs if p["theme"] == t["slug"])
     return themes, pubs
@@ -196,7 +208,7 @@ def main():
     hero = hero_data(json.loads((CONTENT / "data" / "census2011_states.json").read_text(encoding="utf-8")),
                      json.loads((BUILD / "data" / "india_states_map.json").read_text(encoding="utf-8")))
     page("/", "home.html", "The Data Pioneer — India, understood through evidence.",
-         "Independent research and data intelligence on public policy, livelihoods and development in India, by Harsh Vardhan Tyagi.",
+         "Research and data intelligence on public policy, livelihoods and development in India, by Harshvardhan.",
          latest=pubs[:3], featured=featured, hero=hero)
     page("/research/", "research.html", "Research themes — The Data Pioneer",
          "Six research themes: public policy, livelihoods, tribal and rural development, education, health and environment.", "research")
@@ -220,12 +232,19 @@ def main():
          "literacy, sex ratio and the five most populous districts.", "data",
          census=census, census_json=census_json, india_map=india_map)
     write_census_downloads(census, out / "data")
+    # 3D map for the home page: state shapes with population and literacy
+    cs = {x["slug"]: x for x in census["states"]}
+    map3d = {"viewBox": india_map["viewBox"], "w": india_map.get("w", 760), "h": india_map.get("h", 865),
+             "states": [{"slug": m["slug"], "name": m["name"], "d": m["d"], "code": m.get("code", ""),
+                         "pop": cs[m["slug"]]["pop"], "lit": cs[m["slug"]]["literacy"]}
+                        for m in india_map["paths"] if m["slug"] in cs]}
+    (out / "data" / "india-3d.json").write_text(json.dumps(map3d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     page("/projects/", "projects.html", "Projects — The Data Pioneer",
-         "Data tools and research projects by Harsh Vardhan Tyagi, built on official Indian datasets.", "projects")
+         "Data tools and research projects by Harshvardhan, built on official Indian datasets.", "projects")
     page("/methods/", "methods.html", "Methods — The Data Pioneer",
          "How The Data Pioneer sources, checks and explains official data.", "methods")
     page("/about/", "about.html", "About — The Data Pioneer",
-         "About The Data Pioneer and its researcher, Harsh Vardhan Tyagi.", "about")
+         "About The Data Pioneer and its researcher, Harshvardhan.", "about")
     page("/contact/", "contact.html", "Contact — The Data Pioneer",
          "Get in touch for research collaborations and data enquiries.", "contact")
     page("/404.html", "404.html", "Page not found — The Data Pioneer", "Page not found.")
@@ -233,7 +252,10 @@ def main():
     # Assets
     (out / "assets").mkdir(exist_ok=True)
     for f in (BUILD / "assets").iterdir():
-        shutil.copy2(f, out / "assets" / f.name)
+        if f.is_dir():
+            shutil.copytree(f, out / "assets" / f.name, dirs_exist_ok=True)
+        else:
+            shutil.copy2(f, out / "assets" / f.name)
     if out.resolve() != ROOT.resolve():
         for name in STATIC_FILES:
             if (ROOT / name).exists():
