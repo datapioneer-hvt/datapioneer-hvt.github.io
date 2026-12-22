@@ -75,3 +75,6 @@
     e.preventDefault(); last=a; open(a.getAttribute('data-soon'),a.getAttribute('data-soon-text'));
   });
 })();
+
+/* header height as a CSS variable (used to make a section fill exactly one screen) */
+(function(){var h=document.querySelector('header');if(!h)return;var set=function(){document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px')};set();window.addEventListener('resize',set,{passive:true})})();

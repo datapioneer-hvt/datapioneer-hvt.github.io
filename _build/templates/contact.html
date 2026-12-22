@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="ct-first">
 <section class="page-hero ct-hero">
  <div class="wrap">
   <div class="ct-hero-grid">
@@ -17,7 +18,7 @@
  </div>
 </section>
 
-<section class="ct-body">
+<section class="ct-body ct-body-top">
  <div class="wrap">
   <div class="ct-cards">
    <a class="ct-card ct-main" href="mailto:{{ email }}">
@@ -49,6 +50,12 @@
    </a>{% endif %}
   </div>
 
+ </div>
+</section>
+</div>
+
+<section class="ct-body ct-body-help">
+ <div class="wrap">
   <div class="ct-help">
    <div class="ct-help-head">
     <h2>How I can help</h2>
