@@ -377,3 +377,16 @@ body.is-pro .ct-topic p{margin:0;font:400 15px/1.6 var(--sans);color:#4A5A6B}
 @media (prefers-reduced-motion:reduce){body.is-pro .ct-dot i{animation:none}body.is-pro .ct-card,body.is-pro .ct-topic{transition:none}}
 body.is-pro .ct-w{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 @media (max-width:700px){body.is-pro .ct-where{flex-direction:column;align-items:flex-start;gap:6px}body.is-pro .ct-sep{display:none}}
+/* contact hero: tighter, with the contact cards lifted up into it */
+body.is-pro .ct-hero{padding:clamp(28px,3vw,44px) 0 clamp(96px,8vw,124px)}
+body.is-pro .ct-hero-grid{grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,80px)}
+body.is-pro .ct-hero h1{margin-top:12px}
+body.is-pro .ct-map{width:clamp(200px,17vw,250px);justify-self:end;margin-right:clamp(0px,3vw,48px)}
+body.is-pro .ct-body{padding-top:0}
+body.is-pro .ct-cards{position:relative;z-index:1;margin-top:clamp(-80px,-6vw,-64px)}
+body.is-pro .ct-card{box-shadow:0 10px 30px rgba(7,29,51,.10)}
+@media (max-width:700px){
+ body.is-pro .ct-hero{padding-bottom:72px}
+ body.is-pro .ct-cards{margin-top:-44px}
+}
+body.is-pro .ct-body{display:flow-root}
