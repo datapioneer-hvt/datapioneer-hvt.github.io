@@ -38,7 +38,7 @@
 <header>
  <div class="wrap nav">
   <a class="brand" href="/" aria-label="The Data Pioneer home">{% with mark_color='#172B3A', mark_class='mark' %}{% include '_mark.svg' %}{% endwith %}<span><span class="brand-name">The Data Pioneer</span><span class="brand-sub">RESEARCH · DATA · PERSPECTIVES</span></span></a>
-  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav">☰</button>
+  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <nav class="navlinks" id="mainnav" aria-label="Main navigation">
    <a href="/research/"{% if active == 'research' %} aria-current="page"{% endif %}>My Research</a>
    <a href="/publications/"{% if active == 'publications' %} aria-current="page"{% endif %}>Reports &amp; Articles</a>
@@ -49,7 +49,7 @@
    {% if cv %}<a class="menu-cv" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}
    <a class="menu-cta" href="mailto:{{ email }}">EMAIL THE DATA PIONEER ↗</a>
   </nav>
-  <div class="nav-actions">{% if cv %}<a class="nav-cv" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}<a class="nav-cta" href="/contact/">CONTACT ↗</a></div>
+  <div class="nav-actions">{% if cv %}<a class="nav-cv" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}<a class="nav-cta" href="/contact/">Contact <span class="arr" aria-hidden="true">→</span></a></div>
  </div>
 </header>
 <main id="main">
