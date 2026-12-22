@@ -28,7 +28,6 @@ SITE = {
     "linkedin": "",  # add the LinkedIn link here when ready
     "cv": "/cv/Harshvardhan-CV.pdf",  # put the CV PDF at cv/Harshvardhan-CV.pdf
     "author_cite": "Harshvardhan",
-    "goatcounter": "thedatapioneer",  # GoatCounter account name: visitor counts and the view counter on articles
 }
 NAV = [
     {"key": "research", "label": "My Research", "href": "/research/"},
