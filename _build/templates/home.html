@@ -72,7 +72,7 @@
   <div class="p-head p-in"><h2>What I research</h2><a href="/research/">All themes <span aria-hidden="true">›</span></a></div>
   <div class="p-themes">
    {% for t in themes %}
-   <a class="p-theme p-in" href="/research/{{ t.slug }}/" style="--d:{{ loop.index0 * 60 }}ms">
+   <a class="p-theme p-in" href="/research/{{ t.slug }}/"{% if not t.count %} data-soon="{{ t.name }}" aria-haspopup="dialog"{% endif %} style="--d:{{ loop.index0 * 60 }}ms">
     {{ art(t.slug) }}
     <h3>{{ t.name }} <span class="p-chev" aria-hidden="true">›</span></h3>
     <p>{{ t.short }}</p>

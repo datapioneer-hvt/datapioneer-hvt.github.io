@@ -7,7 +7,7 @@
  <div class="wrap">
   <div class="p-themes">
    {% for t in themes %}
-   <a class="p-theme" href="/research/{{ t.slug }}/">
+   <a class="p-theme" href="/research/{{ t.slug }}/"{% if not t.count %} data-soon="{{ t.name }}" aria-haspopup="dialog"{% endif %}>
     {{ art(t.slug) }}
     <span class="p-tno">{{ t.label }}</span>
     <h3>{{ t.name }} <span class="p-chev" aria-hidden="true">›</span></h3>

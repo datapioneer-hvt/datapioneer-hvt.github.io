@@ -286,3 +286,16 @@ body.is-pro .footer-bottom{padding-top:20px}
 /* footer left column: location line */
 body.is-pro .footer-place{display:flex;align-items:center;gap:8px;margin:20px 0 0;font:400 15px var(--sans);color:rgba(255,255,255,.7)}
 body.is-pro .footer-place svg{color:var(--cyan)}
+
+/* ---------- "coming soon" popup for themes with no published work yet ---------- */
+.soon-pop{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,29,51,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.soon-pop.open{opacity:1;visibility:visible;transition:opacity .2s ease}
+.soon-card{position:relative;display:flex;align-items:center;gap:14px;max-width:780px;padding:20px 58px 20px 22px;background:#071D33;color:#fff;border-left:3px solid #7FD8FF;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(12px);transition:transform .25s ease}
+.soon-pop.open .soon-card{transform:none}
+.soon-card p{margin:0;font:400 16px/1.5 Inter,system-ui,sans-serif;color:rgba(255,255,255,.92)}
+.soon-card b{font-weight:600;color:#7FD8FF}
+.soon-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#7FD8FF;animation:soonPulse 2s infinite}
+@keyframes soonPulse{0%{box-shadow:0 0 0 0 rgba(127,216,255,.55)}70%{box-shadow:0 0 0 9px rgba(127,216,255,0)}100%{box-shadow:0 0 0 0 rgba(127,216,255,0)}}
+.soon-x{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:38px;height:38px;padding:0;background:none;border:0;color:rgba(255,255,255,.7);font:300 26px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.soon-x:hover,.soon-x:focus-visible{color:#fff}
+@media (prefers-reduced-motion:reduce){.soon-dot{animation:none}.soon-card{transition:none}}

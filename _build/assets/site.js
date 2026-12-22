@@ -45,3 +45,33 @@
 
 (function(){var h=document.querySelector('header');if(!h)return;var on=function(){h.classList.toggle('scrolled',window.scrollY>8)};on();window.addEventListener('scroll',on,{passive:true})})();
 
+
+/* Themes with no published work yet: show a short "coming soon" popup instead of opening the empty page */
+(function(){
+  var box, txt, last, timer;
+  function close(){
+    if(!box||!box.classList.contains('open'))return;
+    box.classList.remove('open'); clearTimeout(timer);
+    if(last&&box.contains(document.activeElement)){try{last.focus({preventScroll:true})}catch(e){}}
+  }
+  function build(){
+    box=document.createElement('div'); box.className='soon-pop';
+    box.innerHTML='<div class="soon-card" role="dialog" aria-modal="false" aria-label="Coming soon"><span class="soon-dot" aria-hidden="true"></span><p aria-live="polite"></p><button type="button" class="soon-x" aria-label="Close">&times;</button></div>';
+    document.body.appendChild(box); txt=box.querySelector('p');
+    box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.soon-x'))close()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  }
+  function open(name){
+    if(!box)build();
+    txt.textContent='';
+    var b=document.createElement('b'); b.textContent='Coming soon. ';
+    txt.appendChild(b); txt.appendChild(document.createTextNode('Research on '+name+' is in preparation.'));
+    box.classList.add('open');
+    box.querySelector('.soon-x').focus({preventScroll:true});
+    clearTimeout(timer); timer=setTimeout(close,5000);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-soon]'); if(!a)return;
+    e.preventDefault(); last=a; open(a.getAttribute('data-soon'));
+  });
+})();
