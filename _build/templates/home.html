@@ -7,61 +7,64 @@
 {% block content %}
 {% set I = hero.india %}
 
-{# ---------- 1. Hero: headline and two tiles ---------- #}
+{# ---------- 1. Hero: headline and key numbers on the left, 3D India map on the right ---------- #}
 <section class="p-hero">
- <div class="wrap">
-  <div class="p-top">
-   <div class="p-top-copy">
-    <h1 class="p-in"><span>Turning India’s data</span> <span class="p-indent">into clear evidence.</span></h1>
-    <div class="p-intro p-in" style="--d:120ms">
-     <p>Independent research by Harshvardhan on livelihoods, rural and tribal development, education and health in India, built on official government surveys.</p>
-     <a class="p-round" href="/publications/" aria-label="Read my research"><span aria-hidden="true">→</span></a>
-    </div>
+ <div class="wrap p-hero-grid">
+  <div class="p-hero-copy">
+   <h1 class="p-in"><span>Turning India’s data</span> <span class="p-indent">into clear evidence.</span></h1>
+   <p class="p-lede p-in" style="--d:100ms">Independent research by Harshvardhan on livelihoods, rural and tribal development, education and health in India, built on official government surveys.</p>
+   <dl class="p-stats p-in" style="--d:180ms">
+    <div><dt>Research themes</dt><dd><span data-bcount="{{ themes|length }}">{{ themes|length }}</span></dd></div>
+    <div><dt>States and UTs mapped</dt><dd><span data-bcount="{{ I.units }}">{{ I.units }}</span></dd></div>
+    <div><dt>People in Census 2011</dt><dd><span data-bcount="121">121</span> <small>crore</small></dd></div>
+   </dl>
+   <div class="p-actions p-in" style="--d:260ms">
+    <a class="p-btn" href="#latest">Read my research <span aria-hidden="true">↓</span></a>
+    <a class="p-btn p-btn-line" href="/data/">Explore the map <span aria-hidden="true">→</span></a>
    </div>
-   <aside class="p-glance p-in" style="--d:200ms" aria-label="At a glance">
-    <p class="p-label">At a glance</p>
-    <dl class="p-glance-stats">
-     <div><dt>Research themes</dt><dd><span data-bcount="{{ themes|length }}">{{ themes|length }}</span></dd></div>
-     <div><dt>States and UTs mapped</dt><dd><span data-bcount="{{ I.units }}">{{ I.units }}</span></dd></div>
-     <div><dt>People in the Census 2011 data</dt><dd><span data-bcount="121">121</span> <small>crore</small></dd></div>
-    </dl>
-    <p class="p-label">Data I work with</p>
-    <ul class="p-sources"><li>Census 2011</li><li>PLFS</li><li>NFHS</li><li>UDISE+</li><li>ASUSE</li><li>NSS MIS</li></ul>
-   </aside>
+   <p class="p-data p-in" style="--d:320ms"><span>Data I work with</span> Census 2011 · PLFS · NFHS · UDISE+ · ASUSE · NSS MIS</p>
   </div>
 
-  <div class="p-tiles">
-   {% if featured %}
-   <a class="p-tile p-tile-blue p-in" style="--d:220ms" href="/publications/{{ featured.slug }}/">
-    <p class="p-label">{{ featured.type_label }}{% if featured.theme_name %} · {{ featured.theme_short }}{% endif %}</p>
+  <div class="p-tile p-tile-map p-in" style="--d:160ms">
+   <a class="p-tile-head" href="/data/">
+    <p class="p-label">Interactive map · Census 2011</p>
+    <h2>Explore India, state by state <span class="p-chev" aria-hidden="true">›</span></h2>
+   </a>
+   <div class="b3d" id="b3d" data-src="/data/india-3d.json">
+    <canvas aria-label="3D map of India. Each state rises by its population in Census 2011. Hover or tap a state to read it; click to open it in the State Explorer."></canvas>
+    <svg class="b3d-fallback" viewBox="{{ hero.viewBox }}" aria-hidden="true">{% for p in hero.paths %}<path d="{{ p.d }}" fill="#3D6BFF"/>{% endfor %}</svg>
+    <div class="b3d-tip" hidden></div>
+   </div>
+   <p class="p-cap">Each state rises by its population · <span class="b-hov">hover or click a state</span><span class="b-tap">tap a state</span></p>
+  </div>
+ </div>
+</section>
+
+{# ---------- 2. Latest research: one wide blue tile ---------- #}
+{% if featured %}
+<section class="p-latest" id="latest">
+ <div class="wrap">
+  <a class="p-tile p-tile-blue p-feature p-in" href="/publications/{{ featured.slug }}/">
+   <div class="p-feature-copy">
+    <p class="p-label">Latest research · {{ featured.type_label }}{% if featured.theme_name %} · {{ featured.theme_short }}{% endif %}</p>
     <h2>{{ featured.title }} <span class="p-chev" aria-hidden="true">›</span></h2>
-    {% if featured.highlight %}
+    <p class="p-sum">{{ featured.summary }}</p>
+    <span class="p-btn">Read the article <span aria-hidden="true">→</span></span>
+   </div>
+   {% if featured.highlight %}
+   <div class="p-feature-figs">
     <div class="p-figs">
      {% for hl in featured.highlight %}
      <div class="p-fig"><b><span data-bcount="{{ hl.value }}" data-dec="1">{{ hl.value }}</span>%</b><span>{{ hl.label }}</span><i style="--w:{{ hl.w }}%"></i></div>
      {% endfor %}
     </div>
     {% if featured.highlight_note %}<p class="p-note">{{ featured.highlight_note }}</p>{% endif %}
-    {% endif %}
-    <span class="p-btn">Read the article <span aria-hidden="true">→</span></span>
-   </a>
-   {% endif %}
-
-   <div class="p-tile p-tile-map p-in" style="--d:320ms">
-    <a class="p-tile-head" href="/data/">
-     <p class="p-label">Interactive map</p>
-     <h2>Explore India, state by state <span class="p-chev" aria-hidden="true">›</span></h2>
-    </a>
-    <div class="b3d" id="b3d" data-src="/data/india-3d.json">
-     <canvas aria-label="3D map of India. Each state rises by its population in Census 2011. Hover or tap a state to read it; click to open it in the State Explorer."></canvas>
-     <svg class="b3d-fallback" viewBox="{{ hero.viewBox }}" aria-hidden="true">{% for p in hero.paths %}<path d="{{ p.d }}" fill="#3D6BFF"/>{% endfor %}</svg>
-     <div class="b3d-tip" hidden></div>
-    </div>
-    <p class="p-cap">Census 2011 · 121 crore people · {{ I.units }} states and UTs · {{ I.districts }} districts</p>
    </div>
-  </div>
+   {% endif %}
+  </a>
  </div>
 </section>
+{% endif %}
 
 {# ---------- 2. Research themes ---------- #}
 <section class="p-themes-sec" id="research">
