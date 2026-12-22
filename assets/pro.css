@@ -459,10 +459,31 @@ body.is-pro .ct-help{margin-top:clamp(40px,4vw,56px)}
 @media (max-width:700px){body.is-pro .ct-card .ct-note{display:none}}
 /* contact: first screen = "Get in touch" + the 3 boxes; "How I can help" starts on the next screen */
 body.is-pro .ct-first{display:flex;flex-direction:column;min-height:min(calc(100vh - var(--hdr,84px)),880px);min-height:min(calc(100svh - var(--hdr,84px)),880px)}
-body.is-pro .ct-first .ct-hero{flex:1 0 auto;display:flex;align-items:center}
-body.is-pro .ct-first .ct-hero>.wrap{flex:0 1 auto}
 body.is-pro .ct-body-top{padding:0 0 clamp(28px,6vh,64px)}
 body.is-pro .ct-body-help{padding-top:clamp(48px,5vw,72px)}
 body.is-pro .ct-body-help .ct-help{margin-top:0}
-body.is-pro .ct-first .ct-map{width:clamp(150px,14.5vw,240px)}
-@media (max-width:1000px){body.is-pro .ct-first .ct-map{width:clamp(150px,20vw,200px)}}
+/* contact: the 3 boxes (not the Get in touch section) grow to fill the first screen */
+body.is-pro .ct-first{min-height:min(calc(100vh - var(--hdr,84px)),800px);min-height:min(calc(100svh - var(--hdr,84px)),800px)}
+body.is-pro .ct-first .ct-hero{flex:0 0 auto}
+body.is-pro .ct-first .ct-body-top{flex:1 0 auto;display:flex;flex-direction:column}
+body.is-pro .ct-first .ct-body-top>.wrap{flex:1 0 auto;display:flex;flex-direction:column}
+body.is-pro .ct-first .ct-cards{flex:1 0 auto;max-height:380px;grid-auto-rows:minmax(0,1fr)}
+body.is-pro .ct-first .ct-card{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;padding:28px 56px 28px 28px}
+body.is-pro .ct-first .ct-card .ct-badge{width:54px;height:54px}
+body.is-pro .ct-first .ct-card .ct-ic{width:28px;height:28px}
+body.is-pro .ct-first .ct-card .ct-value{font-size:clamp(19px,1.6vw,22px)}
+body.is-pro .ct-first .ct-main .ct-value{font-size:clamp(17px,1.5vw,21px)}
+body.is-pro .ct-first .ct-card .ct-note{font-size:15px}
+body.is-pro .ct-first .ct-card-arr{top:26px;right:24px;width:22px;height:22px}
+@media (max-width:1180px){body.is-pro .ct-first .ct-cards{max-height:none}}
+@media (max-width:700px){
+ body.is-pro .ct-first .ct-card{flex-direction:row;align-items:center;justify-content:flex-start;padding:18px 44px 18px 18px;gap:14px}
+ body.is-pro .ct-first .ct-card .ct-badge{width:42px;height:42px}
+ body.is-pro .ct-first .ct-card-arr{top:18px;right:16px;width:20px;height:20px}
+}
+@media (max-width:420px){body.is-pro .ct-first .ct-card{flex-direction:column;align-items:flex-start;justify-content:center}}
+@media (min-width:701px) and (max-width:1180px){
+ body.is-pro .ct-first .ct-card{flex-direction:row;align-items:center;justify-content:flex-start;padding:22px 52px 22px 24px}
+}
+body.is-pro .ct-first .ct-card .ct-txt{flex:0 0 auto;width:100%}
+@media (min-width:421px) and (max-width:1180px){body.is-pro .ct-first .ct-card .ct-txt{flex:1 1 auto;width:auto}}
