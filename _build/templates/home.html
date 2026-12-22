@@ -1,103 +1,87 @@
 {% extends "base.html" %}
+{% from "_theme_art.html" import art %}
+{% block bodyclass %}is-home{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/assets/home-pro.css?v={{ version }}">
+{% endblock %}
 {% block content %}
-{# Minimal portfolio homepage: intro, latest writing, selected projects, about, contact #}
+{% set I = hero.india %}
 
-{% include "_hero.html" %}
-
-<section class="h-section" id="writing">
+{# ---------- 1. Hero: headline and two tiles ---------- #}
+<section class="p-hero">
  <div class="wrap">
-  <div class="h-head" data-reveal><h2>Latest writing</h2><a class="h-more" href="/publications/">All reports &amp; articles <span aria-hidden="true">→</span></a></div>
-  {% if latest %}
-  {% set lead = latest[0] if latest[0].featured else None %}
-  {% if lead %}
-  <a class="h-lead" href="/publications/{{ lead.slug }}/" data-reveal>
-   <div class="h-lead-text">
-    <div class="h-flags"><span class="pub-flag">Main article</span><span class="h-kind">{{ lead.type_label }}{% if lead.theme_name %} · {{ lead.theme_short }}{% endif %}</span></div>
-    <h3>{{ lead.title }}</h3>
-    <p>{{ lead.summary }}</p>
-    <ul class="pub-meta"><li>{{ lead.date_label }}</li><li>{{ lead.minutes }} min read</li>{% if lead.pages %}<li>{{ lead.pages }} pages</li>{% endif %}{% if lead.charts %}<li>{{ lead.charts }} chart{{ 's' if lead.charts > 1 }}</li>{% endif %}{% if lead.pdf %}<li>PDF</li>{% endif %}</ul>
-    {% if lead.sources_short %}<small class="h-src">Sources: {{ lead.sources_short }}</small>{% endif %}
-    <span class="h-cta">Read the article <span aria-hidden="true">→</span></span>
+  <h1 class="p-in"><span>Turning India’s data</span> <span class="p-indent">into clear evidence.</span></h1>
+  <div class="p-intro p-in" style="--d:120ms">
+   <p>Independent research by Harshvardhan on livelihoods, rural and tribal development, education and health in India, built on official government surveys.</p>
+   <a class="p-round" href="/publications/" aria-label="Read my research"><span aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="p-tiles">
+   {% if featured %}
+   <a class="p-tile p-tile-blue p-in" style="--d:220ms" href="/publications/{{ featured.slug }}/">
+    <p class="p-label">{{ featured.type_label }}{% if featured.theme_name %} · {{ featured.theme_short }}{% endif %}</p>
+    <h2>{{ featured.title }} <span class="p-chev" aria-hidden="true">›</span></h2>
+    {% if featured.highlight %}
+    <div class="p-figs">
+     {% for hl in featured.highlight %}
+     <div class="p-fig"><b><span data-bcount="{{ hl.value }}" data-dec="1">{{ hl.value }}</span>%</b><span>{{ hl.label }}</span><i style="--w:{{ hl.w }}%"></i></div>
+     {% endfor %}
+    </div>
+    {% if featured.highlight_note %}<p class="p-note">{{ featured.highlight_note }}</p>{% endif %}
+    {% endif %}
+    <span class="p-btn">Read the article <span aria-hidden="true">→</span></span>
+   </a>
+   {% endif %}
+
+   <div class="p-tile p-tile-map p-in" style="--d:320ms">
+    <a class="p-tile-head" href="/data/">
+     <p class="p-label">Interactive map</p>
+     <h2>Explore India, state by state <span class="p-chev" aria-hidden="true">›</span></h2>
+    </a>
+    <div class="b3d" id="b3d" data-src="/data/india-3d.json">
+     <canvas aria-label="3D map of India. Each state rises by its population in Census 2011. Hover or tap a state to read it; click to open it in the State Explorer."></canvas>
+     <svg class="b3d-fallback" viewBox="{{ hero.viewBox }}" aria-hidden="true">{% for p in hero.paths %}<path d="{{ p.d }}" fill="#3D6BFF"/>{% endfor %}</svg>
+     <div class="b3d-tip" hidden></div>
+    </div>
+    <p class="p-cap">Census 2011 · 121 crore people · {{ I.units }} states and UTs · {{ I.districts }} districts</p>
    </div>
-   {% if lead.highlight %}<div class="pub-viz" aria-hidden="true">
-    <div class="pv-k">At a glance</div>
-    {% for hl in lead.highlight %}<div class="pv-row"><span class="pv-lab">{{ hl.label }}</span><span class="pv-track"><i class="pv-bar pv-c{{ loop.index }}" style="width:{{ hl.w }}%"></i></span><b>{{ hl.value }}%</b></div>{% endfor %}
-    {% if lead.highlight_note %}<div class="pv-note">{{ lead.highlight_note }}</div>{% endif %}
-   </div>{% endif %}
-  </a>
-  {% endif %}
-  {% set rest = latest[1:] if lead else latest %}
-  {% if rest %}
-  <ol class="h-list">
-   {% for p in rest %}
-   <li data-reveal style="--d:{{ loop.index0 * 80 }}ms"><a href="/publications/{{ p.slug }}/">
-    <span class="h-date">{{ p.date_label }}</span>
-    <span class="h-body">
-     <span class="h-flags">{% if p.type == 'brief' %}<span class="pub-flag pub-flag--brief">{{ p.pages ~ '-page brief' if p.pages else 'Research brief' }}</span>{% endif %}<span class="h-kind">{{ p.type_label }}{% if p.theme_name %} · {{ p.theme_short }}{% endif %}</span></span>
-     <b>{{ p.title }}</b>
-     {% if lead and p.companion == lead.slug %}<span class="h-short">The short version of the main article above.</span>{% elif p.companion_title %}<span class="h-short">The short version of {{ p.companion_title }}.</span>{% endif %}
-     {% if p.summary %}<span>{{ p.summary }}</span>{% elif p.findings %}<span>{{ p.findings[0] }}</span>{% endif %}
-     <span class="pub-meta h-meta"><i>{{ p.minutes }} min read</i>{% if p.pages %}<i>{{ p.pages }} pages</i>{% endif %}{% if p.charts %}<i>{{ p.charts }} chart{{ 's' if p.charts > 1 }}</i>{% endif %}{% if p.pdf %}<i>PDF</i>{% endif %}</span>
-     {% if p.sources_short %}<small>Sources: {{ p.sources_short }}</small>{% endif %}
-    </span>
-    <span class="h-go" aria-hidden="true">→</span>
-   </a></li>
+  </div>
+ </div>
+</section>
+
+{# ---------- 2. Research themes ---------- #}
+<section class="p-themes-sec" id="research">
+ <div class="wrap">
+  <div class="p-head p-in"><h2>What I research</h2><a href="/research/">All themes <span aria-hidden="true">›</span></a></div>
+  <div class="p-themes">
+   {% for t in themes %}
+   <a class="p-theme p-in" href="/research/{{ t.slug }}/" style="--d:{{ loop.index0 * 60 }}ms">
+    {{ art(t.slug) }}
+    <h3>{{ t.name }} <span class="p-chev" aria-hidden="true">›</span></h3>
+    <p>{{ t.short }}</p>
+   </a>
    {% endfor %}
-  </ol>
-  {% endif %}
-  {% else %}
-  <div class="h-empty" data-reveal>
-   <p><b>The first pieces are in preparation.</b> Reports and articles on livelihoods, rural and tribal development, education and health will appear here, each with its sources and method.</p>
-   <a class="h-more" href="{{ instagram }}" target="_blank" rel="noopener">Follow @thedata.pioneer for updates <span aria-hidden="true">→</span></a>
-  </div>
-  {% endif %}
- </div>
-</section>
-
-<section class="h-section" id="projects">
- <div class="wrap">
-  <div class="h-head" data-reveal><h2>Selected projects</h2><a class="h-more" href="/projects/">All projects <span aria-hidden="true">→</span></a></div>
-  <div class="h-cards">
-   <a class="h-card" href="/data/" data-reveal>
-    <span class="h-tag">Live · Interactive map</span>
-    <h3>India State Explorer</h3>
-    <p>Click any of India's 36 states and union territories to see population, SC and ST population, literacy, sex ratio and districts.</p>
-    <small>Source: Census of India, 2011</small>
-    <span class="h-go" aria-hidden="true">→</span>
-   </a>
-   <a class="h-card" href="/data/census-2011-states-and-uts.csv" download data-reveal style="--d:100ms">
-    <span class="h-tag">Open data · CSV</span>
-    <h3>Census 2011 state dataset</h3>
-    <p>A clean, checked table of the same indicators for every state and union territory, ready to use in Excel or PostgreSQL.</p>
-    <small>Source: Census of India, 2011</small>
-    <span class="h-go" aria-hidden="true">↓</span>
-   </a>
   </div>
  </div>
 </section>
 
-<section class="h-section" id="about">
- <div class="wrap h-about">
-  <div class="h-photo" data-reveal aria-hidden="true"><span>HVT</span></div>
-  <div data-reveal style="--d:120ms">
-   <h2>About</h2>
-   <p>I am a policy researcher based in New Delhi. I work with large official datasets, including the Census, PLFS, ASUSE, NFHS and UDISE+, to study livelihoods, rural and tribal development, education and health in India.</p>
-   <p>The Data Pioneer is my independent research portfolio. Every piece names its sources and explains its <a href="/methods/">method</a>.</p>
-   <p class="h-note">Views are my own and do not represent any employer or organisation.</p>
-   <div class="h-actions">
-    {% if cv %}<a class="btn-ghost" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}
-    {% if linkedin %}<a class="h-more" href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
-    <a class="h-more" href="/about/">More about me <span aria-hidden="true">→</span></a>
+{# ---------- 3. About ---------- #}
+<section class="p-about" id="about">
+ <div class="wrap p-about-grid">
+  <h2 class="p-in">I turn official data into evidence people can use.</h2>
+  <div class="p-in" style="--d:120ms">
+   <p>I work with the Census, PLFS, ASUSE, NFHS and UDISE+. Every piece names its sources and explains its method.</p>
+   <div class="p-actions">
+    <a class="p-btn" href="/about/">About me <span aria-hidden="true">→</span></a>
+    <a class="p-btn p-btn-line" href="mailto:{{ email }}">Email me <span aria-hidden="true">↗</span></a>
+    {% if cv %}<a class="p-btn p-btn-line" href="{{ cv }}" download>Download CV <span aria-hidden="true">↓</span></a>{% endif %}
    </div>
   </div>
  </div>
 </section>
-
-<section class="h-section h-contact" id="contact">
- <div class="wrap" data-reveal>
-  <h2>Get in touch</h2>
-  <p>For research collaborations, data questions and conversations on India's development.</p>
-  <a class="h-mail" href="mailto:{{ email }}">{{ email }}</a>
- </div>
-</section>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/three.min.js" defer></script>
+<script src="/assets/india3d.js?v={{ version }}" defer></script>
+<script src="/assets/home-pro.js?v={{ version }}" defer></script>
 {% endblock %}

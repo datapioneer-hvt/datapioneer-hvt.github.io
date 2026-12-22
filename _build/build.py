@@ -230,6 +230,13 @@ def main():
          "literacy, sex ratio and the five most populous districts.", "data",
          census=census, census_json=census_json, india_map=india_map)
     write_census_downloads(census, out / "data")
+    # 3D map for the home page: state shapes with population and literacy
+    cs = {x["slug"]: x for x in census["states"]}
+    map3d = {"viewBox": india_map["viewBox"], "w": india_map.get("w", 760), "h": india_map.get("h", 865),
+             "states": [{"slug": m["slug"], "name": m["name"], "d": m["d"], "code": m.get("code", ""),
+                         "pop": cs[m["slug"]]["pop"], "lit": cs[m["slug"]]["literacy"]}
+                        for m in india_map["paths"] if m["slug"] in cs]}
+    (out / "data" / "india-3d.json").write_text(json.dumps(map3d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     page("/projects/", "projects.html", "Projects — The Data Pioneer",
          "Data tools and research projects by Harshvardhan, built on official Indian datasets.", "projects")
     page("/methods/", "methods.html", "Methods — The Data Pioneer",
@@ -243,7 +250,10 @@ def main():
     # Assets
     (out / "assets").mkdir(exist_ok=True)
     for f in (BUILD / "assets").iterdir():
-        shutil.copy2(f, out / "assets" / f.name)
+        if f.is_dir():
+            shutil.copytree(f, out / "assets" / f.name, dirs_exist_ok=True)
+        else:
+            shutil.copy2(f, out / "assets" / f.name)
     if out.resolve() != ROOT.resolve():
         for name in STATIC_FILES:
             if (ROOT / name).exists():

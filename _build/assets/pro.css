@@ -1,0 +1,183 @@
+/* The Data Pioneer — site-wide "professional" style: deep navy, bright blue, light serif headlines, square corners.
+   Loaded after site.css on every page; it re-points site.css's colour and font variables and restyles shared parts. */
+body.is-pro{
+ --navy:#071D33;--blue:#2E5BFF;--blue2:#1C3FD0;--deep:#0A2A6B;--cyan:#7FD8FF;--txt:#0B1B2B;--mute:#4A5866;
+ --ink:#0B1B2B;--paper:#FFFFFF;--teal:#2E5BFF;--copper:#18B4E8;--slate:#4A5866;--muted:#5B6878;--line:#DDE1E7;--white:#FFFFFF;
+ --serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,'Helvetica Neue',Arial,sans-serif;--mono:var(--sans);
+ background:#fff;color:var(--txt);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+}
+body.is-pro:before{display:none}
+body.is-pro ::selection{background:#CFDBFF}
+
+/* ---------- header ---------- */
+body.is-pro .topbar{display:none}
+body.is-pro header,body.is-pro header.scrolled{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.is-pro .brand{color:#fff}
+body.is-pro .brand-name{font:400 23px var(--serif);color:#fff;letter-spacing:0}
+body.is-pro .brand-sub{font-family:var(--sans);color:rgba(255,255,255,.6)}
+body.is-pro .mark rect{stroke:#fff}
+body.is-pro .mark path{fill:#fff}
+body.is-pro .navlinks a{font:400 16px var(--sans);color:#fff;letter-spacing:0}
+body.is-pro .navlinks a:hover,body.is-pro .navlinks a[aria-current=page]{color:var(--cyan)}
+body.is-pro .nav-cta,body.is-pro .nav-cv{background:transparent;border:1px solid rgba(255,255,255,.75);border-radius:0;color:#fff;font:500 14px var(--sans);letter-spacing:.06em;box-shadow:none}
+body.is-pro .nav-cta:hover,body.is-pro .nav-cv:hover{background:#fff;color:var(--navy)}
+body.is-pro .menu{color:#fff;background:transparent;border-color:rgba(255,255,255,.3);border-radius:0}
+@media(max-width:1100px){
+ body.is-pro .navlinks{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 24px 40px rgba(0,0,0,.35)}
+ body.is-pro .navlinks a{font:400 19px var(--sans);color:#fff;border-bottom-color:rgba(255,255,255,.12)}
+ body.is-pro .navlinks a[aria-current=page]{color:var(--cyan)}
+ body.is-pro .menu-cta{background:#fff;color:var(--navy)!important;font:500 15px var(--sans)!important}
+}
+
+/* ---------- footer ---------- */
+body.is-pro footer{background:var(--navy);color:#fff;border-top:1px solid rgba(255,255,255,.1)}
+body.is-pro .footer-brand{font:400 26px var(--serif);color:#fff}
+body.is-pro .footer-mark rect{stroke:#fff}
+body.is-pro .footer-mark path{fill:#fff}
+body.is-pro .footer-desc{font-family:var(--sans);font-weight:300;color:rgba(255,255,255,.72)}
+body.is-pro .footer-col b{font:500 13px var(--sans);letter-spacing:.1em;color:rgba(255,255,255,.6)}
+body.is-pro .footer-col a{font-family:var(--sans);font-weight:300;color:#fff}
+body.is-pro .footer-col a:hover{color:var(--cyan)}
+body.is-pro .footer-bottom{font-family:var(--sans);color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.12)}
+
+/* =====================================================================
+   Inner pages
+   ===================================================================== */
+body.is-pro:not(.is-home) main :where(h1,h2){font-family:var(--serif);font-weight:300;letter-spacing:0;color:var(--navy)}
+body.is-pro:not(.is-home) main :where(h3){font-family:var(--sans);font-weight:500;letter-spacing:0;color:var(--navy)}
+body.is-pro a{transition:color .2s ease}
+
+/* page header band */
+body.is-pro .page-hero{background:var(--navy);color:#fff;border-bottom:0;padding:clamp(44px,5vw,76px) 0 clamp(40px,4.5vw,64px)}
+body.is-pro .page-hero h1{font:300 clamp(40px,5vw,70px)/1.06 var(--serif);color:#fff;max-width:20ch;margin:16px 0 18px}
+body.is-pro .page-hero .lede{font:300 clamp(17px,1.4vw,20px)/1.6 var(--sans);color:rgba(255,255,255,.86);max-width:40em}
+body.is-pro .page-hero .crumbs,body.is-pro .page-hero .crumbs a{color:rgba(255,255,255,.68)}
+body.is-pro .page-hero .crumbs a:hover{color:#fff}
+body.is-pro .page-hero .kicker{color:var(--cyan)}
+body.is-pro .crumbs{font:500 13px var(--sans);letter-spacing:.1em}
+body.is-pro .badge{font:500 12px var(--sans);letter-spacing:.1em;border:1px solid var(--cyan);color:var(--cyan);background:transparent;padding:4px 8px}
+
+/* labels, lead text */
+body.is-pro .kicker{font:500 13px var(--sans);letter-spacing:.1em;color:var(--blue)}
+body.is-pro .lede{font-family:var(--sans);font-weight:300;color:var(--mute)}
+body.is-pro .section-head h2{font-weight:300}
+
+/* buttons and chips: square */
+body.is-pro .btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:500 15px var(--sans);letter-spacing:.02em}
+body.is-pro .btn:hover{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:none;transform:none}
+body.is-pro .btn-line,body.is-pro .btn-ghost{background:transparent;color:var(--navy);border:1px solid var(--navy);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:500 14px var(--sans);letter-spacing:.04em}
+body.is-pro .btn-line:hover,body.is-pro .btn-ghost:hover{background:var(--navy);color:#fff}
+body.is-pro .text-link{color:var(--blue)}
+body.is-pro .chip{border-radius:0;background:#fff;border:1px solid #CBD3DF;color:var(--navy);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:400 13px var(--sans);letter-spacing:.04em}
+body.is-pro button.chip:hover,body.is-pro a.chip:hover{border-color:var(--blue);color:var(--blue)}
+body.is-pro button.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+body.is-pro .toolbar select,body.is-pro .atlas-pick select{border-radius:0;background-color:#fff;border-color:#CBD3DF;font-family:var(--sans);color:var(--navy)}
+
+/* panels and cards: white or cool grey, square, no glass */
+body.is-pro .side,body.is-pro .findings,body.is-pro .empty,body.is-pro .project,body.is-pro .type-card,body.is-pro .india-strip>div,body.is-pro .h-card{background:#F4F6F9;border:1px solid var(--line);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.is-pro .side{background:#fff;border-top:3px solid var(--navy)}
+body.is-pro .findings{border-left:3px solid var(--blue)}
+body.is-pro .findings h2,body.is-pro .findings h3,body.is-pro .side h3,body.is-pro .side h4{font-family:var(--sans);font-weight:600;color:var(--navy)}
+body.is-pro .empty{border-style:dashed;border-color:#B9C3D2}
+body.is-pro .project:hover{border-color:var(--blue);background:#fff;box-shadow:0 16px 36px rgba(7,29,51,.08)}
+
+/* research topic grid */
+body.is-pro .topic{border-radius:0}
+body.is-pro .topic h3{font:500 21px/1.25 var(--sans);color:var(--navy)}
+body.is-pro .topic:hover{background:#F4F6F9;box-shadow:none}
+body.is-pro .topic:hover h3{color:var(--blue)}
+body.is-pro .ico{color:var(--blue)}
+
+/* publication cards */
+body.is-pro .pub{background:#fff;border:1px solid var(--line);border-radius:0}
+body.is-pro .pub:hover{border-color:var(--blue);box-shadow:0 18px 40px rgba(7,29,51,.08)}
+body.is-pro .pub--lead{border-top:3px solid var(--blue)}
+body.is-pro .pub h3{font:500 24px/1.25 var(--sans);color:var(--navy)}
+body.is-pro .pub--lead h3{font:300 clamp(28px,2.6vw,36px)/1.15 var(--serif)}
+body.is-pro .pub-type{font-family:var(--sans);color:var(--blue)}
+body.is-pro .pub-flag{background:var(--blue);color:#fff;border-radius:0}
+body.is-pro .pub-meta li{border-radius:0;font-family:var(--sans)}
+body.is-pro .pub-foot{font-family:var(--sans);color:var(--mute)}
+body.is-pro .pub-foot span:first-child{color:var(--blue)}
+body.is-pro .pub-viz{border-radius:0;background:#F4F6F9;border-color:var(--line)}
+body.is-pro .pv-k{color:var(--blue);font-family:var(--sans)}
+body.is-pro .pv-c1{background:#1C3FD0}
+body.is-pro .pv-c2{background:#008BCC}
+
+/* blue call-to-action band at the bottom of pages */
+body.is-pro .cta{background:linear-gradient(115deg,#2E5BFF 0%,#1C3FD0 70%,#132F9E 100%)}
+body.is-pro .cta:before{display:none}
+body.is-pro main .cta h2{font:300 clamp(32px,3.6vw,52px)/1.1 var(--serif);color:#fff}
+body.is-pro .cta .kicker{color:rgba(255,255,255,.8)!important}
+body.is-pro .cta p,body.is-pro .cta a{font-family:var(--sans)}
+body.is-pro .cta .btn,body.is-pro .cta .btn-light{background:#fff;color:var(--navy);border-color:#fff}
+body.is-pro .cta .btn:hover{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
+
+/* article text */
+body.is-pro .prose{font:400 18px/1.75 var(--sans);color:#1F2A37}
+body.is-pro .prose h2{font:400 clamp(26px,2.4vw,32px)/1.2 var(--serif);color:var(--navy)}
+body.is-pro .prose h3{font:600 19px/1.35 var(--sans);color:var(--navy)}
+body.is-pro .prose a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+body.is-pro .prose blockquote{border-left-color:var(--blue)}
+body.is-pro .prose th{border-bottom-color:var(--navy);font-family:var(--sans)}
+body.is-pro .brief-link{border-left-color:var(--blue)}
+body.is-pro .brief-link a{color:var(--blue)}
+
+/* charts */
+body.is-pro .prose .dchart{--c1:#1C3FD0;--c2:#008BCC;--grid:#E6E9EF;border-radius:0;border-top:3px solid var(--navy)}
+body.is-pro .prose .dchart h4{font:600 20px/1.3 var(--sans);color:var(--navy)}
+body.is-pro .prose .dchart a{color:var(--blue)}
+
+/* contact, lists, methods */
+body.is-pro .contact-big{font:300 clamp(26px,3.4vw,40px)/1.15 var(--serif);color:var(--navy);border-bottom-color:var(--blue)}
+body.is-pro .list-rows b{font:500 18px/1.35 var(--sans);color:var(--navy)}
+body.is-pro .qlist li{font-family:var(--sans)}
+
+/* ---------- Maps & Data: state explorer in blues ---------- */
+body.is-pro .atlas-svgwrap{border-color:#D3DBE7;background:#EEF2F8}
+body.is-pro .atlas-sea{fill:#EEF2F8}
+body.is-pro .atlas-grat path{stroke:#D3DCEA}
+body.is-pro .atlas-grat-l text{fill:#8A96A8;font-family:var(--sans)}
+body.is-pro .atlas-water .w1{stroke:#C9D6EA}
+body.is-pro .atlas-water .w2{stroke:#D3DEEE}
+body.is-pro .atlas-water .w0,body.is-pro .atlas-water .w0b{stroke:#EEF2F8}
+body.is-pro .atlas-shadow{fill:var(--navy)}
+body.is-pro .atlas-depth{fill:#0A1F4D;stroke:#0A1F4D}
+body.is-pro .atlas-states path{fill:#D5DEEC;stroke:#fff}
+body.is-pro .atlas-states path.is-sel{fill:#0A1F4D!important}
+body.is-pro .atlas-selpath{fill:#00A3E0}
+body.is-pro .lg-sel i{background:#00A3E0;box-shadow:0 3px 0 #0A1F4D}
+body.is-pro .atlas-callout .ctx{fill:#fff}
+body.is-pro .plate-tl,body.is-pro .plate-tr{color:#6A7789;font-family:var(--sans)}
+body.is-pro .atlas-tip{background:var(--navy);color:#fff}
+body.is-pro .atlas-tip span{color:#BFD0EA;font-family:var(--sans)}
+body.is-pro .atlas-panel{border-top-color:var(--blue);border-radius:0}
+body.is-pro .ap-stack{background:#E9EDF3}
+body.is-pro .ap-bar{background:#E9EDF3}
+body.is-pro .sc{background:#1C3FD0}
+body.is-pro .st{background:#008BCC}
+body.is-pro .ot{background:#C9D1DE}
+body.is-pro .ap-close,body.is-pro .ap-nav button{background:#fff;border-radius:0}
+body.is-pro .ap-close:hover,body.is-pro .ap-nav button:hover{border-color:var(--blue);color:var(--blue)}
+body.is-pro .rail-row:hover{background:rgba(46,91,255,.06)}
+body.is-pro .ap-big,body.is-pro .india-strip b{font-family:var(--serif);font-weight:400}
+
+/* ---------- theme tiles with blue artwork (home and My Research) ---------- */
+.p-chev{display:inline-block;font-weight:400;transition:transform .2s ease}
+.p-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px}
+.p-theme{display:block;color:var(--txt);text-decoration:none}
+.p-theme .art{display:block;width:100%;height:auto;aspect-ratio:400/220;margin:0 0 18px;transition:filter .3s ease}
+.p-theme:hover .art{filter:brightness(1.12) saturate(1.1)}
+.p-theme h3{font:500 20px/1.3 var(--sans);margin:0 0 8px;color:var(--navy)}
+.p-theme:hover h3{color:var(--blue)}
+.p-theme p{font:300 16px/1.55 var(--sans);color:var(--mute);margin:0}
+
+.p-theme:hover .p-chev{transform:translateX(6px)}
+.p-theme .p-tno{display:block;font:500 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+.p-theme .p-status{display:block;font:500 13px var(--sans);letter-spacing:.06em;color:var(--blue);margin-top:12px}
+@media (max-width:1000px){.p-themes{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.p-themes{grid-template-columns:1fr}}
+body.is-pro .contact-big{font-size:clamp(22px,2.2vw,28px)}
+@media(max-width:640px){body.is-pro .prose .dchart{margin-left:0;margin-right:0}}
+body.is-pro .page-hero .byline,body.is-pro .page-hero .byline span{color:rgba(255,255,255,.75);font-family:var(--sans)}
+body.is-pro .meta{font-family:var(--sans);color:var(--blue)}
