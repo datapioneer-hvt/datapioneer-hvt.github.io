@@ -25,6 +25,7 @@ pdf: "/files/ur-vs-neet-research-brief.pdf"
 cover: ""
 pages: 2
 companion: "ur-vs-neet-youth-employment-india"
+sources_short: "MoSPI (PLFS 2023–24, PLFS 2025), NSO (MIS 2020–21), ILO"
 draft: false
 ---
 

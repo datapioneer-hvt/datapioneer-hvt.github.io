@@ -8,16 +8,43 @@
  <div class="wrap">
   <div class="h-head" data-reveal><h2>Latest writing</h2><a class="h-more" href="/publications/">All reports &amp; articles <span aria-hidden="true">→</span></a></div>
   {% if latest %}
+  {% set lead = latest[0] if latest[0].featured else None %}
+  {% if lead %}
+  <a class="h-lead" href="/publications/{{ lead.slug }}/" data-reveal>
+   <div class="h-lead-text">
+    <div class="h-flags"><span class="pub-flag">Main article</span><span class="h-kind">{{ lead.type_label }}{% if lead.theme_name %} · {{ lead.theme_short }}{% endif %}</span></div>
+    <h3>{{ lead.title }}</h3>
+    <p>{{ lead.summary }}</p>
+    <ul class="pub-meta"><li>{{ lead.date_label }}</li><li>{{ lead.minutes }} min read</li>{% if lead.pages %}<li>{{ lead.pages }} pages</li>{% endif %}{% if lead.charts %}<li>{{ lead.charts }} chart{{ 's' if lead.charts > 1 }}</li>{% endif %}{% if lead.pdf %}<li>PDF</li>{% endif %}</ul>
+    {% if lead.sources_short %}<small class="h-src">Sources: {{ lead.sources_short }}</small>{% endif %}
+    <span class="h-cta">Read the article <span aria-hidden="true">→</span></span>
+   </div>
+   {% if lead.highlight %}<div class="pub-viz" aria-hidden="true">
+    <div class="pv-k">At a glance</div>
+    {% for hl in lead.highlight %}<div class="pv-row"><span class="pv-lab">{{ hl.label }}</span><span class="pv-track"><i class="pv-bar pv-c{{ loop.index }}" style="width:{{ hl.w }}%"></i></span><b>{{ hl.value }}%</b></div>{% endfor %}
+    {% if lead.highlight_note %}<div class="pv-note">{{ lead.highlight_note }}</div>{% endif %}
+   </div>{% endif %}
+  </a>
+  {% endif %}
+  {% set rest = latest[1:] if lead else latest %}
+  {% if rest %}
   <ol class="h-list">
-   {% for p in latest %}
+   {% for p in rest %}
    <li data-reveal style="--d:{{ loop.index0 * 80 }}ms"><a href="/publications/{{ p.slug }}/">
     <span class="h-date">{{ p.date_label }}</span>
-    <span class="h-body"><b>{{ p.title }}</b>{% if p.findings %}<span>{{ p.findings[0] }}</span>{% elif p.summary %}<span>{{ p.summary }}</span>{% endif %}
-    {% if p.data %}<small>Source: {{ p.data | map(attribute='name') | join(', ') }}</small>{% endif %}</span>
+    <span class="h-body">
+     <span class="h-flags">{% if p.type == 'brief' %}<span class="pub-flag pub-flag--brief">{{ p.pages ~ '-page brief' if p.pages else 'Research brief' }}</span>{% endif %}<span class="h-kind">{{ p.type_label }}{% if p.theme_name %} · {{ p.theme_short }}{% endif %}</span></span>
+     <b>{{ p.title }}</b>
+     {% if lead and p.companion == lead.slug %}<span class="h-short">The short version of the main article above.</span>{% elif p.companion_title %}<span class="h-short">The short version of {{ p.companion_title }}.</span>{% endif %}
+     {% if p.summary %}<span>{{ p.summary }}</span>{% elif p.findings %}<span>{{ p.findings[0] }}</span>{% endif %}
+     <span class="pub-meta h-meta"><i>{{ p.minutes }} min read</i>{% if p.pages %}<i>{{ p.pages }} pages</i>{% endif %}{% if p.charts %}<i>{{ p.charts }} chart{{ 's' if p.charts > 1 }}</i>{% endif %}{% if p.pdf %}<i>PDF</i>{% endif %}</span>
+     {% if p.sources_short %}<small>Sources: {{ p.sources_short }}</small>{% endif %}
+    </span>
     <span class="h-go" aria-hidden="true">→</span>
    </a></li>
    {% endfor %}
   </ol>
+  {% endif %}
   {% else %}
   <div class="h-empty" data-reveal>
    <p><b>The first pieces are in preparation.</b> Reports and articles on livelihoods, rural and tribal development, education and health will appear here, each with its sources and method.</p>

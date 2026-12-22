@@ -99,6 +99,8 @@ def load(include_drafts, include_templates=False):
             "pages": meta.get("pages") or 0, "charts": html.count('class="dchart'),
             "highlight": meta.get("highlight") or [], "highlight_note": meta.get("highlight_note") or "",
             "companion": meta.get("companion") or "",
+            "sources_short": meta.get("sources_short") or ", ".join(dict.fromkeys(
+                d["name"].split(",")[0].strip() for d in (meta.get("data") or []) if d.get("name"))),
         }
         end = "" if p["title"].rstrip()[-1:] in ".?!" else "."
         p["cite"] = f"{SITE['author_cite']} ({d.year}). {p['title']}{end} The Data Pioneer. {SITE['site_url']}/publications/{slug}/"

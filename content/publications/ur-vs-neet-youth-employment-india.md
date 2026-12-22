@@ -31,6 +31,7 @@ highlight:
   - label: "Youth NEET rate"
     value: 25.0
 highlight_note: "Ages 15–29, PLFS 2025 (same survey, same year)"
+sources_short: "MoSPI (PLFS 2023–24, PLFS 2025), NSO (MIS 2020–21), ILO"
 draft: false
 ---
 

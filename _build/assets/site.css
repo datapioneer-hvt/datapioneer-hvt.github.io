@@ -985,3 +985,28 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
 }
 @media(prefers-reduced-motion:reduce){.pv-bar{animation:none}}
 .pub[hidden],.empty[hidden]{display:none!important}
+
+/* ===== Home: latest writing, lead article and marked briefs ===== */
+.h-lead{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;padding:34px 36px;margin:0 0 28px;border-radius:16px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 4px 0 var(--teal),0 18px 44px rgba(23,43,58,.08);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.h-lead:hover{transform:translateY(-4px);box-shadow:inset 0 4px 0 var(--teal),0 24px 54px rgba(23,43,58,.12)}
+.h-flags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.h-kind{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.h-lead h3{font:700 clamp(28px,2.8vw,38px)/1.15 var(--serif);margin:0 0 12px;color:var(--ink)}
+.h-lead p{font-size:18px;line-height:1.55;color:var(--slate);margin:0 0 18px}
+.h-lead .pub-meta{margin:0 0 12px}
+.h-lead .pub-meta li,.h-meta i{background:rgba(255,255,255,.7);border-radius:999px;border:1px solid var(--line)}
+.h-src{display:block;font-size:15px;color:var(--slate);margin:0 0 18px}
+.h-cta{display:inline-flex;gap:8px;font-weight:700;font-size:16px;letter-spacing:.04em;color:var(--teal)}
+.h-lead:hover .h-cta span{transform:translateX(5px)}
+.h-cta span{transition:transform .3s ease}
+.h-lead .pub-viz{background:rgba(255,255,255,.65);border-radius:12px;border:1px solid rgba(23,43,58,.08)}
+.h-body .h-flags{margin-bottom:8px}
+.h-body .h-short{font-size:15px;color:var(--ink);margin-bottom:6px}
+.h-meta{display:flex!important;flex-wrap:wrap;gap:6px;margin:12px 0 0!important}
+.h-meta i{font-style:normal;padding:3px 11px 2px;font-size:15px;color:var(--slate);white-space:nowrap}
+@media(max-width:900px){.h-lead{grid-template-columns:1fr;gap:24px;padding:26px 22px}}
+@media(max-width:600px){.h-lead{padding:22px 18px}.h-lead p{font-size:17px}}
+.h-body .h-flags{display:flex}
+.h-body .h-flags .pub-flag{display:inline-block;font-size:13px;line-height:1.45;color:#fff}
+.h-body .h-flags .h-kind{display:inline;font-size:13px;line-height:1.45;color:var(--teal)}
+.h-body .h-short{font-size:16px;color:var(--ink)}
