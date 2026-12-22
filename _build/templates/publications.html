@@ -13,7 +13,7 @@
    <label><span class="crumbs" style="margin-right:8px">THEME</span><select id="themeSel"><option value="all">All themes</option>{% for t in themes %}<option value="{{ t.slug }}">{{ t.name }}</option>{% endfor %}</select></label>
   </div>
   <p class="crumbs" id="pubCount" style="margin:0 0 16px"></p>
-  <div class="publications" id="pubGrid">{% for p in pubs %}{{ pub_card(p) }}{% endfor %}</div>
+  <div class="publications" id="pubGrid">{% for p in pubs %}{{ pub_card(p, lead=(loop.first and p.featured)) }}{% endfor %}</div>
   <div class="empty" id="pubEmpty" hidden>Nothing matches this filter yet. Try another type or theme.</div>
   {% else %}
   <div class="empty">The first publications are being prepared and will appear here soon. Follow <a href="{{ instagram }}" target="_blank" rel="noopener">@thedata.pioneer</a> on Instagram for new posts.</div>

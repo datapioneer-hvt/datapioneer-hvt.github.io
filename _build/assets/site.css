@@ -952,3 +952,36 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
  .prose .dchart h4{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.dchart .dc-bar,.dchart .dc-seg{animation:none}}
+
+/* ===== Publication cards: lead article, briefs, format details ===== */
+.pub-main{display:flex;flex-direction:column;flex:1;min-width:0}
+.pub-type{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.pub-flag{display:inline-block;padding:4px 9px 3px;background:var(--teal);color:#fff;font:700 13px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.pub-flag--brief{background:var(--ink)}
+.pub .pub-short{margin:-4px 0 12px;font-size:15px;color:var(--ink)}
+.pub .pub-short b{font-weight:700}
+.pub-meta{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 22px;padding:0}
+.pub-meta li{padding:4px 10px 3px;border:1px solid var(--line);background:#fff;font:400 15px var(--mono);color:var(--slate);white-space:nowrap}
+.pub--brief{background:#F1EFE8;border-top:4px solid var(--ink)}
+.pub--brief h3{font-size:22px}
+.pub--lead{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;padding:32px 34px;background:#fff;border-top:4px solid var(--teal);min-height:0}
+.pub--lead h3{font-size:clamp(28px,2.6vw,36px);margin:20px 0 14px}
+.pub--lead p{font-size:17px}
+.pub-viz{align-self:center;padding:24px 24px 20px;background:var(--paper);border:1px solid var(--line)}
+.pv-k{font:400 13px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+.pv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-bottom:16px}
+.pv-lab{grid-column:1 / -1;font:700 16px var(--sans);color:var(--ink)}
+.pv-track{position:relative;height:20px}
+.pv-bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;transform-origin:left;animation:dcGrow 1s cubic-bezier(.22,1,.36,1) both}
+.pv-c1{background:#00897B}.pv-c2{background:#C2651A}
+.pv-row b{font:700 20px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.pv-note{font-size:15px;color:var(--slate);padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:900px){
+ .pub--lead{grid-template-columns:1fr;gap:26px;padding:26px 24px}
+}
+@media(max-width:600px){
+ .pub--lead{padding:22px 18px}
+ .pub-viz{padding:18px 16px 14px}
+}
+@media(prefers-reduced-motion:reduce){.pv-bar{animation:none}}
+.pub[hidden],.empty[hidden]{display:none!important}

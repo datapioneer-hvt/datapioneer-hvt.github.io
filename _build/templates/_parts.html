@@ -1,9 +1,18 @@
-{% macro pub_card(p) -%}
-<a class="pub" href="/publications/{{ p.slug }}/" data-type="{{ p.type }}" data-theme="{{ p.theme }}">
- <div class="pub-type">{{ p.type_label }}{% if p.theme_name %} / {{ p.theme_short }}{% endif %}</div>
- <h3>{{ p.title }}</h3>
- <p>{{ p.summary }}</p>
- <div class="pub-foot"><span>READ ↗</span><span>{{ p.date_label }}</span></div>
+{% macro pub_card(p, lead=False) -%}
+<a class="pub pub--{{ p.type }}{% if lead %} pub--lead{% endif %}" href="/publications/{{ p.slug }}/" data-type="{{ p.type }}" data-theme="{{ p.theme }}">
+ <div class="pub-main">
+  <div class="pub-type">{% if lead %}<span class="pub-flag">Main article</span>{% elif p.type == 'brief' %}<span class="pub-flag pub-flag--brief">{{ p.pages ~ '-page brief' if p.pages else 'Research brief' }}</span>{% endif %}{{ p.type_label }}{% if p.theme_name %} / {{ p.theme_short }}{% endif %}</div>
+  <h3>{{ p.title }}</h3>
+  {% if p.companion_title %}<p class="pub-short">The short version of <b>{{ p.companion_title }}</b></p>{% endif %}
+  <p>{{ p.summary }}</p>
+  <ul class="pub-meta"><li>{{ p.minutes }} min read</li>{% if p.pages %}<li>{{ p.pages }} pages</li>{% endif %}{% if p.charts %}<li>{{ p.charts }} chart{{ 's' if p.charts > 1 }}</li>{% endif %}{% if p.pdf %}<li>PDF</li>{% endif %}</ul>
+  <div class="pub-foot"><span>{{ 'READ THE ARTICLE' if lead else ('READ THE BRIEF' if p.type == 'brief' else 'READ') }} ↗</span><span>{{ p.date_label }}</span></div>
+ </div>
+ {% if lead and p.highlight %}<div class="pub-viz" aria-hidden="true">
+  <div class="pv-k">At a glance</div>
+  {% for h in p.highlight %}<div class="pv-row"><span class="pv-lab">{{ h.label }}</span><span class="pv-track"><i class="pv-bar pv-c{{ loop.index }}" style="width:{{ h.w }}%"></i></span><b>{{ h.value }}%</b></div>{% endfor %}
+  {% if p.highlight_note %}<div class="pv-note">{{ p.highlight_note }}</div>{% endif %}
+ </div>{% endif %}
 </a>
 {%- endmacro %}
 

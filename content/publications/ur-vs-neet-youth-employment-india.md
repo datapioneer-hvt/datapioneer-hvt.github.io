@@ -24,6 +24,13 @@ data:
     url: "https://www.ilo.org/publications/young-persons-not-employment-and-education-india-2000-2019"
 pdf: "/files/ur-vs-neet-full-article.pdf"
 cover: ""
+pages: 11
+highlight:
+  - label: "Youth unemployment rate"
+    value: 9.9
+  - label: "Youth NEET rate"
+    value: 25.0
+highlight_note: "Ages 15–29, PLFS 2025 (same survey, same year)"
 draft: false
 ---
 

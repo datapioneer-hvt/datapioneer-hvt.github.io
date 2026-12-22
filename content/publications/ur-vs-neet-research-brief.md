@@ -23,6 +23,8 @@ data:
     url: "https://www.ilo.org/publications/young-persons-not-employment-and-education-india-2000-2019"
 pdf: "/files/ur-vs-neet-research-brief.pdf"
 cover: ""
+pages: 2
+companion: "ur-vs-neet-youth-employment-india"
 draft: false
 ---
 

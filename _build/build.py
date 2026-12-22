@@ -96,11 +96,21 @@ def load(include_drafts, include_templates=False):
             "pdf": meta.get("pdf") or "", "cover": meta.get("cover") or "", "cover_alt": meta.get("cover_alt") or "",
             "featured": bool(meta.get("featured")), "draft": draft,
             "minutes": max(1, math.ceil(words / 230)), "html": html,
+            "pages": meta.get("pages") or 0, "charts": html.count('class="dchart'),
+            "highlight": meta.get("highlight") or [], "highlight_note": meta.get("highlight_note") or "",
+            "companion": meta.get("companion") or "",
         }
         end = "" if p["title"].rstrip()[-1:] in ".?!" else "."
         p["cite"] = f"{SITE['author_cite']} ({d.year}). {p['title']}{end} The Data Pioneer. {SITE['site_url']}/publications/{slug}/"
         pubs.append(p)
     pubs.sort(key=lambda p: (p["date"], p["featured"]), reverse=True)
+    titles = {p["slug"]: p["title"] for p in pubs}
+    for p in pubs:  # a brief names the full article it shortens
+        p["companion_title"] = titles.get(p["companion"], "")
+        if p["highlight"]:
+            top = max(float(h["value"]) for h in p["highlight"]) or 1
+            for h in p["highlight"]:
+                h["w"] = round(100 * float(h["value"]) / top, 1)
     for t in themes:
         t["count"] = sum(1 for p in pubs if p["theme"] == t["slug"])
     return themes, pubs
