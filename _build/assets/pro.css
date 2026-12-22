@@ -258,3 +258,8 @@ body.is-pro .menu-cta,body.is-pro .menu-cv{border-radius:0!important}
  body.is-pro .side::-webkit-scrollbar-thumb{background:#9AA8BC;border:2px solid #EEF1F5}
  body.is-pro .side::-webkit-scrollbar-thumb:hover{background:var(--blue)}
 }
+/* menu underline: a thin line just under the words (not on the bar's bottom edge) */
+@media(min-width:1101px){
+ body.is-pro .navlinks>a:after{bottom:calc(50% - 20px);height:2px;background:#fff}
+ body.is-pro .navlinks>a[aria-current=page]:after{background:var(--cyan)}
+}
