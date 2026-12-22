@@ -60,7 +60,7 @@
   <div class="footer-about">
    <div class="footer-brand">{% with mark_color='#F5F3ED', mark_class='footer-mark' %}{% include '_mark.svg' %}{% endwith %}<span>The Data Pioneer.</span></div>
    <div class="footer-desc">Research and data intelligence on public policy, livelihoods and development in India.</div>
-   {% if latest %}<a class="footer-latest" href="/publications/{{ latest.slug }}/"><b>LATEST RESEARCH</b><span class="fl-title">{{ latest.title }}</span><span class="fl-meta">{{ latest.date_label }} · {{ latest.minutes }} min read <span aria-hidden="true">→</span></span></a>{% endif %}
+   <p class="footer-place"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>New Delhi, India</p>
   </div>
   <div class="footer-col"><b>RESEARCH THEMES</b>{% for t in themes %}<a href="/research/{{ t.slug }}/">{{ t.name }}</a>{% endfor %}</div>
   <div class="footer-col"><b>EXPLORE</b><a href="/research/">My Research</a><a href="/publications/">Reports &amp; Articles</a><a href="/data/">Maps &amp; Data</a><a href="/projects/">Projects</a><a href="/methods/">Methods</a></div>

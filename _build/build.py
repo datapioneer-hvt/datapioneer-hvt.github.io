@@ -185,8 +185,7 @@ def main():
     # Download CV links appear only once the PDF is in the repo
     if not (ROOT / SITE["cv"].lstrip("/")).exists():
         SITE["cv"] = ""
-    base = dict(SITE, nav=NAV, year=now.year, version=now.strftime("%Y%m%d%H%M"), themes=themes, types=TYPES,
-                latest=pubs[0] if pubs else None)
+    base = dict(SITE, nav=NAV, year=now.year, version=now.strftime("%Y%m%d%H%M"), themes=themes, types=TYPES)
 
     pages = []  # (path, template, context)
 
