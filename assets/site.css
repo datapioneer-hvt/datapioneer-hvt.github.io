@@ -942,7 +942,6 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
  .hx-svg{height:calc(100svh - var(--hdr) - 150px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
-<<<<<<< HEAD
 /* Right now sits at the top of the Latest writing frame */
 .h-section .h-now{margin-bottom:clamp(32px,6vh,64px)}
 /* keep the project frame within one screen on shorter laptops */
@@ -958,7 +957,6 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
  .h-section{padding:clamp(28px,5vh,90px) 0}
  .h-timeline>li{padding:clamp(14px,2.4vh,26px) 0}
 }
-=======
 /* ===== Charts inside publications ===== */
 .prose .dchart{--labw:230px;--gap:16px;--lab:66px;--c1:#00897B;--c2:#C2651A;--grid:#E6E7E1;margin:36px 0 34px;padding:22px 24px 18px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--ink);font-family:var(--sans);line-height:1.4}
 .dchart .c1{background:var(--c1)}.dchart .c2{background:var(--c2)}
@@ -1069,4 +1067,3 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
 .prose .brief-link a{font-weight:700;color:var(--teal);text-decoration:none}
 .prose .brief-link a:hover{text-decoration:underline}
 .brief-btn{margin-top:10px}
->>>>>>> origin/main
