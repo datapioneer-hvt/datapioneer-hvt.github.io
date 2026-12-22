@@ -4,7 +4,7 @@ date: 2026-12-21
 type: "article"
 theme: "livelihoods"
 summary: "India’s youth unemployment rate is about 10%, yet one in four young people is not in employment, education or training (NEET). This article explains why the two numbers differ, what NEET is made of, and why young women are at the centre of the gap."
-author: "Harshvardhan"
+author: "Harsh Vardhan Tyagi"
 featured: true
 findings:
   - "In PLFS 2025, the youth (15–29) unemployment rate was 9.9%, while 25.0% of young people were NEET: the same survey and the same year."
