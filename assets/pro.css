@@ -181,3 +181,9 @@ body.is-pro .contact-big{font-size:clamp(22px,2.2vw,28px)}
 @media(max-width:640px){body.is-pro .prose .dchart{margin-left:0;margin-right:0}}
 body.is-pro .page-hero .byline,body.is-pro .page-hero .byline span{color:rgba(255,255,255,.75);font-family:var(--sans)}
 body.is-pro .meta{font-family:var(--sans);color:var(--blue)}
+
+/* article view count */
+body.is-pro .byline .views{display:inline-flex;align-items:center;gap:6px}
+body.is-pro .byline .views[hidden]{display:none}
+body.is-pro .byline .views b{font-weight:600;color:#fff}
+body.is-pro .side [data-views][hidden]{display:none}

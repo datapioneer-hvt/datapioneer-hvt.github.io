@@ -5,7 +5,7 @@
  <div class="crumbs"><a href="/publications/">Reports &amp; Articles</a> / {{ p.type_label }}{% if p.theme_name %} / <a href="/research/{{ p.theme }}/">{{ p.theme_name }}</a>{% endif %}{% if p.draft %} &nbsp;<span class="badge">Draft preview</span>{% endif %}</div>
  <h1>{{ p.title }}</h1>
  <p class="lede">{{ p.summary }}</p>
- <div class="byline"><span>By {{ p.author }}</span><span>{{ p.date_label }}</span><span>{{ p.minutes }} min read</span></div>
+ <div class="byline"><span>By {{ p.author }}</span><span>{{ p.date_label }}</span><span>{{ p.minutes }} min read</span>{% if goatcounter %}<span class="views" data-views hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b data-views-n></b></span>{% endif %}</div>
 </div></section>
 <div class="wrap layout">
  <article>
@@ -16,7 +16,7 @@
  </article>
  <aside class="side">
   <h3>Details</h3>
-  <dl><dt>Type</dt><dd>{{ p.type_label }}</dd>{% if p.theme_name %}<dt>Theme</dt><dd>{{ p.theme_name }}</dd>{% endif %}<dt>Published</dt><dd>{{ p.date_label }}</dd><dt>Author</dt><dd>{{ p.author }}</dd></dl>
+  <dl><dt>Type</dt><dd>{{ p.type_label }}</dd>{% if p.theme_name %}<dt>Theme</dt><dd>{{ p.theme_name }}</dd>{% endif %}<dt>Published</dt><dd>{{ p.date_label }}</dd><dt>Author</dt><dd>{{ p.author }}</dd>{% if goatcounter %}<dt data-views hidden>Views</dt><dd data-views hidden><b data-views-n></b></dd>{% endif %}</dl>
   {% if p.pdf %}<h3>Download</h3><a class="btn-line" href="{{ p.pdf }}">{{ "FULL ARTICLE (PDF)" if p.brief_pdf else "DOWNLOAD PDF" }} ↓</a>{% endif %}{% if p.brief_pdf %}<a class="btn-line brief-btn" href="{{ p.brief_pdf }}" target="_blank" rel="noopener">2-PAGE BRIEF (PDF) ↗</a>{% endif %}
   <h3>How to cite</h3>
   <p class="cite" id="citeText">{{ p.cite }}</p>
@@ -33,3 +33,17 @@
 {% endif %}
 {{ cta(email, instagram) }}
 {% endblock %}
+{% block scripts %}{% if goatcounter %}
+<script>
+/* View count from GoatCounter (counts refresh every few hours). Hidden until the first count exists. */
+(function () {
+  var url = 'https://{{ goatcounter }}.goatcounter.com/counter/' + encodeURIComponent(location.pathname) + '.json';
+  fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.count) return;
+    var n = String(d.count).trim(), one = n === '1';
+    document.querySelectorAll('[data-views-n]').forEach(function (el) { el.textContent = n + (el.closest('.views') ? (one ? ' view' : ' views') : ''); });
+    document.querySelectorAll('[data-views]').forEach(function (el) { el.hidden = false; });
+  }).catch(function () {});
+})();
+</script>
+{% endif %}{% endblock %}
