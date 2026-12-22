@@ -282,3 +282,12 @@ body.is-pro .footer-bottom{padding-top:20px}
  body.is-pro .footer-grid>.footer-col:nth-child(2){grid-column:1/-1}
  body.is-pro .footer-bottom{flex-direction:column;gap:8px}
 }
+
+/* footer left column: latest research + data sources */
+body.is-pro .footer-latest{display:block;max-width:400px;margin-top:28px;padding:18px 20px;border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--blue);background:rgba(255,255,255,.03);color:#fff;transition:background .2s ease,border-color .2s ease}
+body.is-pro .footer-latest:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28);border-left-color:var(--cyan)}
+body.is-pro .footer-latest b{display:block;font:500 12px var(--sans);letter-spacing:.1em;color:rgba(255,255,255,.6);margin-bottom:8px}
+body.is-pro .fl-title{display:block;font:400 17px/1.4 var(--serif);color:#fff}
+body.is-pro .fl-meta{display:block;margin-top:8px;font:400 13px var(--sans);color:rgba(255,255,255,.65)}
+body.is-pro .fl-meta span{display:inline-block;margin-left:4px;color:var(--cyan);transition:transform .2s ease}
+body.is-pro .footer-latest:hover .fl-meta span{transform:translateX(4px)}
