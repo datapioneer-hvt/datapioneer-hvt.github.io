@@ -17,7 +17,7 @@
  <aside class="side">
   <h3>Details</h3>
   <dl><dt>Type</dt><dd>{{ p.type_label }}</dd>{% if p.theme_name %}<dt>Theme</dt><dd>{{ p.theme_name }}</dd>{% endif %}<dt>Published</dt><dd>{{ p.date_label }}</dd><dt>Author</dt><dd>{{ p.author }}</dd></dl>
-  {% if p.pdf %}<h3>Download</h3><a class="btn-line" href="{{ p.pdf }}">DOWNLOAD PDF ↓</a>{% endif %}
+  {% if p.pdf %}<h3>Download</h3><a class="btn-line" href="{{ p.pdf }}">{{ "FULL ARTICLE (PDF)" if p.brief_pdf else "DOWNLOAD PDF" }} ↓</a>{% endif %}{% if p.brief_pdf %}<a class="btn-line brief-btn" href="{{ p.brief_pdf }}" target="_blank" rel="noopener">2-PAGE BRIEF (PDF) ↗</a>{% endif %}
   <h3>How to cite</h3>
   <p class="cite" id="citeText">{{ p.cite }}</p>
   <button class="btn-line" type="button" data-copy="citeText">COPY CITATION</button>

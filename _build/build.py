@@ -98,7 +98,7 @@ def load(include_drafts, include_templates=False):
             "minutes": max(1, math.ceil(words / 230)), "html": html,
             "pages": meta.get("pages") or 0, "charts": html.count('class="dchart'),
             "highlight": meta.get("highlight") or [], "highlight_note": meta.get("highlight_note") or "",
-            "companion": meta.get("companion") or "",
+            "companion": meta.get("companion") or "", "brief_pdf": meta.get("brief_pdf") or "",
             "sources_short": meta.get("sources_short") or ", ".join(dict.fromkeys(
                 d["name"].split(",")[0].strip() for d in (meta.get("data") or []) if d.get("name"))),
         }

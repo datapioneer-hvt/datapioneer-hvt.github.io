@@ -23,6 +23,7 @@ data:
   - name: "Majid, N. (2021), Young persons not in employment and education in India: 2000–2019, ILO"
     url: "https://www.ilo.org/publications/young-persons-not-employment-and-education-india-2000-2019"
 pdf: "/files/ur-vs-neet-full-article.pdf"
+brief_pdf: "/files/ur-vs-neet-research-brief.pdf"
 cover: ""
 pages: 11
 highlight:
@@ -35,7 +36,7 @@ sources_short: "MoSPI (PLFS 2023–24, PLFS 2025), NSO (MIS 2020–21), ILO"
 draft: false
 ---
 
-*Short on time? Read the 2-page research brief version: [Why India’s Youth Unemployment Rate and NEET Rate Tell Different Stories](/publications/ur-vs-neet-research-brief/).*
+<p class="brief-link"><span>Short on time?</span> <a href="/files/ur-vs-neet-research-brief.pdf" target="_blank" rel="noopener">Read the 2-page brief (PDF) <span aria-hidden="true">↗</span></a></p>
 
 ## Abstract
 

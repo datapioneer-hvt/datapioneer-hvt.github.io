@@ -1010,3 +1010,8 @@ header.scrolled{background:rgba(245,243,237,.72);box-shadow:0 10px 30px rgba(23,
 .h-body .h-flags .pub-flag{display:inline-block;font-size:13px;line-height:1.45;color:#fff}
 .h-body .h-flags .h-kind{display:inline;font-size:13px;line-height:1.45;color:var(--teal)}
 .h-body .h-short{font-size:16px;color:var(--ink)}
+/* Link to the 2-page brief inside an article (no separate card) */
+.prose .brief-link{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 30px;padding:12px 16px;border-left:3px solid var(--teal);background:rgba(255,255,255,.6);font-size:17px;color:var(--slate)}
+.prose .brief-link a{font-weight:700;color:var(--teal);text-decoration:none}
+.prose .brief-link a:hover{text-decoration:underline}
+.brief-btn{margin-top:10px}
