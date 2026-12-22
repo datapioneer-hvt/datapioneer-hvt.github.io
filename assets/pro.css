@@ -427,3 +427,33 @@ body.is-pro .ct-map{width:clamp(190px,17vw,270px);margin-right:clamp(24px,4.5vw,
 body.is-pro .ct-where{column-gap:24px;row-gap:8px}
 body.is-pro .ct-map{width:clamp(190px,17vw,240px);margin-right:clamp(24px,4.5vw,56px)}
 body.is-pro .ct-main .ct-value{font-size:clamp(17px,1.45vw,20px)}
+/* contact: everything (title, email, Instagram, location) fits in the first screen */
+body.is-pro .ct-hero{padding:clamp(20px,2vw,28px) 0 clamp(80px,6.5vw,88px)}
+body.is-pro .ct-hero-grid{row-gap:12px}
+body.is-pro .ct-hero h1{font-size:clamp(40px,4.4vw,60px)}
+body.is-pro .ct-map{width:clamp(140px,11.5vw,170px);margin-right:clamp(16px,4vw,56px)}
+body.is-pro .ct-cards{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:-56px}
+body.is-pro .ct-card{position:relative;flex-direction:row;align-items:center;gap:18px;padding:22px 48px 22px 24px}
+body.is-pro .ct-card .ct-badge{flex:none;width:48px;height:48px;margin:0}
+body.is-pro .ct-card .ct-ic{width:26px;height:26px}
+body.is-pro .ct-txt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+body.is-pro .ct-card .ct-value{font-size:clamp(17px,1.4vw,19px)}
+body.is-pro .ct-main .ct-value{font-size:clamp(16px,1.35vw,18px)}
+body.is-pro .ct-card .ct-note{margin-top:2px;font-size:14px;line-height:1.5}
+body.is-pro .ct-card-arr{position:absolute;top:20px;right:18px;width:20px;height:20px;color:var(--blue)}
+body.is-pro .ct-main .ct-card-arr{color:#fff}
+body.is-pro .ct-card:hover .ct-card-arr{transform:translate(3px,0)}
+body.is-pro .ct-help{margin-top:clamp(40px,4vw,56px)}
+@media (max-width:1180px){
+ body.is-pro .ct-cards{grid-template-columns:1fr 1fr}
+ body.is-pro .ct-cards .ct-main{grid-column:1 / -1}
+}
+@media (max-width:700px){
+ body.is-pro .ct-cards{grid-template-columns:1fr;margin-top:-44px}
+ body.is-pro .ct-card{padding:18px 44px 18px 18px;gap:14px}
+ body.is-pro .ct-card .ct-badge{width:42px;height:42px}
+}
+@media (max-width:420px){
+ body.is-pro .ct-card{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:700px){body.is-pro .ct-card .ct-note{display:none}}
