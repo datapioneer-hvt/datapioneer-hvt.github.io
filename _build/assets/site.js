@@ -61,17 +61,17 @@
     box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.soon-x'))close()});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   }
-  function open(name){
+  function open(name,msg){
     if(!box)build();
     txt.textContent='';
     var b=document.createElement('b'); b.textContent='Coming soon. ';
-    txt.appendChild(b); txt.appendChild(document.createTextNode('Research on '+name+' is in preparation.'));
+    txt.appendChild(b); txt.appendChild(document.createTextNode(msg||('Research on '+name+' is in preparation.')));
     box.classList.add('open');
     box.querySelector('.soon-x').focus({preventScroll:true});
     clearTimeout(timer); timer=setTimeout(close,5000);
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-soon]'); if(!a)return;
-    e.preventDefault(); last=a; open(a.getAttribute('data-soon'));
+    e.preventDefault(); last=a; open(a.getAttribute('data-soon'),a.getAttribute('data-soon-text'));
   });
 })();

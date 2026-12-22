@@ -43,7 +43,7 @@
    <a href="/research/"{% if active == 'research' %} aria-current="page"{% endif %}>My Research</a>
    <a href="/publications/"{% if active == 'publications' %} aria-current="page"{% endif %}>Reports &amp; Articles</a>
    <a href="/data/"{% if active == 'data' %} aria-current="page"{% endif %}>Maps &amp; Data</a>
-   <a href="/projects/"{% if active == 'projects' %} aria-current="page"{% endif %}>Projects</a>
+   <a href="/projects/"{% if active == 'projects' %} aria-current="page"{% endif %} data-soon="Projects" data-soon-text="New projects are in preparation." aria-haspopup="dialog">Projects</a>
    <a href="/about/"{% if active == 'about' %} aria-current="page"{% endif %}>About</a>
    <a class="only-mobile" href="/contact/"{% if active == 'contact' %} aria-current="page"{% endif %}>Contact</a>
    {% if cv %}<a class="menu-cv" href="{{ cv }}" download>DOWNLOAD CV <span aria-hidden="true">↓</span></a>{% endif %}
@@ -63,7 +63,7 @@
    <p class="footer-place"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>New Delhi, India</p>
   </div>
   <div class="footer-col"><b>RESEARCH THEMES</b>{% for t in themes %}<a href="/research/{{ t.slug }}/"{% if not t.count %} data-soon="{{ t.name }}" aria-haspopup="dialog"{% endif %}>{{ t.name }}</a>{% endfor %}</div>
-  <div class="footer-col"><b>EXPLORE</b><a href="/research/">My Research</a><a href="/publications/">Reports &amp; Articles</a><a href="/data/">Maps &amp; Data</a><a href="/projects/">Projects</a><a href="/methods/">Methods</a></div>
+  <div class="footer-col"><b>EXPLORE</b><a href="/research/">My Research</a><a href="/publications/">Reports &amp; Articles</a><a href="/data/">Maps &amp; Data</a><a href="/projects/" data-soon="Projects" data-soon-text="New projects are in preparation." aria-haspopup="dialog">Projects</a><a href="/methods/">Methods</a></div>
   <div class="footer-col"><b>CONNECT</b><a href="/about/">About</a><a href="/contact/">Contact</a>{% if cv %}<a href="{{ cv }}" download>Download CV ↓</a>{% endif %}<a href="{{ instagram }}" target="_blank" rel="noopener">Instagram ↗</a>{% if linkedin %}<a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}</div>
  </div>
  <div class="footer-bottom"><span>© {{ year }} THE DATA PIONEER · BY HARSH VARDHAN TYAGI</span><span>RESEARCH · DATA · PERSPECTIVES</span></div>
