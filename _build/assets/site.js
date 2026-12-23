@@ -77,4 +77,4 @@
 })();
 
 /* header height as a CSS variable (used to make a section fill exactly one screen) */
-(function(){var h=document.querySelector('header');if(!h)return;var set=function(){document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px')};set();window.addEventListener('resize',set,{passive:true})})();
+(function(){var h=document.querySelector('header');if(!h)return;var set=function(){var f=document.querySelector('.festive-bar');document.documentElement.style.setProperty('--hdr',(h.offsetHeight+(f?f.offsetHeight:0))+'px')};window.tdpHdr=set;set();window.addEventListener('resize',set,{passive:true})})();

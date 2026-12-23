@@ -525,3 +525,29 @@ body.is-pro .ct-first .ct-map{animation-delay:.18s}
  body.is-pro .ct-first .ct-card,body.is-pro .ct-first .ct-hero-grid>*{animation:none}
  body.is-pro .ct-first .ct-card,body.is-pro .ct-first .ct-card:before,body.is-pro .ct-first .ct-card:after,body.is-pro .ct-first .ct-card .ct-badge,body.is-pro .ct-first .ct-card .ct-card-arr{transition:none}
 }
+
+/* ---------- festive season (shown only 23 Dec 2026 – 10 Jan 2027 by festive.js) ---------- */
+.festive-bar{position:relative;z-index:21;overflow:hidden;color:#fff;background:linear-gradient(90deg,#04101F 0%,#0B2A52 50%,#04101F 100%);border-bottom:1px solid rgba(127,216,255,.22);animation:fxIn .5s ease both;transition:opacity .25s ease,max-height .25s ease;max-height:80px}
+.festive-bar:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(127,216,255,.16) 50%,transparent 60%);background-size:250% 100%;animation:fxShine 6s linear infinite}
+.festive-bar .wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:10px 22px;min-height:42px;padding:8px 40px}
+.festive-bar .fx-msg{display:inline-flex;align-items:center;gap:10px;font:400 14px/1.4 Inter,system-ui,sans-serif;color:rgba(255,255,255,.88)}
+.festive-bar .fx-msg b{font-weight:600;color:#fff}
+.festive-bar .fx-ic{flex:none;width:18px;height:18px;color:#7FD8FF;animation:fxTwinkle 3.2s ease-in-out infinite}
+.festive-bar .fx-short{display:none}
+.festive-bar .fx-link{flex:none;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.04em;color:#7FD8FF;text-decoration:none}
+.festive-bar .fx-link:hover{text-decoration:underline;text-underline-offset:3px}
+.festive-bar .fx-x{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;background:none;border:0;color:rgba(255,255,255,.6);cursor:pointer}
+.festive-bar .fx-x:hover,.festive-bar .fx-x:focus-visible{color:#fff}
+.festive-bar .fx-x-ic{width:16px;height:16px}
+.festive-bar.fx-out{opacity:0;max-height:0}
+@keyframes fxIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes fxShine{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes fxTwinkle{0%,100%{transform:rotate(0) scale(1);opacity:1}50%{transform:rotate(45deg) scale(1.15);opacity:.75}}
+@media (max-width:760px){
+ .festive-bar .fx-long,.festive-bar .fx-link{display:none}
+ .festive-bar .fx-short{display:inline}
+ .festive-bar .wrap{justify-content:flex-start;padding:8px 40px 8px 0}
+}
+.has-snow{position:relative;isolation:isolate}
+.festive-snow{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.festive-bar,.festive-bar:after,.festive-bar .fx-ic{animation:none}}
