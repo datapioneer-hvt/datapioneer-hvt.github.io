@@ -19,10 +19,13 @@ findings:
 pdf: "/files/unpaid-economy-full-article.pdf"
 pages: 10
 sources_short: "MoSPI (Time Use Survey 2024, PLFS 2025), NFHS-5 (2019-21)"
+pub_header:
+  cover: "/images/unpaid-economy-cover.png"
+  note_url: "/files/unpaid-economy-plfs-verification-note.pdf"
+  note_label: "Calculation and verification note"
+  data: "Time Use Survey 2024, PLFS 2025, NFHS-5 (2019-21)"
 draft: false
 ---
-
-<p class="brief-link"><span>How were the figures checked?</span> <a href="/files/unpaid-economy-plfs-verification-note.pdf" target="_blank" rel="noopener">PLFS calculation and verification note (PDF) <span aria-hidden="true">↗</span></a></p>
 
 **On an average day in 2024, employed women in India spent 252 minutes, or 4 hours 12 minutes, on unpaid home and care work. Employed men spent 44 minutes.** These averages cover employed people aged 6 and above on all days of the week, including those who did none. For many women, employment comes in addition to unpaid work at home, not instead of it.
 

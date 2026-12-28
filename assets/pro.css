@@ -566,3 +566,29 @@ body.is-pro .ct-first .ct-map{animation-delay:.18s}
 @media (max-width:480px){.fxp-body{padding:36px 22px 26px}.fxp-actions{flex-direction:column}.fxp-btn,.fxp-close{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.fxp,.fxp-card{transition:none}.fxp-star,.fxp-badge{animation:none}.fxp.open .fxp-dig i{animation:none;transform:translateY(-100%)}}
 .fxp-card:focus{outline:none}
+
+/* Publication header with cover, download and details (only pages that set pub_header) */
+body.is-pro .ph-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+body.is-pro .ph-grid h1{font-size:clamp(34px,4.2vw,54px);line-height:1.1;max-width:none}
+body.is-pro .ph-cover{display:none}
+body.is-pro .ph-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:28px}
+body.is-pro .ph-grid .lede{max-width:44em}
+@media(max-width:700px){body.is-pro .ph-btn{margin-bottom:6px}}
+body.is-pro .ph-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--blue);color:#fff;font:500 16px var(--sans);text-decoration:none}
+body.is-pro .ph-btn:hover{background:#fff;color:var(--navy)}
+body.is-pro .ph-link{font:400 16px/1.5 var(--sans);color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:5px;padding:8px 0}
+body.is-pro .ph-link:hover{text-decoration-color:#fff}
+body.is-pro .ph-meta{margin:0;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+body.is-pro .ph-meta dt{font:400 14px/1.4 var(--sans);color:rgba(255,255,255,.68);margin:0 0 3px}
+body.is-pro .page-hero .ph-meta dd{margin:0;font:400 16px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:#fff}
+body.is-pro .ph-meta dd.byline{gap:0 12px}
+body.is-pro #cite{scroll-margin-top:110px}
+@media(max-width:959px){body.is-pro .ph-meta div:nth-child(n+4){grid-column:1 / -1}}
+@media(min-width:960px){
+ body.is-pro .page-hero:has(.ph-grid){padding:44px 0 32px}
+ body.is-pro .ph-grid{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(48px,6vw,96px)}
+ body.is-pro .ph-copy{align-self:center}
+ body.is-pro .ph-cover{display:block;align-self:center;line-height:0}
+ body.is-pro .ph-cover img{width:clamp(220px,20vw,262px);height:auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+ body.is-pro .ph-meta{grid-column:1 / -1;grid-template-columns:auto auto auto minmax(0,1.6fr) auto;gap:24px clamp(24px,3.4vw,56px)}
+}

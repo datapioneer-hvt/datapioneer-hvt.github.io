@@ -1,11 +1,19 @@
 {% extends "base.html" %}
 {% from "_parts.html" import pub_card, cta %}
 {% block content %}
-<section class="page-hero"><div class="wrap">
+<section class="page-hero"><div class="wrap{% if p.pub_header %} ph-grid{% endif %}">
+{% if p.pub_header %}<div class="ph-copy">{% endif %}
  <div class="crumbs"><a href="/publications/">Reports &amp; Articles</a> / {{ p.type_label }}{% if p.theme_name %} / <a href="/research/{{ p.theme }}/">{{ p.theme_name }}</a>{% endif %}{% if p.draft %} &nbsp;<span class="badge">Draft preview</span>{% endif %}</div>
  <h1>{{ p.title }}</h1>
  <p class="lede">{{ p.summary }}</p>
+{% if p.pub_header %}
+ {% set ph = p.pub_header %}<div class="ph-actions"><a class="ph-btn" href="{{ p.pdf }}">Download PDF <span aria-hidden="true">↓</span></a>{% if ph.note_url %}<a class="ph-link" href="{{ ph.note_url }}" target="_blank" rel="noopener">{{ ph.note_label }}</a>{% endif %}<a class="ph-link" href="#cite">Cite this article</a></div>
+ </div>
+ <a class="ph-cover" href="{{ p.pdf }}" tabindex="-1" aria-hidden="true"><img src="{{ ph.cover }}" alt="" width="786" height="1111"></a>
+ <dl class="ph-meta"><div><dt>Author</dt><dd>{{ p.author }}</dd></div><div><dt>Published</dt><dd>{{ p.date_label }}</dd></div><div><dt>Publisher</dt><dd>{{ p.publisher or "The Data Pioneer" }}</dd></div><div><dt>Data</dt><dd>{{ ph.data }}</dd></div><div><dt>Length</dt><dd class="byline">{{ p.minutes }} min read{% if p.pages %} · {{ p.pages }} pages{% endif %} <span class="views" data-views="{{ p.slug }}" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b></b></span></dd></div></dl>
+{% else %}
  <div class="byline"><span>By {{ p.author }}</span><span>{{ p.date_label }}</span><span>{{ p.minutes }} min read</span><span class="views" data-views="{{ p.slug }}" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b></b></span></div>
+{% endif %}
 </div></section>
 <div class="wrap layout">
  <article>
@@ -15,10 +23,12 @@
   {% if p.data %}<div class="prose"><h2>Data sources</h2><ul>{% for d in p.data %}<li>{% if d.url %}<a href="{{ d.url }}" target="_blank" rel="noopener">{{ d.name }}</a>{% else %}{{ d.name }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}
  </article>
  <aside class="side">
+{% if not p.pub_header %}
   <h3>Details</h3>
   <dl><dt>Type</dt><dd>{{ p.type_label }}</dd>{% if p.theme_name %}<dt>Theme</dt><dd>{{ p.theme_name }}</dd>{% endif %}<dt>Published</dt><dd>{{ p.date_label }}</dd><dt>Author</dt><dd>{{ p.author }}</dd>{% if p.publisher %}<dt>Publisher</dt><dd>{{ p.publisher }}</dd>{% endif %}</dl>
   {% if p.pdf %}<h3>Download</h3><a class="btn-line" href="{{ p.pdf }}">{{ "FULL ARTICLE (PDF)" if p.brief_pdf else "DOWNLOAD PDF" }} ↓</a>{% endif %}{% if p.brief_pdf %}<a class="btn-line brief-btn" href="{{ p.brief_pdf }}" target="_blank" rel="noopener">2-PAGE BRIEF (PDF) ↗</a>{% endif %}
-  <h3>How to cite</h3>
+{% endif %}
+  <h3{% if p.pub_header %} id="cite"{% endif %}>How to cite</h3>
   <p class="cite" id="citeText">{{ p.cite }}</p>
   <button class="btn-line" type="button" data-copy="citeText">COPY CITATION</button>
   <h3>Questions or corrections</h3>
