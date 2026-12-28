@@ -25,7 +25,7 @@ data:
 pdf: "/files/ur-vs-neet-full-article.pdf"
 brief_pdf: "/files/ur-vs-neet-research-brief.pdf"
 cover: ""
-pages: 11
+pages: 9
 highlight:
   - label: "Youth unemployment rate"
     value: 9.9
@@ -35,8 +35,8 @@ highlight_note: "Ages 15–29, PLFS 2025 (same survey, same year)"
 sources_short: "MoSPI (PLFS 2023–24, PLFS 2025), NSO (MIS 2020–21), ILO"
 pub_header:
   cover: "/images/ur-vs-neet-cover.png"
-  cover_w: 808
-  cover_h: 1045
+  cover_w: 786
+  cover_h: 1111
   note_url: "/files/ur-vs-neet-research-brief.pdf"
   note_label: "2-page brief"
   data: "PLFS 2023–24 and 2025, MIS 2020–21, ILO (2021)"

@@ -17,6 +17,17 @@ data:
     url: "https://mospi.gov.in/"
 pdf: ""                 # e.g. /files/who-lends-to-small-businesses.pdf
 cover: ""               # optional image, e.g. /images/cover.png
+pages: 0                # number of pages in the PDF
+# Standard article header. Use it for every article that has a PDF.
+# Make the cover from page 1 of the PDF:
+#   pdftoppm -r 95 -png -f 1 -l 1 -singlefile files/NAME.pdf images/NAME-cover
+pub_header:
+  cover: "/images/NAME-cover.png"
+  cover_w: 786
+  cover_h: 1111
+  note_url: ""          # optional second download, e.g. a short brief
+  note_label: ""
+  data: "Survey names and years"
 draft: true
 ---
 
