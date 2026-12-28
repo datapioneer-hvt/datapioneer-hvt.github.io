@@ -88,8 +88,8 @@ def load(include_drafts, include_templates=False):
         html = markdown.markdown(body, extensions=["extra", "sane_lists"])
         p = {
             "slug": slug, "title": meta["title"], "summary": meta.get("summary", ""),
-            "author": meta.get("author", "Harsh Vardhan Tyagi"), "date": d, "date_label": fmt_date(d),
-            "type": ptype, "type_label": TYPES[ptype]["label"], "type_word": TYPES[ptype]["word"],
+            "author": meta.get("author", "Harsh Vardhan Tyagi"), "date": d, "date_label": meta.get("date_label") or fmt_date(d),
+            "type": ptype, "type_label": meta.get("type_label") or TYPES[ptype]["label"], "publisher": meta.get("publisher") or "", "type_word": TYPES[ptype]["word"],
             "theme": theme, "theme_name": tmap[theme]["name"] if theme else "",
             "theme_short": tmap[theme]["label"].split("/")[-1].strip() if theme else "",
             "findings": meta.get("findings") or [], "data": meta.get("data") or [],
@@ -103,7 +103,7 @@ def load(include_drafts, include_templates=False):
                 d["name"].split(",")[0].strip() for d in (meta.get("data") or []) if d.get("name"))),
         }
         end = "" if p["title"].rstrip()[-1:] in ".?!" else "."
-        p["cite"] = f"{SITE['author_cite']} ({d.year}). {p['title']}{end} The Data Pioneer. {SITE['site_url']}/publications/{slug}/"
+        p["cite"] = f"{meta.get('cite_author') or SITE['author_cite']} ({d.year}). {p['title']}{end} The Data Pioneer. {SITE['site_url']}/publications/{slug}/"
         pubs.append(p)
     pubs.sort(key=lambda p: (p["date"], p["featured"]), reverse=True)
     titles = {p["slug"]: p["title"] for p in pubs}
