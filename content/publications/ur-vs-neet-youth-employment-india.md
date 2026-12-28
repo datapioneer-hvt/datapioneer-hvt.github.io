@@ -33,10 +33,15 @@ highlight:
     value: 25.0
 highlight_note: "Ages 15–29, PLFS 2025 (same survey, same year)"
 sources_short: "MoSPI (PLFS 2023–24, PLFS 2025), NSO (MIS 2020–21), ILO"
+pub_header:
+  cover: "/images/ur-vs-neet-cover.png"
+  cover_w: 808
+  cover_h: 1045
+  note_url: "/files/ur-vs-neet-research-brief.pdf"
+  note_label: "2-page brief"
+  data: "PLFS 2023–24 and 2025, MIS 2020–21, ILO (2021)"
 draft: false
 ---
-
-<p class="brief-link"><span>Short on time?</span> <a href="/files/ur-vs-neet-research-brief.pdf" target="_blank" rel="noopener">Read the 2-page brief (PDF) <span aria-hidden="true">↗</span></a></p>
 
 ## Abstract
 
