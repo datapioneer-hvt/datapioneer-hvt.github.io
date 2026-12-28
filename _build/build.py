@@ -27,7 +27,7 @@ SITE = {
     "instagram": "https://www.instagram.com/thedata.pioneer/",
     "linkedin": "",  # add the LinkedIn link here when ready
     "cv": "/cv/Harsh-Vardhan-Tyagi-CV.pdf",  # put the CV PDF at cv/Harsh-Vardhan-Tyagi-CV.pdf
-    "author_cite": "Tyagi, H. V.",
+    "author_cite": "Harsh Vardhan Tyagi",
 }
 NAV = [
     {"key": "research", "label": "My Research", "href": "/research/"},
