@@ -42,7 +42,7 @@ TYPES = {
     "visual": {"label": "Visual story", "plural": "Visual stories", "word": "story"},
     "brief": {"label": "Research brief", "plural": "Research briefs", "word": "brief"},
 }
-STATIC_FILES = ["CNAME", ".nojekyll", "googled033f3e495d04854.html", "favicon.ico", "favicon.svg", "favicon-16x16.png", "favicon-32x32.png",
+STATIC_FILES = ["CNAME", ".nojekyll", "googled033f3e495d04854.html", "favicon.ico", "favicon.svg", "favicon-16x16.png", "favicon-32x32.png", "favicon-48x48.png", "favicon-96x96.png", "favicon-144x144.png",
                 "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest", "og-image.png",
                 "logo-lockup.svg", "logo-lockup-white.svg", "logo-mark.svg", "logo-mark-white.svg"]
 STATIC_DIRS = ["files", "images", "cv"]
